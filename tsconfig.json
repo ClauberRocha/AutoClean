@@ -1,1 +1,15 @@
-ewogICJjb21waWxlck9wdGlvbnMiOiB7CiAgICAidGFyZ2V0IjogIkVTMjAyMiIsICJwYXRocyI6IHsiQC8qIjpbIi4vc3JjLyoiXX0sCiAgICAibGliIjogWyJFUzIwMjIiLCAiRE9NIiwgIkRPTS5JdGVyYWJsZSJdLAogICAgIm1vZHVsZSI6ICJFU05leHQiLAogICAgIm1vZHVsZVJlc29sdXRpb24iOiAiQnVuZGxlciIsCiAgICAianN4IjogInJlYWN0LWpzeCIsCiAgICAic3RyaWN0IjogdHJ1ZSwKICAgICJpc29sYXRlZE1vZHVsZXMiOiB0cnVlLAogICAgInNraXBMaWJDaGVjayI6IHRydWUsCiAgICAibm9FbWl0IjogdHJ1ZSwKICAgICJ0eXBlcyI6IFsidml0ZS9jbGllbnQiXQogIH0sCiAgImluY2x1ZGUiOiBbInNyYyIsICJ2aXRlLmNvbmZpZy50cyJdCn0K
+{
+  "compilerOptions": {
+    "target": "ES2022", "paths": {"@/*":["./src/*"]},
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["vite/client"]
+  },
+  "include": ["src", "vite.config.ts"]
+}

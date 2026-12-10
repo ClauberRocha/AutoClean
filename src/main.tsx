@@ -1,1 +1,21 @@
-aW1wb3J0IHsgU3RyaWN0TW9kZSB9IGZyb20gJ3JlYWN0JwppbXBvcnQgeyBjcmVhdGVSb290IH0gZnJvbSAncmVhY3QtZG9tL2NsaWVudCcKaW1wb3J0IHsgQnJvd3NlclJvdXRlciB9IGZyb20gJ3JlYWN0LXJvdXRlci1kb20nCmltcG9ydCB7IFF1ZXJ5Q2xpZW50LCBRdWVyeUNsaWVudFByb3ZpZGVyIH0gZnJvbSAnQHRhbnN0YWNrL3JlYWN0LXF1ZXJ5JwppbXBvcnQgeyBUaGVtZVByb3ZpZGVyIH0gZnJvbSAnbmV4dC10aGVtZXMnCmltcG9ydCB7IFRvYXN0ZXIgfSBmcm9tICcuL2NvbXBvbmVudHMvdWkvc29ubmVyJwppbXBvcnQgQXBwIGZyb20gJy4vQXBwJwppbXBvcnQgU2Vzc2lvblByb3ZpZGVyIGZyb20gJy4vU2Vzc2lvblByb3ZpZGVyJwppbXBvcnQgJy4vaW5kZXguY3NzJwoKY29uc3QgY2xpZW50ID0gbmV3IFF1ZXJ5Q2xpZW50KHtkZWZhdWx0T3B0aW9uczp7cXVlcmllczp7c3RhbGVUaW1lOjIwMDAwLHJldHJ5OjF9fX0pCgpjcmVhdGVSb290KGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdyb290JykhKS5yZW5kZXIoCiAgPFN0cmljdE1vZGU+CiAgICA8VGhlbWVQcm92aWRlciBhdHRyaWJ1dGU9ImNsYXNzIiBkZWZhdWx0VGhlbWU9ImxpZ2h0IiBlbmFibGVTeXN0ZW09e2ZhbHNlfSBzdG9yYWdlS2V5PSJhdXRvY2xlYW4tdGhlbWUiPgogICAgICA8UXVlcnlDbGllbnRQcm92aWRlciBjbGllbnQ9e2NsaWVudH0+CiAgICAgICAgPEJyb3dzZXJSb3V0ZXI+PFNlc3Npb25Qcm92aWRlcj48QXBwLz48VG9hc3RlciByaWNoQ29sb3JzIHBvc2l0aW9uPSJ0b3AtY2VudGVyIi8+PC9TZXNzaW9uUHJvdmlkZXI+PC9Ccm93c2VyUm91dGVyPgogICAgICA8L1F1ZXJ5Q2xpZW50UHJvdmlkZXI+CiAgICA8L1RoZW1lUHJvdmlkZXI+CiAgPC9TdHJpY3RNb2RlPgopCg==
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ThemeProvider } from 'next-themes'
+import { Toaster } from './components/ui/sonner'
+import App from './App'
+import SessionProvider from './SessionProvider'
+import './index.css'
+
+const client = new QueryClient({defaultOptions:{queries:{staleTime:20000,retry:1}}})
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} storageKey="autoclean-theme">
+      <QueryClientProvider client={client}>
+        <BrowserRouter><SessionProvider><App/><Toaster richColors position="top-center"/></SessionProvider></BrowserRouter>
+      </QueryClientProvider>
+    </ThemeProvider>
+  </StrictMode>
+)

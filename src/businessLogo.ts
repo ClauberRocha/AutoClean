@@ -1,1 +1,14 @@
-aW1wb3J0IHsgZGIsIHJlc3VsdCB9IGZyb20gJy4vZGF0YScKCmV4cG9ydCBjb25zdCBsb2dvRm9ybWF0cyA9ICdpbWFnZS9wbmcsaW1hZ2UvanBlZyxpbWFnZS93ZWJwJwpleHBvcnQgY29uc3QgbG9nb0ZpbGVFcnJvciA9ICdFc2NvbGhhIFBORywgSlBFRyBvdSBXZWJQIGRlIGF0w6kgMiBNQi4nCgpleHBvcnQgZnVuY3Rpb24gaXNMb2dvRmlsZShmaWxlOkZpbGUpIHsKICByZXR1cm4gbG9nb0Zvcm1hdHMuc3BsaXQoJywnKS5pbmNsdWRlcyhmaWxlLnR5cGUpICYmIGZpbGUuc2l6ZTw9MjA5NzE1Mgp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gdXBsb2FkQnVzaW5lc3NMb2dvKHVzZXJJZDpzdHJpbmcsZmlsZTpGaWxlKSB7CiAgY29uc3QgcGF0aD1gJHt1c2VySWR9LyR7Y3J5cHRvLnJhbmRvbVVVSUQoKX0uJHtmaWxlLnR5cGUuc3BsaXQoJy8nKVsxXX1gCiAgYXdhaXQgcmVzdWx0KGRiLnN0b3JhZ2UuZnJvbSgnbG9nb3MnKS51cGxvYWQocGF0aCxmaWxlKSkKICByZXR1cm4ge3BhdGgsdXJsOmRiLnN0b3JhZ2UuZnJvbSgnbG9nb3MnKS5nZXRQdWJsaWNVcmwocGF0aCkuZGF0YS5wdWJsaWNVcmx9Cn0K
+import { db, result } from './data'
+
+export const logoFormats = 'image/png,image/jpeg,image/webp'
+export const logoFileError = 'Escolha PNG, JPEG ou WebP de até 2 MB.'
+
+export function isLogoFile(file:File) {
+  return logoFormats.split(',').includes(file.type) && file.size<=2097152
+}
+
+export async function uploadBusinessLogo(userId:string,file:File) {
+  const path=`${userId}/${crypto.randomUUID()}.${file.type.split('/')[1]}`
+  await result(db.storage.from('logos').upload(path,file))
+  return {path,url:db.storage.from('logos').getPublicUrl(path).data.publicUrl}
+}

@@ -1,1 +1,116 @@
-Y3JlYXRlIGV4dGVuc2lvbiBpZiBub3QgZXhpc3RzIGJ0cmVlX2dpc3Qgd2l0aCBzY2hlbWEgZXh0ZW5zaW9uczsKc2V0IGxvY2FsIHNlYXJjaF9wYXRoID0gcHVibGljLCBleHRlbnNpb25zOwoKY3JlYXRlIHRhYmxlIHB1YmxpYy5hc3NpbmF0dXJhcyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIHVzZXJfaWQgdXVpZCBub3QgbnVsbCByZWZlcmVuY2VzIGF1dGgudXNlcnMgb24gZGVsZXRlIGNhc2NhZGUgZGVmYXVsdCBhdXRoLnVpZCgpLAogIHBsYW5vX2lkIHV1aWQgbm90IG51bGwsCiAgY2xpZW50ZSB0ZXh0IG5vdCBudWxsLAogIHRlbGVmb25lIHRleHQgbm90IG51bGwsCiAgaW5pY2lvX2NpY2xvIHRpbWVzdGFtcHR6IG5vdCBudWxsLAogIGxhdmFnZW5zIGludCBub3QgbnVsbCBjaGVjayAobGF2YWdlbnMgYmV0d2VlbiAxIGFuZCAxMiksCiAgdmFsb3IgbnVtZXJpYygxMCwyKSBub3QgbnVsbCBjaGVjayAodmFsb3IgPiAwKSwKICBzdGF0dXMgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdhdGl2YScgY2hlY2sgKHN0YXR1cyBpbiAoJ2F0aXZhJywnZW5jZXJyYWRhJykpLAogIHVwZGF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwKICB1bmlxdWUodXNlcl9pZCxpZCksCiAgZm9yZWlnbiBrZXkodXNlcl9pZCxwbGFub19pZCkgcmVmZXJlbmNlcyBwdWJsaWMucGxhbm9zKHVzZXJfaWQsaWQpCik7CmFsdGVyIHRhYmxlIHB1YmxpYy5hc3NpbmF0dXJhcyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwpyZXZva2UgYWxsIG9uIHB1YmxpYy5hc3NpbmF0dXJhcyBmcm9tIGFub247CmdyYW50IHNlbGVjdCwgaW5zZXJ0LCB1cGRhdGUsIGRlbGV0ZSBvbiBwdWJsaWMuYXNzaW5hdHVyYXMgdG8gYXV0aGVudGljYXRlZDsKZ3JhbnQgYWxsIG9uIHB1YmxpYy5hc3NpbmF0dXJhcyB0byBzZXJ2aWNlX3JvbGU7CmNyZWF0ZSBwb2xpY3kgYXNzaW5hdHVyYXNfcHJvcHJpYXMgb24gcHVibGljLmFzc2luYXR1cmFzIGZvciBhbGwgdG8gYXV0aGVudGljYXRlZAp1c2luZyAodXNlcl9pZCA9IChzZWxlY3QgYXV0aC51aWQoKSkpIHdpdGggY2hlY2sgKHVzZXJfaWQgPSAoc2VsZWN0IGF1dGgudWlkKCkpKTsKY3JlYXRlIGluZGV4IGFzc2luYXR1cmFzX3N0YXR1cyBvbiBwdWJsaWMuYXNzaW5hdHVyYXModXNlcl9pZCxzdGF0dXMsaW5pY2lvX2NpY2xvKTsKY3JlYXRlIHRyaWdnZXIgdGdfc2V0X3VwZGF0ZWRfYXQgYmVmb3JlIHVwZGF0ZSBvbiBwdWJsaWMuYXNzaW5hdHVyYXMKZm9yIGVhY2ggcm93IGV4ZWN1dGUgZnVuY3Rpb24gcHVibGljLnRnX3NldF91cGRhdGVkX2F0KCk7CgphbHRlciB0YWJsZSBwdWJsaWMuYWdlbmRhbWVudG9zCiAgYWRkIGNvbHVtbiBhc3NpbmF0dXJhX2lkIHV1aWQsCiAgYWRkIGNvbHVtbiBmaW0gdGltZXN0YW1wdHosCiAgYWRkIGNvbnN0cmFpbnQgYWdlbmRhX2Fzc2luYXR1cmEgZm9yZWlnbiBrZXkodXNlcl9pZCxhc3NpbmF0dXJhX2lkKSByZWZlcmVuY2VzIHB1YmxpYy5hc3NpbmF0dXJhcyh1c2VyX2lkLGlkKTsKY3JlYXRlIGluZGV4IGFnZW5kYV9hc3NpbmF0dXJhX2lkeCBvbiBwdWJsaWMuYWdlbmRhbWVudG9zKHVzZXJfaWQsYXNzaW5hdHVyYV9pZCxpbmljaW8pIHdoZXJlIGFzc2luYXR1cmFfaWQgaXMgbm90IG51bGw7Cgp1cGRhdGUgcHVibGljLmFnZW5kYW1lbnRvcyBhIHNldCBmaW0gPSBhLmluaWNpbyArIG1ha2VfaW50ZXJ2YWwobWlucyA9PiBzLm1pbnV0b3MpCmZyb20gcHVibGljLnNlcnZpY29zIHMgd2hlcmUgcy5pZD1hLnNlcnZpY29faWQgYW5kIHMudXNlcl9pZD1hLnVzZXJfaWQ7CmFsdGVyIHRhYmxlIHB1YmxpYy5hZ2VuZGFtZW50b3MgYWx0ZXIgY29sdW1uIGZpbSBzZXQgbm90IG51bGw7CmFsdGVyIHRhYmxlIHB1YmxpYy5hZ2VuZGFtZW50b3MgYWRkIGNoZWNrIChmaW0gPiBpbmljaW8pOwphbHRlciB0YWJsZSBwdWJsaWMuYWdlbmRhbWVudG9zIGFkZCBjb25zdHJhaW50IGFnZW5kYV9ob3JhcmlvX29jdXBhZG8gZXhjbHVkZSB1c2luZyBnaXN0CiAgKHVzZXJfaWQgd2l0aCA9LCB0c3R6cmFuZ2UoaW5pY2lvLGZpbSwnWyknKSB3aXRoICYmKQogIHdoZXJlIChzdGF0dXMgaW4gKCdjb25maXJtYWRvJywnY29uY2x1aWRvJykpOwoKY3JlYXRlIGZ1bmN0aW9uIHB1YmxpYy5hZ2VuZGFfaG9yYXJpbygpIHJldHVybnMgdHJpZ2dlcgpsYW5ndWFnZSBwbHBnc3FsIHNldCBzZWFyY2hfcGF0aD0nJyBhcyAkJApkZWNsYXJlIGR1cmFjYW8gaW50OwpiZWdpbgogIGlmIHRnX29wID0gJ0lOU0VSVCcgdGhlbgogICAgc2VsZWN0IG1pbnV0b3MgaW50byBzdHJpY3QgZHVyYWNhbyBmcm9tIHB1YmxpYy5zZXJ2aWNvcyB3aGVyZSB1c2VyX2lkPW5ldy51c2VyX2lkIGFuZCBpZD1uZXcuc2Vydmljb19pZDsKICAgIG5ldy5maW0gOj0gbmV3LmluaWNpbyArIG1ha2VfaW50ZXJ2YWwobWlucz0+ZHVyYWNhbyk7CiAgZWxzaWYgbmV3LmluaWNpbyBpcyBkaXN0aW5jdCBmcm9tIG9sZC5pbmljaW8gb3IgbmV3LnNlcnZpY29faWQgaXMgZGlzdGluY3QgZnJvbSBvbGQuc2Vydmljb19pZCB0aGVuCiAgICBzZWxlY3QgbWludXRvcyBpbnRvIHN0cmljdCBkdXJhY2FvIGZyb20gcHVibGljLnNlcnZpY29zIHdoZXJlIHVzZXJfaWQ9bmV3LnVzZXJfaWQgYW5kIGlkPW5ldy5zZXJ2aWNvX2lkOwogICAgbmV3LmZpbSA6PSBuZXcuaW5pY2lvICsgbWFrZV9pbnRlcnZhbChtaW5zPT5kdXJhY2FvKTsKICBlbHNlCiAgICBuZXcuZmltIDo9IG9sZC5maW07CiAgZW5kIGlmOwogIGlmIChuZXcuaW5pY2lvIGF0IHRpbWUgem9uZSAnQW1lcmljYS9Gb3J0YWxlemEnKTo6dGltZSA8IHRpbWUgJzA4OjAwJwogICAgb3IgKG5ldy5maW0gYXQgdGltZSB6b25lICdBbWVyaWNhL0ZvcnRhbGV6YScpOjp0aW1lID4gdGltZSAnMTg6MDAnCiAgICBvciAobmV3LmZpbSBhdCB0aW1lIHpvbmUgJ0FtZXJpY2EvRm9ydGFsZXphJyk6OmRhdGUgPD4gKG5ldy5pbmljaW8gYXQgdGltZSB6b25lICdBbWVyaWNhL0ZvcnRhbGV6YScpOjpkYXRlCiAgdGhlbiByYWlzZSBleGNlcHRpb24gJ0F0ZW5kaW1lbnRvIGZvcmEgZG8gZXhwZWRpZW50ZS4nIHVzaW5nIGVycmNvZGU9JzIyMDIzJzsKICBlbmQgaWY7CiAgcmV0dXJuIG5ldzsKZW5kICQkOwpjcmVhdGUgdHJpZ2dlciBhZ2VuZGFfaG9yYXJpbyBiZWZvcmUgaW5zZXJ0IG9yIHVwZGF0ZSBvZiBpbmljaW8sc2Vydmljb19pZCxmaW0gb24gcHVibGljLmFnZW5kYW1lbnRvcwpmb3IgZWFjaCByb3cgZXhlY3V0ZSBmdW5jdGlvbiBwdWJsaWMuYWdlbmRhX2hvcmFyaW8oKTsKCmNyZWF0ZSBmdW5jdGlvbiBwdWJsaWMuY29uZmlybWFyX2FnZW5kYW1lbnRvKHBfaWQgdXVpZCkgcmV0dXJucyB2b2lkCmxhbmd1YWdlIHBscGdzcWwgc2V0IHNlYXJjaF9wYXRoPScnIGFzICQkCmRlY2xhcmUKICBwZWRpZG8gcHVibGljLmFnZW5kYW1lbnRvczsKICBwbGFubyBwdWJsaWMucGxhbm9zOwogIGFzc2luYXR1cmEgdXVpZDsKICBpIGludDsKYmVnaW4KICBzZWxlY3QgKiBpbnRvIHN0cmljdCBwZWRpZG8gZnJvbSBwdWJsaWMuYWdlbmRhbWVudG9zIHdoZXJlIGlkPXBfaWQgYW5kIHVzZXJfaWQ9YXV0aC51aWQoKSBmb3IgdXBkYXRlOwogIGlmIHBlZGlkby5zdGF0dXMgPD4gJ3BlbmRlbnRlJyBvciBwZWRpZG8uaW5pY2lvIDw9IG5vdygpIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnRXNjb2xoYSB1bSBwZWRpZG8gcGVuZGVudGUgY29tIGRhdGEgZnV0dXJhLicgdXNpbmcgZXJyY29kZT0nMjIwMjMnOwogIGVuZCBpZjsKICBpZiBwZWRpZG8ucGxhbm9faWQgaXMgbm90IG51bGwgdGhlbgogICAgc2VsZWN0ICogaW50byBzdHJpY3QgcGxhbm8gZnJvbSBwdWJsaWMucGxhbm9zIHdoZXJlIHVzZXJfaWQ9cGVkaWRvLnVzZXJfaWQgYW5kIGlkPXBlZGlkby5wbGFub19pZCBhbmQgYXRpdm87CiAgICBpbnNlcnQgaW50byBwdWJsaWMuYXNzaW5hdHVyYXModXNlcl9pZCxwbGFub19pZCxjbGllbnRlLHRlbGVmb25lLGluaWNpb19jaWNsbyxsYXZhZ2Vucyx2YWxvcikKICAgIHZhbHVlcyhwZWRpZG8udXNlcl9pZCxwbGFuby5pZCxwZWRpZG8uY2xpZW50ZSxwZWRpZG8udGVsZWZvbmUscGVkaWRvLmluaWNpbyxwbGFuby5sYXZhZ2VucyxwZWRpZG8udmFsb3IpCiAgICByZXR1cm5pbmcgaWQgaW50byBhc3NpbmF0dXJhOwogICAgZm9yIGkgaW4gMS4ucGxhbm8ubGF2YWdlbnMtMSBsb29wCiAgICAgIGluc2VydCBpbnRvIHB1YmxpYy5hZ2VuZGFtZW50b3ModXNlcl9pZCxzZXJ2aWNvX2lkLGJhaXJyb19pZCxwbGFub19pZCxhc3NpbmF0dXJhX2lkLGNsaWVudGUsdGVsZWZvbmUsZW5kZXJlY28saW5pY2lvLHN0YXR1cyx2YWxvcikKICAgICAgdmFsdWVzKHBlZGlkby51c2VyX2lkLHBlZGlkby5zZXJ2aWNvX2lkLHBlZGlkby5iYWlycm9faWQscGxhbm8uaWQsYXNzaW5hdHVyYSxwZWRpZG8uY2xpZW50ZSxwZWRpZG8udGVsZWZvbmUsCiAgICAgICAgcGVkaWRvLmVuZGVyZWNvLHBlZGlkby5pbmljaW8rbWFrZV9pbnRlcnZhbChkYXlzPT5pKmxlYXN0KDcsMjgvcGxhbm8ubGF2YWdlbnMpKSwnY29uZmlybWFkbycsMCk7CiAgICBlbmQgbG9vcDsKICBlbmQgaWY7CiAgdXBkYXRlIHB1YmxpYy5hZ2VuZGFtZW50b3Mgc2V0IHN0YXR1cz0nY29uZmlybWFkbycsIGFzc2luYXR1cmFfaWQ9YXNzaW5hdHVyYSB3aGVyZSBpZD1wX2lkOwplbmQgJCQ7CgpjcmVhdGUgZnVuY3Rpb24gcHVibGljLnJlbm92YXJfYXNzaW5hdHVyYShwX2lkIHV1aWQpIHJldHVybnMgdm9pZApsYW5ndWFnZSBwbHBnc3FsIHNldCBzZWFyY2hfcGF0aD0nJyBhcyAkJApkZWNsYXJlCiAgY29udHJhdG8gcHVibGljLmFzc2luYXR1cmFzOwogIG1vZGVsbyBwdWJsaWMuYWdlbmRhbWVudG9zOwogIHByb3hpbW8gdGltZXN0YW1wdHo7CiAgaSBpbnQ7CmJlZ2luCiAgc2VsZWN0ICogaW50byBzdHJpY3QgY29udHJhdG8gZnJvbSBwdWJsaWMuYXNzaW5hdHVyYXMgd2hlcmUgaWQ9cF9pZCBhbmQgdXNlcl9pZD1hdXRoLnVpZCgpIGZvciB1cGRhdGU7CiAgaWYgY29udHJhdG8uc3RhdHVzIDw+ICdhdGl2YScgb3IgY29udHJhdG8uaW5pY2lvX2NpY2xvID4gbm93KCkgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdBc3NpbmF0dXJhIGluZGlzcG9uw612ZWwgcGFyYSByZW5vdmHDp8Ojby4nIHVzaW5nIGVycmNvZGU9JzIyMDIzJzsKICBlbmQgaWY7CiAgcHJveGltbyA6PSAoKGNvbnRyYXRvLmluaWNpb19jaWNsbyBhdCB0aW1lIHpvbmUgJ0FtZXJpY2EvRm9ydGFsZXphJykgKyBpbnRlcnZhbCAnMSBtb250aCcpIGF0IHRpbWUgem9uZSAnQW1lcmljYS9Gb3J0YWxlemEnOwogIGlmIHByb3hpbW8gPD0gbm93KCkgdGhlbiByYWlzZSBleGNlcHRpb24gJ0NpY2xvIHZlbmNpZG8uIFNvbGljaXRlIG5vdm8gYWdlbmRhbWVudG8uJyB1c2luZyBlcnJjb2RlPScyMjAyMyc7IGVuZCBpZjsKICBzZWxlY3QgKiBpbnRvIHN0cmljdCBtb2RlbG8gZnJvbSBwdWJsaWMuYWdlbmRhbWVudG9zIHdoZXJlIHVzZXJfaWQ9Y29udHJhdG8udXNlcl9pZCBhbmQgYXNzaW5hdHVyYV9pZD1wX2lkIG9yZGVyIGJ5IGluaWNpbyBsaW1pdCAxOwogIGZvciBpIGluIDAuLmNvbnRyYXRvLmxhdmFnZW5zLTEgbG9vcAogICAgaW5zZXJ0IGludG8gcHVibGljLmFnZW5kYW1lbnRvcyh1c2VyX2lkLHNlcnZpY29faWQsYmFpcnJvX2lkLHBsYW5vX2lkLGFzc2luYXR1cmFfaWQsY2xpZW50ZSx0ZWxlZm9uZSxlbmRlcmVjbyxpbmljaW8sc3RhdHVzLHZhbG9yKQogICAgdmFsdWVzKGNvbnRyYXRvLnVzZXJfaWQsbW9kZWxvLnNlcnZpY29faWQsbW9kZWxvLmJhaXJyb19pZCxjb250cmF0by5wbGFub19pZCxjb250cmF0by5pZCxjb250cmF0by5jbGllbnRlLGNvbnRyYXRvLnRlbGVmb25lLAogICAgICBtb2RlbG8uZW5kZXJlY28scHJveGltbyttYWtlX2ludGVydmFsKGRheXM9PmkqbGVhc3QoNywyOC9jb250cmF0by5sYXZhZ2VucykpLCdjb25maXJtYWRvJyxjYXNlIHdoZW4gaT0wIHRoZW4gY29udHJhdG8udmFsb3IgZWxzZSAwIGVuZCk7CiAgZW5kIGxvb3A7CiAgdXBkYXRlIHB1YmxpYy5hc3NpbmF0dXJhcyBzZXQgaW5pY2lvX2NpY2xvPXByb3hpbW8gd2hlcmUgaWQ9cF9pZDsKZW5kICQkOwoKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMuY29uZmlybWFyX2FnZW5kYW1lbnRvKHV1aWQpLHB1YmxpYy5yZW5vdmFyX2Fzc2luYXR1cmEodXVpZCkgZnJvbSBwdWJsaWMsYW5vbjsKZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMuY29uZmlybWFyX2FnZW5kYW1lbnRvKHV1aWQpLHB1YmxpYy5yZW5vdmFyX2Fzc2luYXR1cmEodXVpZCkgdG8gYXV0aGVudGljYXRlZDsKDQo=
+create extension if not exists btree_gist with schema extensions;
+set local search_path = public, extensions;
+
+create table public.assinaturas (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users on delete cascade default auth.uid(),
+  plano_id uuid not null,
+  cliente text not null,
+  telefone text not null,
+  inicio_ciclo timestamptz not null,
+  lavagens int not null check (lavagens between 1 and 12),
+  valor numeric(10,2) not null check (valor > 0),
+  status text not null default 'ativa' check (status in ('ativa','encerrada')),
+  updated_at timestamptz not null default now(),
+  unique(user_id,id),
+  foreign key(user_id,plano_id) references public.planos(user_id,id)
+);
+alter table public.assinaturas enable row level security;
+revoke all on public.assinaturas from anon;
+grant select, insert, update, delete on public.assinaturas to authenticated;
+grant all on public.assinaturas to service_role;
+create policy assinaturas_proprias on public.assinaturas for all to authenticated
+using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create index assinaturas_status on public.assinaturas(user_id,status,inicio_ciclo);
+create trigger tg_set_updated_at before update on public.assinaturas
+for each row execute function public.tg_set_updated_at();
+
+alter table public.agendamentos
+  add column assinatura_id uuid,
+  add column fim timestamptz,
+  add constraint agenda_assinatura foreign key(user_id,assinatura_id) references public.assinaturas(user_id,id);
+create index agenda_assinatura_idx on public.agendamentos(user_id,assinatura_id,inicio) where assinatura_id is not null;
+
+update public.agendamentos a set fim = a.inicio + make_interval(mins => s.minutos)
+from public.servicos s where s.id=a.servico_id and s.user_id=a.user_id;
+alter table public.agendamentos alter column fim set not null;
+alter table public.agendamentos add check (fim > inicio);
+alter table public.agendamentos add constraint agenda_horario_ocupado exclude using gist
+  (user_id with =, tstzrange(inicio,fim,'[)') with &&)
+  where (status in ('confirmado','concluido'));
+
+create function public.agenda_horario() returns trigger
+language plpgsql set search_path='' as $$
+declare duracao int;
+begin
+  if tg_op = 'INSERT' then
+    select minutos into strict duracao from public.servicos where user_id=new.user_id and id=new.servico_id;
+    new.fim := new.inicio + make_interval(mins=>duracao);
+  elsif new.inicio is distinct from old.inicio or new.servico_id is distinct from old.servico_id then
+    select minutos into strict duracao from public.servicos where user_id=new.user_id and id=new.servico_id;
+    new.fim := new.inicio + make_interval(mins=>duracao);
+  else
+    new.fim := old.fim;
+  end if;
+  if (new.inicio at time zone 'America/Fortaleza')::time < time '08:00'
+    or (new.fim at time zone 'America/Fortaleza')::time > time '18:00'
+    or (new.fim at time zone 'America/Fortaleza')::date <> (new.inicio at time zone 'America/Fortaleza')::date
+  then raise exception 'Atendimento fora do expediente.' using errcode='22023';
+  end if;
+  return new;
+end $$;
+create trigger agenda_horario before insert or update of inicio,servico_id,fim on public.agendamentos
+for each row execute function public.agenda_horario();
+
+create function public.confirmar_agendamento(p_id uuid) returns void
+language plpgsql set search_path='' as $$
+declare
+  pedido public.agendamentos;
+  plano public.planos;
+  assinatura uuid;
+  i int;
+begin
+  select * into strict pedido from public.agendamentos where id=p_id and user_id=auth.uid() for update;
+  if pedido.status <> 'pendente' or pedido.inicio <= now() then
+    raise exception 'Escolha um pedido pendente com data futura.' using errcode='22023';
+  end if;
+  if pedido.plano_id is not null then
+    select * into strict plano from public.planos where user_id=pedido.user_id and id=pedido.plano_id and ativo;
+    insert into public.assinaturas(user_id,plano_id,cliente,telefone,inicio_ciclo,lavagens,valor)
+    values(pedido.user_id,plano.id,pedido.cliente,pedido.telefone,pedido.inicio,plano.lavagens,pedido.valor)
+    returning id into assinatura;
+    for i in 1..plano.lavagens-1 loop
+      insert into public.agendamentos(user_id,servico_id,bairro_id,plano_id,assinatura_id,cliente,telefone,endereco,inicio,status,valor)
+      values(pedido.user_id,pedido.servico_id,pedido.bairro_id,plano.id,assinatura,pedido.cliente,pedido.telefone,
+        pedido.endereco,pedido.inicio+make_interval(days=>i*least(7,28/plano.lavagens)),'confirmado',0);
+    end loop;
+  end if;
+  update public.agendamentos set status='confirmado', assinatura_id=assinatura where id=p_id;
+end $$;
+
+create function public.renovar_assinatura(p_id uuid) returns void
+language plpgsql set search_path='' as $$
+declare
+  contrato public.assinaturas;
+  modelo public.agendamentos;
+  proximo timestamptz;
+  i int;
+begin
+  select * into strict contrato from public.assinaturas where id=p_id and user_id=auth.uid() for update;
+  if contrato.status <> 'ativa' or contrato.inicio_ciclo > now() then
+    raise exception 'Assinatura indisponível para renovação.' using errcode='22023';
+  end if;
+  proximo := ((contrato.inicio_ciclo at time zone 'America/Fortaleza') + interval '1 month') at time zone 'America/Fortaleza';
+  if proximo <= now() then raise exception 'Ciclo vencido. Solicite novo agendamento.' using errcode='22023'; end if;
+  select * into strict modelo from public.agendamentos where user_id=contrato.user_id and assinatura_id=p_id order by inicio limit 1;
+  for i in 0..contrato.lavagens-1 loop
+    insert into public.agendamentos(user_id,servico_id,bairro_id,plano_id,assinatura_id,cliente,telefone,endereco,inicio,status,valor)
+    values(contrato.user_id,modelo.servico_id,modelo.bairro_id,contrato.plano_id,contrato.id,contrato.cliente,contrato.telefone,
+      modelo.endereco,proximo+make_interval(days=>i*least(7,28/contrato.lavagens)),'confirmado',case when i=0 then contrato.valor else 0 end);
+  end loop;
+  update public.assinaturas set inicio_ciclo=proximo where id=p_id;
+end $$;
+
+revoke all on function public.confirmar_agendamento(uuid),public.renovar_assinatura(uuid) from public,anon;
+grant execute on function public.confirmar_agendamento(uuid),public.renovar_assinatura(uuid) to authenticated;
+

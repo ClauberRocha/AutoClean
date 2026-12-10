@@ -1,1 +1,19 @@
-aW1wb3J0IHsgdXNlUXVlcnkgfSBmcm9tICdAdGFuc3RhY2svcmVhY3QtcXVlcnknCmltcG9ydCB7IG1vbmV5IH0gZnJvbSAnLi4vZGF0YScKaW1wb3J0IHsgY2hhcmdlS2V5LCBsb2FkQ2hhcmdlLCBwYXltZW50U3RhdHVzTGFiZWxzIH0gZnJvbSAnLi4vcGF5bWVudHMnCmltcG9ydCB7IHVzZVNlc3Npb24gfSBmcm9tICcuLi9zZXNzaW9uJwoKZXhwb3J0IGZ1bmN0aW9uIEJvb2tpbmdQYXltZW50QWN0aW9uKHtib29raW5nSWQsbW9udGhseSxvcGVufTp7Ym9va2luZ0lkOnN0cmluZzttb250aGx5OmJvb2xlYW47b3BlbjooKT0+dm9pZH0pIHsKICBjb25zdCB1c2VyPXVzZVNlc3Npb24oKSEudXNlci5pZAogIGNvbnN0IHF1ZXJ5PXVzZVF1ZXJ5KHtxdWVyeUtleTpjaGFyZ2VLZXkodXNlcixib29raW5nSWQpLHF1ZXJ5Rm46KCk9PmxvYWRDaGFyZ2UoYm9va2luZ0lkKX0pCiAgY29uc3QgY2hhcmdlPXF1ZXJ5LmRhdGEKICByZXR1cm4gPHNlY3Rpb24gY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIgZ2FwLTIgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLWJvcmRlciBwLTMgdGV4dC1zbSIgYXJpYS1sYWJlbD0iUGFnYW1lbnRvIGRvIGFnZW5kYW1lbnRvIj4KICAgIDxkaXYgY2xhc3NOYW1lPSJtci1hdXRvIj4KICAgICAgPHAgY2xhc3NOYW1lPXtgZm9udC1zZW1pYm9sZCAke2NoYXJnZT8uc3RhdHVzPT09J3BlbmRlbnRlJz8ndGV4dC1kZXN0cnVjdGl2ZSc6Jyd9YH0+e21vbnRobHk/J01lbnNhbGlkYWRlJzonUGFnYW1lbnRvJ317Y2hhcmdlP2AgwrcgJHtwYXltZW50U3RhdHVzTGFiZWxzW2NoYXJnZS5zdGF0dXNdfWA6Jyd9PC9wPgogICAgICB7Y2hhcmdlICYmIDxwIGNsYXNzTmFtZT0idGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj57Y2hhcmdlLnN0YXR1cz09PSdwYWdvJz9gUmVjZWJpZG8gJHttb25leShOdW1iZXIoY2hhcmdlLnZhbG9yX3BhZ28pKX1gOmBTYWxkbyAke21vbmV5KE51bWJlcihjaGFyZ2Uuc2FsZG8pKX1gfTwvcD59CiAgICA8L2Rpdj4KICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9e2NoYXJnZT8uc3RhdHVzPT09J3BhZ28nPydidG4gc2Vjb25kYXJ5JzonYnRuJ30gb25DbGljaz17b3Blbn0+CiAgICAgIHtjaGFyZ2U/LnN0YXR1cz09PSdwYWdvJz8nVmVyIHJlY2ViaW1lbnRvcyc6bW9udGhseT8nUmVnaXN0cmFyIG1lbnNhbGlkYWRlJzonUmVnaXN0cmFyIHBhZ2FtZW50byd9CiAgICA8L2J1dHRvbj4KICA8L3NlY3Rpb24+Cn0K
+import { useQuery } from '@tanstack/react-query'
+import { money } from '../data'
+import { chargeKey, loadCharge, paymentStatusLabels } from '../payments'
+import { useSession } from '../session'
+
+export function BookingPaymentAction({bookingId,monthly,open}:{bookingId:string;monthly:boolean;open:()=>void}) {
+  const user=useSession()!.user.id
+  const query=useQuery({queryKey:chargeKey(user,bookingId),queryFn:()=>loadCharge(bookingId)})
+  const charge=query.data
+  return <section className="flex flex-wrap items-center gap-2 rounded-xl border border-border p-3 text-sm" aria-label="Pagamento do agendamento">
+    <div className="mr-auto">
+      <p className={`font-semibold ${charge?.status==='pendente'?'text-destructive':''}`}>{monthly?'Mensalidade':'Pagamento'}{charge?` · ${paymentStatusLabels[charge.status]}`:''}</p>
+      {charge && <p className="text-muted-foreground">{charge.status==='pago'?`Recebido ${money(Number(charge.valor_pago))}`:`Saldo ${money(Number(charge.saldo))}`}</p>}
+    </div>
+    <button type="button" className={charge?.status==='pago'?'btn secondary':'btn'} onClick={open}>
+      {charge?.status==='pago'?'Ver recebimentos':monthly?'Registrar mensalidade':'Registrar pagamento'}
+    </button>
+  </section>
+}

@@ -1,1 +1,41 @@
-QGltcG9ydCB1cmwoJ2h0dHBzOi8vZm9udHMuZ29vZ2xlYXBpcy5jb20vY3NzMj9mYW1pbHk9SW50ZXI6d2dodEA0MDA7NTAwOzYwMDs3MDA7ODAwJmRpc3BsYXk9c3dhcCcpOwpAdGFpbHdpbmQgYmFzZTsKQHRhaWx3aW5kIGNvbXBvbmVudHM7CkB0YWlsd2luZCB1dGlsaXRpZXM7CgpAbGF5ZXIgYmFzZSB7CiAgOnJvb3QgewogICAgLS1iYWNrZ3JvdW5kOiAyMTAgMzMlIDk4JTsgLS1mb3JlZ3JvdW5kOiAyMTggNDUlIDEzJTsKICAgIC0tY2FyZDogMCAwJSAxMDAlOyAtLWNhcmQtZm9yZWdyb3VuZDogMjE4IDQ1JSAxMyU7CiAgICAtLXByaW1hcnk6IDIwMSA5NiUgMzIlOyAtLXByaW1hcnktZm9yZWdyb3VuZDogMCAwJSAxMDAlOwogICAgLS1tdXRlZDogMjEzIDMwJSA5MyU7IC0tbXV0ZWQtZm9yZWdyb3VuZDogMjE2IDIwJSAzOCU7CiAgICAtLWFjY2VudDogMTk4IDgzJSA5MSU7IC0tYWNjZW50LWZvcmVncm91bmQ6IDIwMiA5MiUgMjMlOwogICAgLS1ib3JkZXI6IDIxNCAyOSUgODYlOyAtLWlucHV0OiAyMTQgMjklIDg2JTsgLS1yaW5nOiAyMDEgOTYlIDMyJTsKICAgIC0tZGVzdHJ1Y3RpdmU6IDAgNzIlIDQzJTsgLS1kZXN0cnVjdGl2ZS1mb3JlZ3JvdW5kOiAwIDAlIDEwMCU7CiAgICAtLXNlY29uZGFyeTogMjEzIDMwJSA5MyU7IC0tc2Vjb25kYXJ5LWZvcmVncm91bmQ6IDIxOCA0NSUgMTMlOwogICAgLS1wb3BvdmVyOiAwIDAlIDEwMCU7IC0tcG9wb3Zlci1mb3JlZ3JvdW5kOiAyMTggNDUlIDEzJTsKICB9CiAgLmRhcmsgewogICAgLS1iYWNrZ3JvdW5kOiAyMTkgNDUlIDEwJTsgLS1mb3JlZ3JvdW5kOiAyMTMgMzYlIDkzJTsKICAgIC0tY2FyZDogMjE4IDQwJSAxNSU7IC0tY2FyZC1mb3JlZ3JvdW5kOiAyMTMgMzYlIDkzJTsKICAgIC0tcHJpbWFyeTogMTk5IDg3JSA2NSU7IC0tcHJpbWFyeS1mb3JlZ3JvdW5kOiAyMTkgNDUlIDEwJTsKICAgIC0tbXV0ZWQ6IDIxNyAyOSUgMjElOyAtLW11dGVkLWZvcmVncm91bmQ6IDIxMyAyMyUgNzMlOwogICAgLS1hY2NlbnQ6IDIwMiA1NSUgMjIlOyAtLWFjY2VudC1mb3JlZ3JvdW5kOiAxOTggNzglIDg2JTsKICAgIC0tYm9yZGVyOiAyMTcgMjYlIDMyJTsgLS1pbnB1dDogMjE3IDI2JSAzMiU7IC0tcmluZzogMTk5IDg3JSA2NSU7CiAgICAtLWRlc3RydWN0aXZlOiAwIDgwJSA3MCU7IC0tZGVzdHJ1Y3RpdmUtZm9yZWdyb3VuZDogMCAwJSAxMCU7CiAgICAtLXNlY29uZGFyeTogMjE3IDI5JSAyMSU7IC0tc2Vjb25kYXJ5LWZvcmVncm91bmQ6IDIxMyAzNiUgOTMlOwogICAgLS1wb3BvdmVyOiAyMTggNDAlIDE1JTsgLS1wb3BvdmVyLWZvcmVncm91bmQ6IDIxMyAzNiUgOTMlOwogIH0KICBib2R5IHsgQGFwcGx5IGJnLWJhY2tncm91bmQgZm9udC1zYW5zIHRleHQtZm9yZWdyb3VuZCBhbnRpYWxpYXNlZDsgfQogIGgxLGgyLGgzIHsgQGFwcGx5IGZvbnQtYm9sZCB0cmFja2luZy1bLTAuMDJlbV07IH0KICA6Zm9jdXMtdmlzaWJsZSB7IEBhcHBseSBvdXRsaW5lIG91dGxpbmUtMiBvdXRsaW5lLW9mZnNldC0yIG91dGxpbmUtcmluZzsgfQp9CkBsYXllciBjb21wb25lbnRzIHsKICAuc2hlbGwgeyBAYXBwbHkgbXgtYXV0byB3LWZ1bGwgbWF4LXctN3hsIHB4LTQgc206cHgtNjsgfQogIC5jYXJkIHsgQGFwcGx5IG1pbi13LTAgcm91bmRlZC0yeGwgYm9yZGVyIGJvcmRlci1ib3JkZXIgYmctY2FyZCBwLTUgc2hhZG93LXNtIHNtOnAtNjsgfQogIC5idG4geyBAYXBwbHkgaW5saW5lLWZsZXggbWluLWgtMTEgaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIGdhcC0yIHJvdW5kZWQteGwgYmctcHJpbWFyeSBweC00IHB5LTIgdGV4dC1jZW50ZXIgdGV4dC1zbSBmb250LXNlbWlib2xkIHRleHQtcHJpbWFyeS1mb3JlZ3JvdW5kIHRyYW5zaXRpb24gZHVyYXRpb24tMjAwIGhvdmVyOmJyaWdodG5lc3MtMTEwIGFjdGl2ZTpzY2FsZS1bMC45OF0gZGlzYWJsZWQ6b3BhY2l0eS01MDsgfQogIC5zZWNvbmRhcnkgeyBAYXBwbHkgYmctbXV0ZWQgdGV4dC1mb3JlZ3JvdW5kOyB9CiAgLmZpZWxkIHsgQGFwcGx5IG10LTEgYmxvY2sgbWluLWgtMTEgdy1mdWxsIG1pbi13LTAgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLWlucHV0IGJnLWNhcmQgcHgtMyBweS0yIHRleHQtYmFzZSB0ZXh0LWZvcmVncm91bmQ7IH0KICAubGFiZWwgeyBAYXBwbHkgYmxvY2sgdGV4dC1zbSBmb250LXNlbWlib2xkOyB9CiAgLmhlYWRpbmcgeyBAYXBwbHkgdGV4dC0zeGwgc206dGV4dC00eGw7IH0KfQo=
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%; --foreground: 218 45% 13%;
+    --card: 0 0% 100%; --card-foreground: 218 45% 13%;
+    --primary: 201 96% 32%; --primary-foreground: 0 0% 100%;
+    --muted: 213 30% 93%; --muted-foreground: 216 20% 38%;
+    --accent: 198 83% 91%; --accent-foreground: 202 92% 23%;
+    --border: 214 29% 86%; --input: 214 29% 86%; --ring: 201 96% 32%;
+    --destructive: 0 72% 43%; --destructive-foreground: 0 0% 100%;
+    --secondary: 213 30% 93%; --secondary-foreground: 218 45% 13%;
+    --popover: 0 0% 100%; --popover-foreground: 218 45% 13%;
+  }
+  .dark {
+    --background: 219 45% 10%; --foreground: 213 36% 93%;
+    --card: 218 40% 15%; --card-foreground: 213 36% 93%;
+    --primary: 199 87% 65%; --primary-foreground: 219 45% 10%;
+    --muted: 217 29% 21%; --muted-foreground: 213 23% 73%;
+    --accent: 202 55% 22%; --accent-foreground: 198 78% 86%;
+    --border: 217 26% 32%; --input: 217 26% 32%; --ring: 199 87% 65%;
+    --destructive: 0 80% 70%; --destructive-foreground: 0 0% 10%;
+    --secondary: 217 29% 21%; --secondary-foreground: 213 36% 93%;
+    --popover: 218 40% 15%; --popover-foreground: 213 36% 93%;
+  }
+  body { @apply bg-background font-sans text-foreground antialiased; }
+  h1,h2,h3 { @apply font-bold tracking-[-0.02em]; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-ring; }
+}
+@layer components {
+  .shell { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+  .card { @apply min-w-0 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-center text-sm font-semibold text-primary-foreground transition duration-200 hover:brightness-110 active:scale-[0.98] disabled:opacity-50; }
+  .secondary { @apply bg-muted text-foreground; }
+  .field { @apply mt-1 block min-h-11 w-full min-w-0 rounded-xl border border-input bg-card px-3 py-2 text-base text-foreground; }
+  .label { @apply block text-sm font-semibold; }
+  .heading { @apply text-3xl sm:text-4xl; }
+}

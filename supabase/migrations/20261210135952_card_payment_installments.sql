@@ -1,1 +1,84 @@
-YWx0ZXIgdGFibGUgcHVibGljLnJlY2ViaW1lbnRvcwogIGFkZCBjb2x1bW4gcGFyY2VsYXMgaW50ZWdlciwKICBkcm9wIGNvbnN0cmFpbnQgcmVjZWJpbWVudG9zX2Zvcm1hX2NoZWNrLAogIGFkZCBjb25zdHJhaW50IHJlY2ViaW1lbnRvc19mb3JtYV9jaGVjayBjaGVjayAoZm9ybWEgaW4gKCdwaXgnLCdjYXJ0YW8nLCdjcmVkaXRvJywnZGViaXRvJywnZGluaGVpcm8nLCdvdXRybycpKSwKICBhZGQgY29uc3RyYWludCByZWNlYmltZW50b3NfcGFyY2VsYXNfY2hlY2sgY2hlY2sgKAogICAgKGZvcm1hPSdjcmVkaXRvJyBhbmQgcGFyY2VsYXMgaXMgbm90IG51bGwgYW5kIHBhcmNlbGFzPj0xKQogICAgb3IgKGZvcm1hPD4nY3JlZGl0bycgYW5kIHBhcmNlbGFzIGlzIG51bGwpCiAgKTsKCmNyZWF0ZSBmdW5jdGlvbiBwdWJsaWMuYXR1YWxpemFyX3JlY2ViaW1lbnRvKAogIHBfY29icmFuY2EgdXVpZCxwX3ZlcnNhbyB0aW1lc3RhbXB0eixwX3RheGEgbnVtZXJpYyxwX2Rlc2NvbnRvIG51bWVyaWMsCiAgcF92YWxvciBudW1lcmljLHBfZm9ybWEgdGV4dCxwX29wZXJhY2FvIHV1aWQscF9wYXJjZWxhcyBpbnRlZ2VyCikgcmV0dXJucyB1dWlkCmxhbmd1YWdlIHBscGdzcWwgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGg9JycgYXMgJCQKZGVjbGFyZQogIGNvbnRhIHV1aWQ6PWF1dGgudWlkKCk7CiAgY29icmFuY2EgcHVibGljLmNvYnJhbmNhczsKICBwZWRpZG8gcHVibGljLmFnZW5kYW1lbnRvczsKICBhbnRlcmlvciBwdWJsaWMucmVjZWJpbWVudG9zOwogIHNhbGRvX25vdm8gbnVtZXJpYzsKICByZWNpYm8gdXVpZDsKYmVnaW4KICBpZiBjb250YSBpcyBudWxsIHRoZW4gcmFpc2UgZXhjZXB0aW9uICdBY2Vzc28gcmVzdHJpdG8uJyB1c2luZyBlcnJjb2RlPSc0MjUwMSc7IGVuZCBpZjsKCiAgLS0gRm9sbG93IHRoZSBib29raW5nLXRoZW4tY2hhcmdlIGxvY2sgb3JkZXIgdXNlZCBieSB0aGUgYm9va2luZyBzdGF0dXMgdHJpZ2dlci4KICBzZWxlY3QgYS4qIGludG8gcGVkaWRvIGZyb20gcHVibGljLmFnZW5kYW1lbnRvcyBhCiAgam9pbiBwdWJsaWMuY29icmFuY2FzIGMgb24gYy51c2VyX2lkPWEudXNlcl9pZCBhbmQgYy5hZ2VuZGFtZW50b19pZD1hLmlkCiAgd2hlcmUgYy5pZD1wX2NvYnJhbmNhIGFuZCBhLnVzZXJfaWQ9Y29udGEgZm9yIHVwZGF0ZSBvZiBhOwogIGlmIG5vdCBmb3VuZCB0aGVuIHJhaXNlIGV4Y2VwdGlvbiAnQ29icmFuw6dhIGluZGlzcG9uw612ZWwuJyB1c2luZyBlcnJjb2RlPSc0MjUwMSc7IGVuZCBpZjsKICBzZWxlY3QgKiBpbnRvIHN0cmljdCBjb2JyYW5jYSBmcm9tIHB1YmxpYy5jb2JyYW5jYXMgd2hlcmUgaWQ9cF9jb2JyYW5jYSBhbmQgdXNlcl9pZD1jb250YSBmb3IgdXBkYXRlOwoKICBpZiBwX29wZXJhY2FvIGlzIG5vdCBudWxsIHRoZW4KICAgIHNlbGVjdCAqIGludG8gYW50ZXJpb3IgZnJvbSBwdWJsaWMucmVjZWJpbWVudG9zIHdoZXJlIHVzZXJfaWQ9Y29udGEgYW5kIG9wZXJhY2FvX2lkPXBfb3BlcmFjYW87CiAgICBpZiBmb3VuZCB0aGVuCiAgICAgIGlmIGFudGVyaW9yLmNvYnJhbmNhX2lkPD5wX2NvYnJhbmNhIG9yIGFudGVyaW9yLnZhbG9yIGlzIGRpc3RpbmN0IGZyb20gcF92YWxvciBvciBhbnRlcmlvci5mb3JtYSBpcyBkaXN0aW5jdCBmcm9tIHBfZm9ybWEKICAgICAgICBvciBhbnRlcmlvci5wYXJjZWxhcyBpcyBkaXN0aW5jdCBmcm9tIHBfcGFyY2VsYXMKICAgICAgdGhlbiByYWlzZSBleGNlcHRpb24gJ09wZXJhw6fDo28gZGUgcmVjZWJpbWVudG8gaW52w6FsaWRhLicgdXNpbmcgZXJyY29kZT0nMjIwMjMnOyBlbmQgaWY7CiAgICAgIHJldHVybiBhbnRlcmlvci5pZDsKICAgIGVuZCBpZjsKICBlbmQgaWY7CiAgaWYgcGVkaWRvLnN0YXR1cyBub3QgaW4gKCdjb25maXJtYWRvJywnY29uY2x1aWRvJykgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdPIHBlZGlkbyBlc3TDoSBpbmRpc3BvbsOtdmVsIHBhcmEgcmVjZWJpbWVudG8uJyB1c2luZyBlcnJjb2RlPScyMjAyMyc7CiAgZW5kIGlmOwogIGlmIHBfdmVyc2FvIGlzIGRpc3RpbmN0IGZyb20gY29icmFuY2EudXBkYXRlZF9hdCB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ0EgY29icmFuw6dhIGZvaSBhbHRlcmFkYS4gUmV2aXNlIG9zIHZhbG9yZXMuJyB1c2luZyBlcnJjb2RlPSc0MDAwMSc7CiAgZW5kIGlmOwogIGlmIHBfdGF4YSBpcyBudWxsIG9yIHBfZGVzY29udG8gaXMgbnVsbCBvciBwX3RheGEgbm90IGJldHdlZW4gMCBhbmQgOTk5OTk5OTkuOTkKICAgICBvciBwX2Rlc2NvbnRvIG5vdCBiZXR3ZWVuIDAgYW5kIDk5OTk5OTk5Ljk5CiAgICAgb3IgcF90YXhhPD5yb3VuZChwX3RheGEsMikgb3IgcF9kZXNjb250bzw+cm91bmQocF9kZXNjb250bywyKQogICAgIG9yIChwX3RheGE+MCBhbmQgbm90IHBlZGlkby5yZXRpcmFkYV9kZXZvbHVjYW8pIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnQ29uZmlyYSBhIHRheGEgZSBvIGRlc2NvbnRvLicgdXNpbmcgZXJyY29kZT0nMjIwMjMnOwogIGVuZCBpZjsKICBzYWxkb19ub3ZvOj1jb2JyYW5jYS52YWxvcl9zZXJ2aWNvK3BfdGF4YS1wX2Rlc2NvbnRvLWNvYnJhbmNhLnZhbG9yX3BhZ287CiAgaWYgc2FsZG9fbm92bzwwIHRoZW4gcmFpc2UgZXhjZXB0aW9uICdPIHRvdGFsIMOpIG1lbm9yIHF1ZSBvIHZhbG9yIGrDoSByZWNlYmlkby4nIHVzaW5nIGVycmNvZGU9JzIyMDIzJzsgZW5kIGlmOwogIGlmIHBfdmFsb3IgaXMgbm90IG51bGwgYW5kIChwX3ZhbG9yIG5vdCBiZXR3ZWVuIDAuMDEgYW5kIHNhbGRvX25vdm8gb3IgcF92YWxvcjw+cm91bmQocF92YWxvciwyKQogICAgICBvciBwX29wZXJhY2FvIGlzIG51bGwgb3IgcF9mb3JtYSBpcyBudWxsIG9yIHBfZm9ybWEgbm90IGluICgncGl4JywnY2FydGFvJywnY3JlZGl0bycsJ2RlYml0bycsJ2RpbmhlaXJvJywnb3V0cm8nKSkgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdDb25maXJhIG8gdmFsb3IgZSBhIGZvcm1hIGRlIHJlY2ViaW1lbnRvLicgdXNpbmcgZXJyY29kZT0nMjIwMjMnOwogIGVuZCBpZjsKCiAgaWYgKHBfdmFsb3IgaXMgbnVsbCBhbmQgcF9wYXJjZWxhcyBpcyBub3QgbnVsbCkKICAgICBvciAocF9mb3JtYT0nY3JlZGl0bycgYW5kIChwX3BhcmNlbGFzIGlzIG51bGwgb3IgcF9wYXJjZWxhczwxKSkKICAgICBvciAocF9mb3JtYSBpcyBkaXN0aW5jdCBmcm9tICdjcmVkaXRvJyBhbmQgcF9wYXJjZWxhcyBpcyBub3QgbnVsbCkgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdJbmZvcm1lIG8gbsO6bWVybyBkZSBwYXJjZWxhcyBzb21lbnRlIG5vIGNhcnTDo28gZGUgY3LDqWRpdG8uJyB1c2luZyBlcnJjb2RlPScyMjAyMyc7CiAgZW5kIGlmOwoKICB1cGRhdGUgcHVibGljLmNvYnJhbmNhcyBzZXQgdGF4YT1wX3RheGEsZGVzY29udG89cF9kZXNjb250bywKICAgIHZhbG9yX3BhZ289dmFsb3JfcGFnbytjb2FsZXNjZShwX3ZhbG9yLDApLHVwZGF0ZWRfYXQ9Y2xvY2tfdGltZXN0YW1wKCkgd2hlcmUgaWQ9cF9jb2JyYW5jYTsKICBpZiBwX3ZhbG9yIGlzIG5vdCBudWxsIHRoZW4KICAgIGluc2VydCBpbnRvIHB1YmxpYy5yZWNlYmltZW50b3ModXNlcl9pZCxjb2JyYW5jYV9pZCxvcGVyYWNhb19pZCx2YWxvcixmb3JtYSxwYXJjZWxhcyxzYWxkb19hcG9zKQogICAgdmFsdWVzKGNvbnRhLHBfY29icmFuY2EscF9vcGVyYWNhbyxwX3ZhbG9yLHBfZm9ybWEscF9wYXJjZWxhcyxzYWxkb19ub3ZvLXBfdmFsb3IpIHJldHVybmluZyBpZCBpbnRvIHJlY2libzsKICBlbmQgaWY7CiAgcmV0dXJuIHJlY2libzsKZW5kICQkOwoKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMuYXR1YWxpemFyX3JlY2ViaW1lbnRvKHV1aWQsdGltZXN0YW1wdHosbnVtZXJpYyxudW1lcmljLG51bWVyaWMsdGV4dCx1dWlkLGludGVnZXIpIGZyb20gcHVibGljLGFub247CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmF0dWFsaXphcl9yZWNlYmltZW50byh1dWlkLHRpbWVzdGFtcHR6LG51bWVyaWMsbnVtZXJpYyxudW1lcmljLHRleHQsdXVpZCxpbnRlZ2VyKSB0byBhdXRoZW50aWNhdGVkOwoKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmF0dWFsaXphcl9yZWNlYmltZW50bygKICBwX2NvYnJhbmNhIHV1aWQscF92ZXJzYW8gdGltZXN0YW1wdHoscF90YXhhIG51bWVyaWMscF9kZXNjb250byBudW1lcmljLAogIHBfdmFsb3IgbnVtZXJpYyxwX2Zvcm1hIHRleHQscF9vcGVyYWNhbyB1dWlkCikgcmV0dXJucyB1dWlkCmxhbmd1YWdlIHNxbCBzZXQgc2VhcmNoX3BhdGg9JycgYXMgJCQKICBzZWxlY3QgcHVibGljLmF0dWFsaXphcl9yZWNlYmltZW50byhwX2NvYnJhbmNhLHBfdmVyc2FvLHBfdGF4YSxwX2Rlc2NvbnRvLHBfdmFsb3IscF9mb3JtYSxwX29wZXJhY2FvLG51bGw6OmludGVnZXIpCiQkOw0K
+alter table public.recebimentos
+  add column parcelas integer,
+  drop constraint recebimentos_forma_check,
+  add constraint recebimentos_forma_check check (forma in ('pix','cartao','credito','debito','dinheiro','outro')),
+  add constraint recebimentos_parcelas_check check (
+    (forma='credito' and parcelas is not null and parcelas>=1)
+    or (forma<>'credito' and parcelas is null)
+  );
+
+create function public.atualizar_recebimento(
+  p_cobranca uuid,p_versao timestamptz,p_taxa numeric,p_desconto numeric,
+  p_valor numeric,p_forma text,p_operacao uuid,p_parcelas integer
+) returns uuid
+language plpgsql security definer set search_path='' as $$
+declare
+  conta uuid:=auth.uid();
+  cobranca public.cobrancas;
+  pedido public.agendamentos;
+  anterior public.recebimentos;
+  saldo_novo numeric;
+  recibo uuid;
+begin
+  if conta is null then raise exception 'Acesso restrito.' using errcode='42501'; end if;
+
+  -- Follow the booking-then-charge lock order used by the booking status trigger.
+  select a.* into pedido from public.agendamentos a
+  join public.cobrancas c on c.user_id=a.user_id and c.agendamento_id=a.id
+  where c.id=p_cobranca and a.user_id=conta for update of a;
+  if not found then raise exception 'Cobrança indisponível.' using errcode='42501'; end if;
+  select * into strict cobranca from public.cobrancas where id=p_cobranca and user_id=conta for update;
+
+  if p_operacao is not null then
+    select * into anterior from public.recebimentos where user_id=conta and operacao_id=p_operacao;
+    if found then
+      if anterior.cobranca_id<>p_cobranca or anterior.valor is distinct from p_valor or anterior.forma is distinct from p_forma
+        or anterior.parcelas is distinct from p_parcelas
+      then raise exception 'Operação de recebimento inválida.' using errcode='22023'; end if;
+      return anterior.id;
+    end if;
+  end if;
+  if pedido.status not in ('confirmado','concluido') then
+    raise exception 'O pedido está indisponível para recebimento.' using errcode='22023';
+  end if;
+  if p_versao is distinct from cobranca.updated_at then
+    raise exception 'A cobrança foi alterada. Revise os valores.' using errcode='40001';
+  end if;
+  if p_taxa is null or p_desconto is null or p_taxa not between 0 and 99999999.99
+     or p_desconto not between 0 and 99999999.99
+     or p_taxa<>round(p_taxa,2) or p_desconto<>round(p_desconto,2)
+     or (p_taxa>0 and not pedido.retirada_devolucao) then
+    raise exception 'Confira a taxa e o desconto.' using errcode='22023';
+  end if;
+  saldo_novo:=cobranca.valor_servico+p_taxa-p_desconto-cobranca.valor_pago;
+  if saldo_novo<0 then raise exception 'O total é menor que o valor já recebido.' using errcode='22023'; end if;
+  if p_valor is not null and (p_valor not between 0.01 and saldo_novo or p_valor<>round(p_valor,2)
+      or p_operacao is null or p_forma is null or p_forma not in ('pix','cartao','credito','debito','dinheiro','outro')) then
+    raise exception 'Confira o valor e a forma de recebimento.' using errcode='22023';
+  end if;
+
+  if (p_valor is null and p_parcelas is not null)
+     or (p_forma='credito' and (p_parcelas is null or p_parcelas<1))
+     or (p_forma is distinct from 'credito' and p_parcelas is not null) then
+    raise exception 'Informe o número de parcelas somente no cartão de crédito.' using errcode='22023';
+  end if;
+
+  update public.cobrancas set taxa=p_taxa,desconto=p_desconto,
+    valor_pago=valor_pago+coalesce(p_valor,0),updated_at=clock_timestamp() where id=p_cobranca;
+  if p_valor is not null then
+    insert into public.recebimentos(user_id,cobranca_id,operacao_id,valor,forma,parcelas,saldo_apos)
+    values(conta,p_cobranca,p_operacao,p_valor,p_forma,p_parcelas,saldo_novo-p_valor) returning id into recibo;
+  end if;
+  return recibo;
+end $$;
+
+revoke all on function public.atualizar_recebimento(uuid,timestamptz,numeric,numeric,numeric,text,uuid,integer) from public,anon;
+grant execute on function public.atualizar_recebimento(uuid,timestamptz,numeric,numeric,numeric,text,uuid,integer) to authenticated;
+
+create or replace function public.atualizar_recebimento(
+  p_cobranca uuid,p_versao timestamptz,p_taxa numeric,p_desconto numeric,
+  p_valor numeric,p_forma text,p_operacao uuid
+) returns uuid
+language sql set search_path='' as $$
+  select public.atualizar_recebimento(p_cobranca,p_versao,p_taxa,p_desconto,p_valor,p_forma,p_operacao,null::integer)
+$$;

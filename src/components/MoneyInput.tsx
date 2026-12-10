@@ -1,1 +1,14 @@
-aW1wb3J0IHsgZGlnaXRzLCBtb25leSB9IGZyb20gJy4uL2RhdGEnCgpleHBvcnQgZnVuY3Rpb24gTW9uZXlJbnB1dCh7bGFiZWwsdmFsdWUsb25DaGFuZ2UsZGlzYWJsZWQ9ZmFsc2V9OnsKICBsYWJlbDpzdHJpbmc7dmFsdWU6bnVtYmVyO29uQ2hhbmdlOihjZW50czpudW1iZXIpPT52b2lkO2Rpc2FibGVkPzpib29sZWFuCn0pIHsKICByZXR1cm4gPGxhYmVsIGNsYXNzTmFtZT0ibGFiZWwiPntsYWJlbH0KICAgIDxpbnB1dCBjbGFzc05hbWU9ImZpZWxkIiB0eXBlPSJ0ZXh0IiBpbnB1dE1vZGU9Im51bWVyaWMiIHBsYWNlaG9sZGVyPXttb25leSgwKX0KICAgICAgdmFsdWU9e3ZhbHVlID8gbW9uZXkodmFsdWUvMTAwKSA6ICcnfSBkaXNhYmxlZD17ZGlzYWJsZWR9CiAgICAgIG9uQ2hhbmdlPXtldmVudD0+ewogICAgICAgIGNvbnN0IGlucHV0PU51bWJlcihkaWdpdHMoZXZlbnQuY3VycmVudFRhcmdldC52YWx1ZSkpCiAgICAgICAgaWYoaW5wdXQ8PTk5OTk5OTk5OTk5OSkgb25DaGFuZ2UoaW5wdXQpCiAgICAgIH19Lz4KICA8L2xhYmVsPgp9Cg==
+import { digits, money } from '../data'
+
+export function MoneyInput({label,value,onChange,disabled=false}:{
+  label:string;value:number;onChange:(cents:number)=>void;disabled?:boolean
+}) {
+  return <label className="label">{label}
+    <input className="field" type="text" inputMode="numeric" placeholder={money(0)}
+      value={value ? money(value/100) : ''} disabled={disabled}
+      onChange={event=>{
+        const input=Number(digits(event.currentTarget.value))
+        if(input<=999999999999) onChange(input)
+      }}/>
+  </label>
+}

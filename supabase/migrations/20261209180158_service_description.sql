@@ -1,1 +1,12 @@
-YWx0ZXIgdGFibGUgcHVibGljLnNlcnZpY29zCiAgYWRkIGNvbHVtbiBkZXNjcmljYW8gdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnCiAgY2hlY2sgKGNoYXJfbGVuZ3RoKGRlc2NyaWNhbykgPD0gNTAwKTsKCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5jYXRhbG9nb19wdWJsaWNvKHBfc2x1ZyB0ZXh0KSByZXR1cm5zIGpzb25iCmxhbmd1YWdlIHNxbCBzdGFibGUgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGggPSAnJyBhcyAkJAogIHNlbGVjdCBqc29uYl9idWlsZF9vYmplY3QoJ25vbWUnLG4ubm9tZSwnbG9nb191cmwnLG4ubG9nb191cmwsJ2Nvcicsbi5jb3IsCiAgICAnc2Vydmljb3MnLGNvYWxlc2NlKChzZWxlY3QganNvbmJfYWdnKGpzb25iX2J1aWxkX29iamVjdCgnaWQnLGlkLCdub21lJyxub21lLCdkZXNjcmljYW8nLGRlc2NyaWNhbywncHJlY28nLHByZWNvLCdtaW51dG9zJyxtaW51dG9zKSBvcmRlciBieSBub21lKSBmcm9tIHB1YmxpYy5zZXJ2aWNvcyB3aGVyZSB1c2VyX2lkPW4udXNlcl9pZCBhbmQgYXRpdm8pLCdbXScpLAogICAgJ2JhaXJyb3MnLGNvYWxlc2NlKChzZWxlY3QganNvbmJfYWdnKGpzb25iX2J1aWxkX29iamVjdCgnaWQnLGlkLCdub21lJyxub21lKSBvcmRlciBieSBub21lKSBmcm9tIHB1YmxpYy5iYWlycm9zIHdoZXJlIHVzZXJfaWQ9bi51c2VyX2lkIGFuZCBhdGl2byksJ1tdJyksCiAgICAncGxhbm9zJyxjb2FsZXNjZSgoc2VsZWN0IGpzb25iX2FnZyhqc29uYl9idWlsZF9vYmplY3QoJ2lkJyxwLmlkLCdub21lJyxwLm5vbWUsJ3ByZWNvJyxwLnByZWNvLCdsYXZhZ2VucycscC5sYXZhZ2Vucywnc2Vydmljb19pZCcscC5zZXJ2aWNvX2lkKSBvcmRlciBieSBwLm5vbWUpIGZyb20gcHVibGljLnBsYW5vcyBwIGpvaW4gcHVibGljLnNlcnZpY29zIHMgb24gcy51c2VyX2lkPXAudXNlcl9pZCBhbmQgcy5pZD1wLnNlcnZpY29faWQgd2hlcmUgcC51c2VyX2lkPW4udXNlcl9pZCBhbmQgcC5hdGl2byBhbmQgcy5hdGl2byksJ1tdJykpCiAgZnJvbSBwdWJsaWMubmVnb2Npb3MgbiB3aGVyZSBuLnNsdWc9cF9zbHVnCiQkOwo=
+alter table public.servicos
+  add column descricao text not null default ''
+  check (char_length(descricao) <= 500);
+
+create or replace function public.catalogo_publico(p_slug text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('nome',n.nome,'logo_url',n.logo_url,'cor',n.cor,
+    'servicos',coalesce((select jsonb_agg(jsonb_build_object('id',id,'nome',nome,'descricao',descricao,'preco',preco,'minutos',minutos) order by nome) from public.servicos where user_id=n.user_id and ativo),'[]'),
+    'bairros',coalesce((select jsonb_agg(jsonb_build_object('id',id,'nome',nome) order by nome) from public.bairros where user_id=n.user_id and ativo),'[]'),
+    'planos',coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'nome',p.nome,'preco',p.preco,'lavagens',p.lavagens,'servico_id',p.servico_id) order by p.nome) from public.planos p join public.servicos s on s.user_id=p.user_id and s.id=p.servico_id where p.user_id=n.user_id and p.ativo and s.ativo),'[]'))
+  from public.negocios n where n.slug=p_slug
+$$;

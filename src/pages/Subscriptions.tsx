@@ -1,1 +1,46 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCcKaW1wb3J0IHsgTGluayB9IGZyb20gJ3JlYWN0LXJvdXRlci1kb20nCmltcG9ydCB7IHVzZVF1ZXJ5LHVzZVF1ZXJ5Q2xpZW50IH0gZnJvbSAnQHRhbnN0YWNrL3JlYWN0LXF1ZXJ5JwppbXBvcnQgeyB0b2FzdCB9IGZyb20gJ3Nvbm5lcicKaW1wb3J0IHsgZGIscmVzdWx0LG1vbmV5LGRhdGVMYWJlbCB9IGZyb20gJy4uL2RhdGEnCmltcG9ydCB7IHVzZVNlc3Npb24gfSBmcm9tICcuLi9zZXNzaW9uJwppbXBvcnQgeyBFbXB0eSxTa2VsZXRvbiB9IGZyb20gJy4uL3VpJwoKdHlwZSBTdWJzY3JpcHRpb249e2lkOnN0cmluZztjbGllbnRlOnN0cmluZztpbmljaW9fY2ljbG86c3RyaW5nO2xhdmFnZW5zOm51bWJlcjt2YWxvcjpudW1iZXI7c3RhdHVzOnN0cmluZ30KZXhwb3J0IGZ1bmN0aW9uIFN1YnNjcmlwdGlvbnMoe29wZW5QYXltZW50fTp7b3BlblBheW1lbnQ6KGJvb2tpbmdJZDpzdHJpbmcpPT52b2lkfSkgewogIGNvbnN0IGlkPXVzZVNlc3Npb24oKSEudXNlci5pZAogIGNvbnN0IGNhY2hlPXVzZVF1ZXJ5Q2xpZW50KCkKICBjb25zdCBbYnVzeSxzZXRCdXN5XT11c2VTdGF0ZShmYWxzZSkKICBjb25zdCBxdWVyeT11c2VRdWVyeSh7cXVlcnlLZXk6W2lkLCdhc3NpbmF0dXJhcyddLHF1ZXJ5Rm46KCk9PnJlc3VsdDxTdWJzY3JpcHRpb25bXT4oZGIuZnJvbSgnYXNzaW5hdHVyYXMnKS5zZWxlY3QoJ2lkLGNsaWVudGUsaW5pY2lvX2NpY2xvLGxhdmFnZW5zLHZhbG9yLHN0YXR1cycpLm9yZGVyKCdpbmljaW9fY2ljbG8nLHthc2NlbmRpbmc6ZmFsc2V9KSl9KQogIGFzeW5jIGZ1bmN0aW9uIG9wZW5Nb250aGx5UGF5bWVudChpdGVtOlN1YnNjcmlwdGlvbikgewogICAgc2V0QnVzeSh0cnVlKQogICAgdHJ5IHsKICAgICAgY29uc3QgYm9va2luZz1hd2FpdCByZXN1bHQ8e2lkOnN0cmluZ318bnVsbD4oZGIuZnJvbSgnYWdlbmRhbWVudG9zJykuc2VsZWN0KCdpZCcpLmVxKCdhc3NpbmF0dXJhX2lkJyxpdGVtLmlkKQogICAgICAgIC5lcSgnaW5pY2lvJyxpdGVtLmluaWNpb19jaWNsbykuZ3QoJ3ZhbG9yJywwKS5tYXliZVNpbmdsZSgpKQogICAgICBpZihib29raW5nKSBvcGVuUGF5bWVudChib29raW5nLmlkKQogICAgICBlbHNlIHRvYXN0LmluZm8oJ0FpbmRhIG7Do28gaMOhIHVtYSBjb2JyYW7Dp2EgcGFyYSBlc3RlIGNpY2xvLicpCiAgICB9IGNhdGNoIHsgdG9hc3QuZXJyb3IoJ07Do28gZm9pIHBvc3PDrXZlbCBhYnJpciBhIG1lbnNhbGlkYWRlLiBUZW50ZSBub3ZhbWVudGUuJykgfQogICAgZmluYWxseSB7c2V0QnVzeShmYWxzZSl9CiAgfQogIGFzeW5jIGZ1bmN0aW9uIGNoYW5nZShpdGVtOlN1YnNjcmlwdGlvbixyZW5ldzpib29sZWFuKSB7CiAgICBzZXRCdXN5KHRydWUpCiAgICB0cnkgewogICAgICBpZihyZW5ldykgYXdhaXQgcmVzdWx0KGRiLnJwYygncmVub3Zhcl9hc3NpbmF0dXJhJyx7cF9pZDppdGVtLmlkfSkpCiAgICAgIGVsc2UgYXdhaXQgcmVzdWx0KGRiLmZyb20oJ2Fzc2luYXR1cmFzJykudXBkYXRlKHtzdGF0dXM6J2VuY2VycmFkYSd9KS5lcSgnaWQnLGl0ZW0uaWQpLmVxKCdzdGF0dXMnLCdhdGl2YScpLnNlbGVjdCgnaWQnKS5zaW5nbGUoKSkKICAgICAgYXdhaXQgUHJvbWlzZS5hbGwoW2NhY2hlLmludmFsaWRhdGVRdWVyaWVzKHtxdWVyeUtleTpbaWQsJ2Fzc2luYXR1cmFzJ119KSxjYWNoZS5pbnZhbGlkYXRlUXVlcmllcyh7cXVlcnlLZXk6W2lkLCdhZ2VuZGEnXX0pLGNhY2hlLmludmFsaWRhdGVRdWVyaWVzKHtxdWVyeUtleTpbaWQsJ2ZpbmFuY2Vpcm8nXX0pXSkKICAgICAgdG9hc3Quc3VjY2VzcyhyZW5ldz8nUHLDs3hpbW8gY2ljbG8gYWdlbmRhZG8uJzonQXNzaW5hdHVyYSBlbmNlcnJhZGEuIEFzIGxhdmFnZW5zIGrDoSBhZ2VuZGFkYXMgc2VndWVtIG5hIGFnZW5kYS4nKQogICAgfSBjYXRjaChlcnJvcikgewogICAgICB0b2FzdC5lcnJvcigoZXJyb3IgYXMge2NvZGU/OnN0cmluZ30pLmNvZGU9PT0nMjNQMDEnPydIw6EgY29uZmxpdG8gZGUgaG9yw6FyaW8gbm8gcHLDs3hpbW8gY2ljbG8uJzonTsOjbyBmb2kgcG9zc8OtdmVsIGF0dWFsaXphciBhIGFzc2luYXR1cmEuIENvbmZpcmEgYSBkYXRhIGRvIGNpY2xvLicpCiAgICB9IGZpbmFsbHkge3NldEJ1c3koZmFsc2UpfQogIH0KICByZXR1cm4gPHNlY3Rpb24gY2xhc3NOYW1lPSJzcGFjZS15LTMiPjxoMiBjbGFzc05hbWU9InRleHQteGwiPkFzc2luYXR1cmFzIG1lbnNhaXM8L2gyPgogICAge3F1ZXJ5LmlzUGVuZGluZyA/IDxTa2VsZXRvbi8+IDogcXVlcnkuaXNFcnJvciA/IDxFbXB0eSB0aXRsZT0iQXNzaW5hdHVyYXMgaW5kaXNwb27DrXZlaXMiIHRleHQ9IlRlbnRlIGNvbnN1bHRhciBvcyBkYWRvcyBub3ZhbWVudGUuIj48YnV0dG9uIGNsYXNzTmFtZT0iYnRuIiBvbkNsaWNrPXsoKT0+dm9pZCBxdWVyeS5yZWZldGNoKCl9PlJlY2FycmVnYXI8L2J1dHRvbj48L0VtcHR5PiA6CiAgICAgICFxdWVyeS5kYXRhLmxlbmd0aCA/IDxFbXB0eSB0aXRsZT0iU2VtIGFzc2luYXR1cmFzIiB0ZXh0PSJBcyBhc3NpbmF0dXJhcyBhcGFyZWNlbSBhcXVpIHF1YW5kbyB2b2PDqiBjb25maXJtYSB1bSBwZWRpZG8gZGUgcGxhbm8gbWVuc2FsLiI+PExpbmsgY2xhc3NOYW1lPSJidG4iIHRvPSIvYXBwL2NhdGFsb2dvP3NlY2FvPXBsYW5vcyI+R2VyZW5jaWFyIHBsYW5vczwvTGluaz48L0VtcHR5PiA6CiAgICAgIDx1bCBjbGFzc05hbWU9ImdyaWQgZ2FwLTMiPntxdWVyeS5kYXRhLm1hcChpdGVtPT48bGkga2V5PXtpdGVtLmlkfSBjbGFzc05hbWU9ImNhcmQgc3BhY2UteS0zIj4KICAgICAgICA8aDM+e2l0ZW0uY2xpZW50ZX08L2gzPjxwIGNsYXNzTmFtZT0idGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPntpdGVtLnN0YXR1cz09PSdhdGl2YSc/J0F0aXZhJzonRW5jZXJyYWRhJ30gwrcge2l0ZW0ubGF2YWdlbnN9IGxhdmFnZW5zIMK3IHttb25leShpdGVtLnZhbG9yKX0vbcOqczwvcD4KICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtc20iPsOabHRpbW8gY2ljbG8gYWdlbmRhZG8gZW0ge2RhdGVMYWJlbChpdGVtLmluaWNpb19jaWNsbyl9PC9wPgogICAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImJ0biBzZWNvbmRhcnkiIGRpc2FibGVkPXtidXN5fSBvbkNsaWNrPXsoKT0+dm9pZCBvcGVuTW9udGhseVBheW1lbnQoaXRlbSl9PlJlY2ViZXIgbWVuc2FsaWRhZGU8L2J1dHRvbj4KICAgICAgICB7aXRlbS5zdGF0dXM9PT0nYXRpdmEnICYmIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBnYXAtMiI+PGJ1dHRvbiBjbGFzc05hbWU9ImJ0biIgZGlzYWJsZWQ9e2J1c3kgfHwgbmV3IERhdGUoaXRlbS5pbmljaW9fY2ljbG8pPm5ldyBEYXRlKCl9IG9uQ2xpY2s9eygpPT52b2lkIGNoYW5nZShpdGVtLHRydWUpfT5BZ2VuZGFyIHByw7N4aW1vIGNpY2xvPC9idXR0b24+PGJ1dHRvbiBjbGFzc05hbWU9ImJ0biBzZWNvbmRhcnkiIGRpc2FibGVkPXtidXN5fSBvbkNsaWNrPXsoKT0+dm9pZCBjaGFuZ2UoaXRlbSxmYWxzZSl9PkVuY2VycmFyIGFzc2luYXR1cmE8L2J1dHRvbj48L2Rpdj59CiAgICAgIDwvbGk+KX08L3VsPn0KICA8L3NlY3Rpb24+Cn0K
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useQuery,useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { db,result,money,dateLabel } from '../data'
+import { useSession } from '../session'
+import { Empty,Skeleton } from '../ui'
+
+type Subscription={id:string;cliente:string;inicio_ciclo:string;lavagens:number;valor:number;status:string}
+export function Subscriptions({openPayment}:{openPayment:(bookingId:string)=>void}) {
+  const id=useSession()!.user.id
+  const cache=useQueryClient()
+  const [busy,setBusy]=useState(false)
+  const query=useQuery({queryKey:[id,'assinaturas'],queryFn:()=>result<Subscription[]>(db.from('assinaturas').select('id,cliente,inicio_ciclo,lavagens,valor,status').order('inicio_ciclo',{ascending:false}))})
+  async function openMonthlyPayment(item:Subscription) {
+    setBusy(true)
+    try {
+      const booking=await result<{id:string}|null>(db.from('agendamentos').select('id').eq('assinatura_id',item.id)
+        .eq('inicio',item.inicio_ciclo).gt('valor',0).maybeSingle())
+      if(booking) openPayment(booking.id)
+      else toast.info('Ainda não há uma cobrança para este ciclo.')
+    } catch { toast.error('Não foi possível abrir a mensalidade. Tente novamente.') }
+    finally {setBusy(false)}
+  }
+  async function change(item:Subscription,renew:boolean) {
+    setBusy(true)
+    try {
+      if(renew) await result(db.rpc('renovar_assinatura',{p_id:item.id}))
+      else await result(db.from('assinaturas').update({status:'encerrada'}).eq('id',item.id).eq('status','ativa').select('id').single())
+      await Promise.all([cache.invalidateQueries({queryKey:[id,'assinaturas']}),cache.invalidateQueries({queryKey:[id,'agenda']}),cache.invalidateQueries({queryKey:[id,'financeiro']})])
+      toast.success(renew?'Próximo ciclo agendado.':'Assinatura encerrada. As lavagens já agendadas seguem na agenda.')
+    } catch(error) {
+      toast.error((error as {code?:string}).code==='23P01'?'Há conflito de horário no próximo ciclo.':'Não foi possível atualizar a assinatura. Confira a data do ciclo.')
+    } finally {setBusy(false)}
+  }
+  return <section className="space-y-3"><h2 className="text-xl">Assinaturas mensais</h2>
+    {query.isPending ? <Skeleton/> : query.isError ? <Empty title="Assinaturas indisponíveis" text="Tente consultar os dados novamente."><button className="btn" onClick={()=>void query.refetch()}>Recarregar</button></Empty> :
+      !query.data.length ? <Empty title="Sem assinaturas" text="As assinaturas aparecem aqui quando você confirma um pedido de plano mensal."><Link className="btn" to="/app/catalogo?secao=planos">Gerenciar planos</Link></Empty> :
+      <ul className="grid gap-3">{query.data.map(item=><li key={item.id} className="card space-y-3">
+        <h3>{item.cliente}</h3><p className="text-sm text-muted-foreground">{item.status==='ativa'?'Ativa':'Encerrada'} · {item.lavagens} lavagens · {money(item.valor)}/mês</p>
+        <p className="text-sm">Último ciclo agendado em {dateLabel(item.inicio_ciclo)}</p>
+        <button type="button" className="btn secondary" disabled={busy} onClick={()=>void openMonthlyPayment(item)}>Receber mensalidade</button>
+        {item.status==='ativa' && <div className="flex flex-wrap gap-2"><button className="btn" disabled={busy || new Date(item.inicio_ciclo)>new Date()} onClick={()=>void change(item,true)}>Agendar próximo ciclo</button><button className="btn secondary" disabled={busy} onClick={()=>void change(item,false)}>Encerrar assinatura</button></div>}
+      </li>)}</ul>}
+  </section>
+}

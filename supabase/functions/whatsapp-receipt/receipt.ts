@@ -1,1 +1,84 @@
-aW1wb3J0IHsgUERGRG9jdW1lbnQsIFN0YW5kYXJkRm9udHMsIGJyZWFrVGV4dEludG9MaW5lcywgcmdiLCB0eXBlIFBERkZvbnQsIHR5cGUgUERGUGFnZSwgdHlwZSBQREZJbWFnZSB9IGZyb20gJ3BkZi1saWInCgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gZW1iZWRSZWNlaXB0TG9nbyhwZGY6UERGRG9jdW1lbnQsYnl0ZXM/OlVpbnQ4QXJyYXkpIHsKICBpZighYnl0ZXM/Lmxlbmd0aCB8fCBieXRlcy5sZW5ndGg+MjA5NzE1MikgcmV0dXJuCiAgdHJ5IHsKICAgIGlmKGJ5dGVzWzBdPT09MHhmZiAmJiBieXRlc1sxXT09PTB4ZDgpIHJldHVybiBhd2FpdCBwZGYuZW1iZWRKcGcoYnl0ZXMpCiAgICBpZihieXRlc1swXSE9PTB4ODkgfHwgYnl0ZXNbMV0hPT0weDUwIHx8IGJ5dGVzLmxlbmd0aDwyNCkgcmV0dXJuCiAgICBjb25zdCBoZWFkZXI9bmV3IERhdGFWaWV3KGJ5dGVzLmJ1ZmZlcixieXRlcy5ieXRlT2Zmc2V0LGJ5dGVzLmJ5dGVMZW5ndGgpCiAgICBpZihoZWFkZXIuZ2V0VWludDMyKDE2KSpoZWFkZXIuZ2V0VWludDMyKDIwKT40MTk0MzA0KSByZXR1cm4KICAgIHJldHVybiBhd2FpdCBwZGYuZW1iZWRQbmcoYnl0ZXMpCiAgfSBjYXRjaCB7CiAgICByZXR1cm4gdW5kZWZpbmVkCiAgfQp9CgpleHBvcnQgY29uc3QgcmVjZWlwdExvZ29TcGFjZT03OAoKZXhwb3J0IGZ1bmN0aW9uIGRyYXdSZWNlaXB0TG9nbyhwYWdlOlBERlBhZ2UsbG9nbzpQREZJbWFnZSkgewogIGNvbnN0IHt3aWR0aCxoZWlnaHR9PWxvZ28uc2NhbGVUb0ZpdCgxNjAsNjApCiAgcGFnZS5kcmF3SW1hZ2UobG9nbyx7eDozOCx5OnBhZ2UuZ2V0SGVpZ2h0KCktMzQtaGVpZ2h0LHdpZHRoLGhlaWdodH0pCn0KCmV4cG9ydCB0eXBlIEJvb2tpbmdSZWNlaXB0ID0gewogIGlkOnN0cmluZzsgZXN0YWJlbGVjaW1lbnRvOnN0cmluZzsgc2VydmljbzpzdHJpbmc7IGluaWNpbzpzdHJpbmc7IHZhbG9yOm51bWJlcjsgbWVuc2FsOmJvb2xlYW47IHJldGlyYWRhX2Rldm9sdWNhbzpib29sZWFuCiAgY2xpZW50ZT86c3RyaW5nfG51bGw7IHBsYWNhX3ZlaWN1bG8/OnN0cmluZ3xudWxsOyBtb2RlbG9fdmVpY3Vsbz86c3RyaW5nfG51bGwKfQoKY29uc3QgaW5rPXJnYigwLjA5LDAuMTYsMC4yNSkKY29uc3QgYmx1ZT1yZ2IoMC4wMSwwLjQxLDAuNjMpCmNvbnN0IG11dGVkPXJnYigwLjMsMC4zOCwwLjQ3KQpjb25zdCB0aW1lem9uZT0nQW1lcmljYS9Gb3J0YWxlemEnCgpmdW5jdGlvbiBwcmludGFibGUodmFsdWU6c3RyaW5nLGZvbnQ6UERGRm9udCkgewogIHJldHVybiBBcnJheS5mcm9tKHZhbHVlLnJlcGxhY2UoL1xzKy9nLCcgJykudHJpbSgpLGNoYXI9PnsKICAgIHRyeSB7IGZvbnQuZW5jb2RlVGV4dChjaGFyKTsgcmV0dXJuIGNoYXIgfSBjYXRjaCB7IHJldHVybiAnPycgfQogIH0pLmpvaW4oJycpCn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBjcmVhdGVCb29raW5nUmVjZWlwdChyZWNlaXB0OkJvb2tpbmdSZWNlaXB0LGxvZ29CeXRlcz86VWludDhBcnJheSkgewogIGNvbnN0IHBkZj1hd2FpdCBQREZEb2N1bWVudC5jcmVhdGUoKQogIHBkZi5zZXRUaXRsZSgnQ29tcHJvdmFudGUgZGUgc29saWNpdGHDp8OjbyBkZSBhZ2VuZGFtZW50bycpCiAgY29uc3QgcmVndWxhcj1hd2FpdCBwZGYuZW1iZWRGb250KFN0YW5kYXJkRm9udHMuSGVsdmV0aWNhKQogIGNvbnN0IGJvbGQ9YXdhaXQgcGRmLmVtYmVkRm9udChTdGFuZGFyZEZvbnRzLkhlbHZldGljYUJvbGQpCiAgY29uc3QgcGFnZUhlaWdodD01MTArKHJlY2VpcHQucGxhY2FfdmVpY3VsbyB8fCByZWNlaXB0Lm1vZGVsb192ZWljdWxvID8gNjQgOiAwKSsocmVjZWlwdC5jbGllbnRlPzI4OjApCiAgY29uc3QgbG9nbz1hd2FpdCBlbWJlZFJlY2VpcHRMb2dvKHBkZixsb2dvQnl0ZXMpCiAgY29uc3QgcGFnZT1wZGYuYWRkUGFnZShbNDUwLHBhZ2VIZWlnaHQrKGxvZ28/cmVjZWlwdExvZ29TcGFjZTowKV0pCiAgcGFnZS5kcmF3UmVjdGFuZ2xlKHt4OjAseTpwYWdlLmdldEhlaWdodCgpLTExLHdpZHRoOjQ1MCxoZWlnaHQ6MTEsY29sb3I6Ymx1ZX0pCiAgaWYobG9nbykgZHJhd1JlY2VpcHRMb2dvKHBhZ2UsbG9nbykKCiAgZnVuY3Rpb24gd3JpdGUodGV4dDpzdHJpbmcseTpudW1iZXIsc2l6ZTpudW1iZXIsZm9udD1yZWd1bGFyLGNvbG9yPWluaykgewogICAgY29uc3QgbGluZXM9YnJlYWtUZXh0SW50b0xpbmVzKHByaW50YWJsZSh0ZXh0LGZvbnQpLFsnICddLDM3NCxsaW5lPT5mb250LndpZHRoT2ZUZXh0QXRTaXplKGxpbmUsc2l6ZSkpCiAgICBmb3IgKGNvbnN0IGxpbmUgb2YgbGluZXMpIHsKICAgICAgZm9yIChsZXQgc3RhcnQ9MCxlbmQ9MTsgc3RhcnQ8bGluZS5sZW5ndGg7IGVuZCsrKSB7CiAgICAgICAgaWYgKGVuZD09PWxpbmUubGVuZ3RoIHx8IGZvbnQud2lkdGhPZlRleHRBdFNpemUobGluZS5zbGljZShzdGFydCxlbmQrMSksc2l6ZSk+Mzc0KSB7CiAgICAgICAgICBwYWdlLmRyYXdUZXh0KGxpbmUuc2xpY2Uoc3RhcnQsZW5kKSx7eDozOCx5LHNpemUsZm9udCxjb2xvcn0pCiAgICAgICAgICB5LT1zaXplKzUKICAgICAgICAgIHN0YXJ0PWVuZAogICAgICAgIH0KICAgICAgfQogICAgfQogICAgcmV0dXJuIHkKICB9CgogIHdyaXRlKCdBVVRPQ0xFQU4nLHBhZ2VIZWlnaHQtNTUsMTIsYm9sZCxibHVlKQogIHdyaXRlKCdDb21wcm92YW50ZSBkZSBhZ2VuZGFtZW50bycscGFnZUhlaWdodC05MCwyMyxib2xkKQogIGxldCB5PXdyaXRlKHJlY2VpcHQuZXN0YWJlbGVjaW1lbnRvLHBhZ2VIZWlnaHQtMTIwLDE1LGJvbGQpCiAgaWYocmVjZWlwdC5jbGllbnRlKSB5PXdyaXRlKGBDbGllbnRlICAke3JlY2VpcHQuY2xpZW50ZX1gLHktNywxMykKICB5PXdyaXRlKHJlY2VpcHQuc2Vydmljbyx5LTEyLDEyKS0xOAogIHBhZ2UuZHJhd0xpbmUoe3N0YXJ0Ont4OjM4LHl9LGVuZDp7eDo0MTIseX0sdGhpY2tuZXNzOjEsY29sb3I6cmdiKDAuODMsMC44OCwwLjkyKX0pCiAgY29uc3QgaW5pY2lvPW5ldyBEYXRlKHJlY2VpcHQuaW5pY2lvKQogIGNvbnN0IGRhdGU9bmV3IEludGwuRGF0ZVRpbWVGb3JtYXQoJ3B0LUJSJyx7dGltZVpvbmU6dGltZXpvbmUsZGF0ZVN0eWxlOidzaG9ydCd9KS5mb3JtYXQoaW5pY2lvKQogIGNvbnN0IHRpbWU9bmV3IEludGwuRGF0ZVRpbWVGb3JtYXQoJ3B0LUJSJyx7dGltZVpvbmU6dGltZXpvbmUsdGltZVN0eWxlOidzaG9ydCd9KS5mb3JtYXQoaW5pY2lvKQogIGNvbnN0IGFtb3VudD1uZXcgSW50bC5OdW1iZXJGb3JtYXQoJ3B0LUJSJyx7c3R5bGU6J2N1cnJlbmN5JyxjdXJyZW5jeTonQlJMJ30pLmZvcm1hdChyZWNlaXB0LnZhbG9yKQogIHk9d3JpdGUoYERhdGEgc29saWNpdGFkYSAgJHtkYXRlfWAseS0yNSwxNCkKICB5PXdyaXRlKGBIb3LDoXJpbyBzb2xpY2l0YWRvICAke3RpbWV9IChTw6NvIEx1w61zLCBNQSlgLHktNSwxNCkKICB5PXdyaXRlKHJlY2VpcHQucmV0aXJhZGFfZGV2b2x1Y2FvPydWZcOtY3VsbzogcmV0aXJhZGEgZSBkZXZvbHXDp8OjbyBwZWxvIGVzdGFiZWxlY2ltZW50byc6J1Zlw61jdWxvOiBvIGNsaWVudGUgbGV2YSBhbyBlc3RhYmVsZWNpbWVudG8nLHktNSwxMykKICBpZihyZWNlaXB0LnBsYWNhX3ZlaWN1bG8pIHk9d3JpdGUoYFBsYWNhICAke3JlY2VpcHQucGxhY2FfdmVpY3Vsb31gLHktNCwxMykKICBpZihyZWNlaXB0Lm1vZGVsb192ZWljdWxvKSB5PXdyaXRlKGBNYXJjYSBlIG1vZGVsbyAgJHtyZWNlaXB0Lm1vZGVsb192ZWljdWxvfWAseS00LDEzKQogIHk9d3JpdGUoYCR7cmVjZWlwdC5tZW5zYWw/J1ZhbG9yIGRvIHBsYW5vIG1lbnNhbCc6J1ZhbG9yIGRvIHNlcnZpw6dvJ30gICR7YW1vdW50fWAseS0xNSwxNixib2xkLGJsdWUpCiAgeT13cml0ZSgnU2V1IHBlZGlkbyBlc3TDoSBhZ3VhcmRhbmRvIGFwcm92YcOnw6NvLicseS0xNywxMixib2xkKQogIHk9d3JpdGUoJ08gY29tcHJvdmFudGUgcmVnaXN0cmEgYSBzb2xpY2l0YcOnw6NvLiBPIHBhZ2FtZW50byBzZXLDoSBjb21iaW5hZG8gY29tIG8gZXN0YWJlbGVjaW1lbnRvLicseS00LDExLHJlZ3VsYXIsbXV0ZWQpCiAgd3JpdGUoYFBlZGlkbyAke3JlY2VpcHQuaWR9YCx5LTEwLDkscmVndWxhcixtdXRlZCkKICByZXR1cm4gcGRmLnNhdmUoKQp9DQo=
+import { PDFDocument, StandardFonts, breakTextIntoLines, rgb, type PDFFont, type PDFPage, type PDFImage } from 'pdf-lib'
+
+export async function embedReceiptLogo(pdf:PDFDocument,bytes?:Uint8Array) {
+  if(!bytes?.length || bytes.length>2097152) return
+  try {
+    if(bytes[0]===0xff && bytes[1]===0xd8) return await pdf.embedJpg(bytes)
+    if(bytes[0]!==0x89 || bytes[1]!==0x50 || bytes.length<24) return
+    const header=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength)
+    if(header.getUint32(16)*header.getUint32(20)>4194304) return
+    return await pdf.embedPng(bytes)
+  } catch {
+    return undefined
+  }
+}
+
+export const receiptLogoSpace=78
+
+export function drawReceiptLogo(page:PDFPage,logo:PDFImage) {
+  const {width,height}=logo.scaleToFit(160,60)
+  page.drawImage(logo,{x:38,y:page.getHeight()-34-height,width,height})
+}
+
+export type BookingReceipt = {
+  id:string; estabelecimento:string; servico:string; inicio:string; valor:number; mensal:boolean; retirada_devolucao:boolean
+  cliente?:string|null; placa_veiculo?:string|null; modelo_veiculo?:string|null
+}
+
+const ink=rgb(0.09,0.16,0.25)
+const blue=rgb(0.01,0.41,0.63)
+const muted=rgb(0.3,0.38,0.47)
+const timezone='America/Fortaleza'
+
+function printable(value:string,font:PDFFont) {
+  return Array.from(value.replace(/\s+/g,' ').trim(),char=>{
+    try { font.encodeText(char); return char } catch { return '?' }
+  }).join('')
+}
+
+export async function createBookingReceipt(receipt:BookingReceipt,logoBytes?:Uint8Array) {
+  const pdf=await PDFDocument.create()
+  pdf.setTitle('Comprovante de solicitação de agendamento')
+  const regular=await pdf.embedFont(StandardFonts.Helvetica)
+  const bold=await pdf.embedFont(StandardFonts.HelveticaBold)
+  const pageHeight=510+(receipt.placa_veiculo || receipt.modelo_veiculo ? 64 : 0)+(receipt.cliente?28:0)
+  const logo=await embedReceiptLogo(pdf,logoBytes)
+  const page=pdf.addPage([450,pageHeight+(logo?receiptLogoSpace:0)])
+  page.drawRectangle({x:0,y:page.getHeight()-11,width:450,height:11,color:blue})
+  if(logo) drawReceiptLogo(page,logo)
+
+  function write(text:string,y:number,size:number,font=regular,color=ink) {
+    const lines=breakTextIntoLines(printable(text,font),[' '],374,line=>font.widthOfTextAtSize(line,size))
+    for (const line of lines) {
+      for (let start=0,end=1; start<line.length; end++) {
+        if (end===line.length || font.widthOfTextAtSize(line.slice(start,end+1),size)>374) {
+          page.drawText(line.slice(start,end),{x:38,y,size,font,color})
+          y-=size+5
+          start=end
+        }
+      }
+    }
+    return y
+  }
+
+  write('AUTOCLEAN',pageHeight-55,12,bold,blue)
+  write('Comprovante de agendamento',pageHeight-90,23,bold)
+  let y=write(receipt.estabelecimento,pageHeight-120,15,bold)
+  if(receipt.cliente) y=write(`Cliente  ${receipt.cliente}`,y-7,13)
+  y=write(receipt.servico,y-12,12)-18
+  page.drawLine({start:{x:38,y},end:{x:412,y},thickness:1,color:rgb(0.83,0.88,0.92)})
+  const inicio=new Date(receipt.inicio)
+  const date=new Intl.DateTimeFormat('pt-BR',{timeZone:timezone,dateStyle:'short'}).format(inicio)
+  const time=new Intl.DateTimeFormat('pt-BR',{timeZone:timezone,timeStyle:'short'}).format(inicio)
+  const amount=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(receipt.valor)
+  y=write(`Data solicitada  ${date}`,y-25,14)
+  y=write(`Horário solicitado  ${time} (São Luís, MA)`,y-5,14)
+  y=write(receipt.retirada_devolucao?'Veículo: retirada e devolução pelo estabelecimento':'Veículo: o cliente leva ao estabelecimento',y-5,13)
+  if(receipt.placa_veiculo) y=write(`Placa  ${receipt.placa_veiculo}`,y-4,13)
+  if(receipt.modelo_veiculo) y=write(`Marca e modelo  ${receipt.modelo_veiculo}`,y-4,13)
+  y=write(`${receipt.mensal?'Valor do plano mensal':'Valor do serviço'}  ${amount}`,y-15,16,bold,blue)
+  y=write('Seu pedido está aguardando aprovação.',y-17,12,bold)
+  y=write('O comprovante registra a solicitação. O pagamento será combinado com o estabelecimento.',y-4,11,regular,muted)
+  write(`Pedido ${receipt.id}`,y-10,9,regular,muted)
+  return pdf.save()
+}

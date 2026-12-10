@@ -1,1 +1,56 @@
-aW1wb3J0IHsgdXNlUXVlcnkgfSBmcm9tICdAdGFuc3RhY2svcmVhY3QtcXVlcnknCmltcG9ydCB7IERpYWxvZywgRGlhbG9nQ29udGVudCwgRGlhbG9nRGVzY3JpcHRpb24sIERpYWxvZ1RpdGxlIH0gZnJvbSAnLi4vY29tcG9uZW50cy91aS9kaWFsb2cnCmltcG9ydCB7IGF2YWlsYWJsZUJvb2tpbmdUaW1lcywgZGIsIGRheSwgZGF0ZUxhYmVsLCByZXN1bHQsIHdoYXRzYXBwLCB0eXBlIEJvb2tpbmcgfSBmcm9tICcuLi9kYXRhJwppbXBvcnQgeyB1c2VTZXNzaW9uIH0gZnJvbSAnLi4vc2Vzc2lvbicKaW1wb3J0IHsgU2tlbGV0b24gfSBmcm9tICcuLi91aScKCmV4cG9ydCBmdW5jdGlvbiBCb29raW5nQWx0ZXJuYXRpdmVzKHtib29raW5nLHNsdWcsY2xvc2V9Ontib29raW5nOkJvb2tpbmc7c2x1ZzpzdHJpbmc7Y2xvc2U6KCk9PnZvaWR9KSB7CiAgY29uc3QgdXNlcklkPXVzZVNlc3Npb24oKSEudXNlci5pZAogIGNvbnN0IHRvZGF5PWRheSgpCiAgY29uc3QgcmVxdWVzdGVkRGF5PWRheShuZXcgRGF0ZShib29raW5nLmluaWNpbykpCiAgY29uc3Qgc3RhcnQ9cmVxdWVzdGVkRGF5PnRvZGF5ID8gcmVxdWVzdGVkRGF5IDogdG9kYXkKICBjb25zdCBxdWVyeT11c2VRdWVyeSh7CiAgICBxdWVyeUtleTpbJ2F2YWlsYWJpbGl0eScsc2x1Zyxib29raW5nLnNlcnZpY29faWQsc3RhcnQsNyxib29raW5nLnJldGlyYWRhX2Rldm9sdWNhb10sCiAgICBxdWVyeUZuOigpPT5hdmFpbGFibGVCb29raW5nVGltZXMoc2x1Zyxib29raW5nLnNlcnZpY29faWQsc3RhcnQsNyxib29raW5nLnJldGlyYWRhX2Rldm9sdWNhbyksCiAgICBzdGFsZVRpbWU6MCwKICB9KQogIGNvbnN0IHJlYm9va2luZz11c2VRdWVyeSh7CiAgICBxdWVyeUtleTpbdXNlcklkLCdyZWJvb2tpbmctbGluaycsYm9va2luZy5pZF0sCiAgICBxdWVyeUZuOmFzeW5jKCk9PnsKICAgICAgY29uc3QgdG9rZW49YXdhaXQgcmVzdWx0PHN0cmluZ3xudWxsPihkYi5ycGMoJ2NyaWFyX2xpbmtfcmVhZ2VuZGFtZW50bycse3BfYWdlbmRhbWVudG86Ym9va2luZy5pZH0pKQogICAgICBpZighdG9rZW4pIHRocm93IG5ldyBFcnJvcignUmVib29raW5nIGxpbmsgdW5hdmFpbGFibGUnKQogICAgICByZXR1cm4gdG9rZW4KICAgIH0sCiAgICBnY1RpbWU6MCwKICAgIHN0YWxlVGltZTpJbmZpbml0eSwKICB9KQogIGNvbnN0IGRhdGVzPW5ldyBTZXQ8c3RyaW5nPigpCiAgY29uc3Qgb3B0aW9ucz0ocXVlcnkuZGF0YSA/PyBbXSkuZmlsdGVyKCh7aW5pY2lvfSk9PnsKICAgIGNvbnN0IGRhdGU9ZGF5KG5ldyBEYXRlKGluaWNpbykpCiAgICBpZihuZXcgRGF0ZShpbmljaW8pLmdldFRpbWUoKT09PW5ldyBEYXRlKGJvb2tpbmcuaW5pY2lvKS5nZXRUaW1lKCkgfHwgZGF0ZXMuaGFzKGRhdGUpKSByZXR1cm4gZmFsc2UKICAgIGRhdGVzLmFkZChkYXRlKQogICAgcmV0dXJuIHRydWUKICB9KS5zbGljZSgwLDMpCiAgY29uc3QgdXJsPW5ldyBVUkwoYC8ke3NsdWd9L2FnZW5kYXJgLGxvY2F0aW9uLm9yaWdpbikKICB1cmwuc2VhcmNoUGFyYW1zLnNldCgnc2VydmljbycsYm9va2luZy5wbGFub19pZCA/PyBib29raW5nLnNlcnZpY29faWQpCiAgaWYoYm9va2luZy5yZXRpcmFkYV9kZXZvbHVjYW8pIHVybC5zZWFyY2hQYXJhbXMuc2V0KCd0cmFuc3BvcnRlJywncmV0aXJhZGEnKQogIHVybC5zZWFyY2hQYXJhbXMuc2V0KCdkYXRhJyxvcHRpb25zLmxlbmd0aCA/IGRheShuZXcgRGF0ZShvcHRpb25zWzBdLmluaWNpbykpIDogc3RhcnQpCiAgaWYocmVib29raW5nLmRhdGEpIHVybC5oYXNoPW5ldyBVUkxTZWFyY2hQYXJhbXMoe3JlYWdlbmRhcjpyZWJvb2tpbmcuZGF0YX0pLnRvU3RyaW5nKCkKICBjb25zdCBzdWdnZXN0ZWQ9b3B0aW9ucy5tYXAoKHtpbmljaW99KT0+YOKAoiAke2RhdGVMYWJlbChpbmljaW8pfWApLmpvaW4oJ1xuJykKICBjb25zdCBjaG9pY2VzPXN1Z2dlc3RlZCA/IGBObyBtb21lbnRvLCB0ZW1vcyBlc3RhcyBvcMOnw7VlcyAoaG9yw6FyaW8gZGUgU8OjbyBMdcOtcyk6XG4ke3N1Z2dlc3RlZH1cblxuYCA6ICcnCiAgY29uc3QgbWVzc2FnZT1gT2zDoSwgJHtib29raW5nLmNsaWVudGV9ISBTZW50aW1vcyBtdWl0bywgbWFzIG7Do28gY29uc2VndWltb3MgY29uZmlybWFyIG8gaG9yw6FyaW8gc29saWNpdGFkbyBwYXJhICR7ZGF0ZUxhYmVsKGJvb2tpbmcuaW5pY2lvKX0uXG5cbiR7Y2hvaWNlc31Wb2PDqiBwb2RlIGNvbnN1bHRhciBhcyB2YWdhcyBhdHVhbGl6YWRhcywgZXNjb2xoZXIgb3V0cm8gaG9yw6FyaW8gZSBmYXplciB1bWEgbm92YSBzb2xpY2l0YcOnw6NvIHBlbG8gbGluazpcbiR7dXJsfVxuXG5TZXLDoSB1bSBwcmF6ZXIgYXRlbmRlciB2b2PDqiFgCgogIHJldHVybiA8RGlhbG9nIG9wZW4gb25PcGVuQ2hhbmdlPXtvcGVuPT57aWYoIW9wZW4pIGNsb3NlKCl9fT4KICAgIDxEaWFsb2dDb250ZW50IGNsYXNzTmFtZT0idy1bY2FsYygxMDAlLTJyZW0pXSBtYXgtdy1sZyBvdmVyZmxvdy15LWF1dG8gbWF4LWgtWzkwZHZoXSByb3VuZGVkLTJ4bCI+CiAgICAgIDxEaWFsb2dUaXRsZT5TdWdlcmlyIG91dHJvIGhvcsOhcmlvPC9EaWFsb2dUaXRsZT4KICAgICAgPERpYWxvZ0Rlc2NyaXB0aW9uPlJldmlzZSBhIG1lbnNhZ2VtIGFudGVzIGRlIGVudmnDoS1sYSBwZWxvIFdoYXRzQXBwLjwvRGlhbG9nRGVzY3JpcHRpb24+CiAgICAgIHtxdWVyeS5pc1BlbmRpbmcgfHwgcmVib29raW5nLmlzUGVuZGluZyA/IDxTa2VsZXRvbi8+IDogcXVlcnkuaXNFcnJvciB8fCByZWJvb2tpbmcuaXNFcnJvciA/CiAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9ImJ0biIgb25DbGljaz17KCk9PntpZihxdWVyeS5pc0Vycm9yKSB2b2lkIHF1ZXJ5LnJlZmV0Y2goKTtpZihyZWJvb2tpbmcuaXNFcnJvcikgdm9pZCByZWJvb2tpbmcucmVmZXRjaCgpfX0+VGVudGFyIHByZXBhcmFyIG1lbnNhZ2VtIG5vdmFtZW50ZTwvYnV0dG9uPiA6CiAgICAgICAgPD4KICAgICAgICAgIHshb3B0aW9ucy5sZW5ndGggJiYgPHAgY2xhc3NOYW1lPSJ0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+TsOjbyBow6EgdmFnYXMgbm8gcGVyw61vZG8gY29uc3VsdGFkby4gTyBsaW5rIHBlcm1pdGUgZXNjb2xoZXIgb3V0cmFzIGRhdGFzLjwvcD59CiAgICAgICAgICA8cCBjbGFzc05hbWU9IndoaXRlc3BhY2UtcHJlLXdyYXAgW292ZXJmbG93LXdyYXA6YW55d2hlcmVdIHJvdW5kZWQteGwgYmctbXV0ZWQgcC0zIHRleHQtc20iPnttZXNzYWdlfTwvcD4KICAgICAgICAgIDxhIGNsYXNzTmFtZT0iYnRuIiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciBub3JlZmVycmVyIiBocmVmPXt3aGF0c2FwcChib29raW5nLnRlbGVmb25lLG1lc3NhZ2UpfT5BYnJpciBtZW5zYWdlbSBubyBXaGF0c0FwcDwvYT4KICAgICAgICA8Lz59CiAgICA8L0RpYWxvZ0NvbnRlbnQ+CiAgPC9EaWFsb2c+Cn0K
+import { useQuery } from '@tanstack/react-query'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
+import { availableBookingTimes, db, day, dateLabel, result, whatsapp, type Booking } from '../data'
+import { useSession } from '../session'
+import { Skeleton } from '../ui'
+
+export function BookingAlternatives({booking,slug,close}:{booking:Booking;slug:string;close:()=>void}) {
+  const userId=useSession()!.user.id
+  const today=day()
+  const requestedDay=day(new Date(booking.inicio))
+  const start=requestedDay>today ? requestedDay : today
+  const query=useQuery({
+    queryKey:['availability',slug,booking.servico_id,start,7,booking.retirada_devolucao],
+    queryFn:()=>availableBookingTimes(slug,booking.servico_id,start,7,booking.retirada_devolucao),
+    staleTime:0,
+  })
+  const rebooking=useQuery({
+    queryKey:[userId,'rebooking-link',booking.id],
+    queryFn:async()=>{
+      const token=await result<string|null>(db.rpc('criar_link_reagendamento',{p_agendamento:booking.id}))
+      if(!token) throw new Error('Rebooking link unavailable')
+      return token
+    },
+    gcTime:0,
+    staleTime:Infinity,
+  })
+  const dates=new Set<string>()
+  const options=(query.data ?? []).filter(({inicio})=>{
+    const date=day(new Date(inicio))
+    if(new Date(inicio).getTime()===new Date(booking.inicio).getTime() || dates.has(date)) return false
+    dates.add(date)
+    return true
+  }).slice(0,3)
+  const url=new URL(`/${slug}/agendar`,location.origin)
+  url.searchParams.set('servico',booking.plano_id ?? booking.servico_id)
+  if(booking.retirada_devolucao) url.searchParams.set('transporte','retirada')
+  url.searchParams.set('data',options.length ? day(new Date(options[0].inicio)) : start)
+  if(rebooking.data) url.hash=new URLSearchParams({reagendar:rebooking.data}).toString()
+  const suggested=options.map(({inicio})=>`• ${dateLabel(inicio)}`).join('\n')
+  const choices=suggested ? `No momento, temos estas opções (horário de São Luís):\n${suggested}\n\n` : ''
+  const message=`Olá, ${booking.cliente}! Sentimos muito, mas não conseguimos confirmar o horário solicitado para ${dateLabel(booking.inicio)}.\n\n${choices}Você pode consultar as vagas atualizadas, escolher outro horário e fazer uma nova solicitação pelo link:\n${url}\n\nSerá um prazer atender você!`
+
+  return <Dialog open onOpenChange={open=>{if(!open) close()}}>
+    <DialogContent className="w-[calc(100%-2rem)] max-w-lg overflow-y-auto max-h-[90dvh] rounded-2xl">
+      <DialogTitle>Sugerir outro horário</DialogTitle>
+      <DialogDescription>Revise a mensagem antes de enviá-la pelo WhatsApp.</DialogDescription>
+      {query.isPending || rebooking.isPending ? <Skeleton/> : query.isError || rebooking.isError ?
+        <button className="btn" onClick={()=>{if(query.isError) void query.refetch();if(rebooking.isError) void rebooking.refetch()}}>Tentar preparar mensagem novamente</button> :
+        <>
+          {!options.length && <p className="text-sm text-muted-foreground">Não há vagas no período consultado. O link permite escolher outras datas.</p>}
+          <p className="whitespace-pre-wrap [overflow-wrap:anywhere] rounded-xl bg-muted p-3 text-sm">{message}</p>
+          <a className="btn" target="_blank" rel="noopener noreferrer" href={whatsapp(booking.telefone,message)}>Abrir mensagem no WhatsApp</a>
+        </>}
+    </DialogContent>
+  </Dialog>
+}

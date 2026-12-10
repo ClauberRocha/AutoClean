@@ -1,1 +1,73 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCcKaW1wb3J0IHsgTGluaywgTmF2aWdhdGUsIE5hdkxpbmssIHVzZUxvY2F0aW9uIH0gZnJvbSAncmVhY3Qtcm91dGVyLWRvbScKaW1wb3J0IHsgQ2FsZW5kYXJEYXlzLCBHYXVnZSwgTG9nT3V0LCBNYXAsIE1vb24sIFNldHRpbmdzLCBTdG9yZSwgU3VuLCBXYWxsZXQgfSBmcm9tICdsdWNpZGUtcmVhY3QnCmltcG9ydCB7IHVzZVRoZW1lIH0gZnJvbSAnbmV4dC10aGVtZXMnCmltcG9ydCB7IHRvYXN0IH0gZnJvbSAnc29ubmVyJwppbXBvcnQgeyBkYiB9IGZyb20gJy4uL2RhdGEnCmltcG9ydCB7IHVzZUJ1c2luZXNzLCB1c2VTZXNzaW9uIH0gZnJvbSAnLi4vc2Vzc2lvbicKaW1wb3J0IHsgQnJhbmQsIEVtcHR5LCBTa2VsZXRvbiB9IGZyb20gJy4uL3VpJwppbXBvcnQgeyBPbmJvYXJkaW5nLCBTZXR0aW5nc1BhZ2UgfSBmcm9tICcuL0J1c2luZXNzJwppbXBvcnQgeyBDYXRhbG9nUGFnZSB9IGZyb20gJy4vQ2F0YWxvZycKaW1wb3J0IHsgQWdlbmRhLCBEYXNoYm9hcmQgfSBmcm9tICcuL09wZXJhdGlvbnMnCmltcG9ydCBGaW5hbmNlIGZyb20gJy4vRmluYW5jZScKCmNvbnN0IG5hdiA9IFsKICBbJy9hcHAnLCAnVmlzw6NvIGdlcmFsJywgR2F1Z2VdLCBbJy9hcHAvYWdlbmRhJywgJ0FnZW5kYScsIENhbGVuZGFyRGF5c10sCiAgWycvYXBwL2NhdGFsb2dvJywgJ0NhdMOhbG9nbycsIFN0b3JlXSwgWycvYXBwL3JvdGEnLCAnUm90ZWlybycsIE1hcF0sIFsnL2FwcC9maW5hbmNlaXJvJywgJ0ZpbmFuY2Vpcm8nLCBXYWxsZXRdLAogIFsnL2NvbmZpZ3VyYWNvZXMnLCAnQ29uZmlndXJhw6fDtWVzJywgU2V0dGluZ3NdLApdIGFzIGNvbnN0CgpleHBvcnQgZGVmYXVsdCBmdW5jdGlvbiBTdHVkaW8oKSB7CiAgY29uc3Qgc2Vzc2lvbiA9IHVzZVNlc3Npb24oKQogIGNvbnN0IGJ1c2luZXNzID0gdXNlQnVzaW5lc3MoKQogIGNvbnN0IHsgcGF0aG5hbWUgfSA9IHVzZUxvY2F0aW9uKCkKICBjb25zdCBbbGVhdmluZyxzZXRMZWF2aW5nXSA9IHVzZVN0YXRlKGZhbHNlKQogIGNvbnN0IHtyZXNvbHZlZFRoZW1lLHNldFRoZW1lfSA9IHVzZVRoZW1lKCkKICBjb25zdCBkYXJrID0gcmVzb2x2ZWRUaGVtZSA9PT0gJ2RhcmsnCgogIGFzeW5jIGZ1bmN0aW9uIGxvZ291dCgpIHsKICAgIHNldExlYXZpbmcodHJ1ZSkKICAgIHRyeSB7CiAgICAgIGNvbnN0IHtlcnJvcn0gPSBhd2FpdCBkYi5hdXRoLnNpZ25PdXQoe3Njb3BlOidnbG9iYWwnfSkKICAgICAgaWYgKGVycm9yKSB0aHJvdyBlcnJvcgogICAgICB0b2FzdC5zdWNjZXNzKCdTZXNzw7VlcyBlbmNlcnJhZGFzIGVtIHRvZG9zIG9zIGRpc3Bvc2l0aXZvcy4nKQogICAgfSBjYXRjaCB7CiAgICAgIHRvYXN0LmVycm9yKCdOw6NvIGZvaSBwb3Nzw612ZWwgZW5jZXJyYXIgYSBzZXNzw6NvLiBUZW50ZSBub3ZhbWVudGUuJykKICAgIH0gZmluYWxseSB7CiAgICAgIHNldExlYXZpbmcoZmFsc2UpCiAgICB9CiAgfQoKICBpZiAoc2Vzc2lvbiA9PT0gdW5kZWZpbmVkKSByZXR1cm4gPFNrZWxldG9uLz4KICBpZiAoIXNlc3Npb24pIHJldHVybiA8TmF2aWdhdGUgdG89Ii9sb2dpbiIgcmVwbGFjZS8+CiAgaWYgKGJ1c2luZXNzLmlzUGVuZGluZykgcmV0dXJuIDxTa2VsZXRvbi8+CiAgaWYgKGJ1c2luZXNzLmlzRXJyb3IpIHJldHVybiA8bWFpbiBjbGFzc05hbWU9InNoZWxsIHB5LTgiPjxFbXB0eSB0aXRsZT0iRmFsaGEgYW8gYWJyaXIgc2V1IGVzdGFiZWxlY2ltZW50byIgdGV4dD0iVGVudGUgY2FycmVnYXIgb3MgZGFkb3Mgbm92YW1lbnRlLiI+PGJ1dHRvbiBjbGFzc05hbWU9ImJ0biIgb25DbGljaz17KCkgPT4gdm9pZCBidXNpbmVzcy5yZWZldGNoKCl9PlRlbnRhciBub3ZhbWVudGU8L2J1dHRvbj48L0VtcHR5PjwvbWFpbj4KICBpZiAoIWJ1c2luZXNzLmRhdGEpIHJldHVybiBwYXRobmFtZSA9PT0gJy9vbmJvYXJkaW5nJyA/IDxPbmJvYXJkaW5nLz4gOiA8TmF2aWdhdGUgdG89Ii9vbmJvYXJkaW5nIiByZXBsYWNlLz4KICBpZiAocGF0aG5hbWUgPT09ICcvb25ib2FyZGluZycpIHJldHVybiA8TmF2aWdhdGUgdG89Ii9hcHAiIHJlcGxhY2UvPgogIHJldHVybiA8PgogICAgPGhlYWRlciBjbGFzc05hbWU9ImJvcmRlci1iIGJvcmRlci1ib3JkZXIgYmctY2FyZCI+CiAgICAgIDxkaXYgY2xhc3NOYW1lPSJzaGVsbCBmbGV4IG1pbi1oLTE2IGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIGdhcC0zIHB5LTIiPgogICAgICAgIDxCcmFuZCBvbkxvZ291dD17bG9nb3V0fSBkaXNhYmxlZD17bGVhdmluZ30vPgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBnYXAtMiI+CiAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidG4gc2Vjb25kYXJ5IiBvbkNsaWNrPXsoKT0+c2V0VGhlbWUoZGFyaz8nbGlnaHQnOidkYXJrJyl9PgogICAgICAgICAgICB7ZGFyaz88U3VuIHNpemU9ezE2fSBhcmlhLWhpZGRlbi8+OjxNb29uIHNpemU9ezE2fSBhcmlhLWhpZGRlbi8+fXtkYXJrPydNb2RvIGNsYXJvJzonTW9kbyBlc2N1cm8nfQogICAgICAgICAgPC9idXR0b24+CiAgICAgICAgICA8TGluayBjbGFzc05hbWU9ImJ0biBzZWNvbmRhcnkiIHRvPXtgLyR7YnVzaW5lc3MuZGF0YS5zbHVnfS9hZ2VuZGFyYH0gdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIiPlZlciBww6FnaW5hIHDDumJsaWNhPC9MaW5rPgogICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT0iYnRuIHNlY29uZGFyeSIgb25DbGljaz17bG9nb3V0fSBkaXNhYmxlZD17bGVhdmluZ30+PExvZ091dCBzaXplPXsxNn0gYXJpYS1oaWRkZW4vPntsZWF2aW5nPydTYWluZG/igKYnOidTYWlyJ308L2J1dHRvbj4KICAgICAgICA8L2Rpdj4KICAgICAgPC9kaXY+CiAgICAgIDxuYXYgYXJpYS1sYWJlbD0iw4FyZWEgZGUgdHJhYmFsaG8iIGNsYXNzTmFtZT0ic2hlbGwgZmxleCBmbGV4LXdyYXAgZ2FwLTEgcGItMyI+CiAgICAgICAge25hdi5tYXAoKFt0bywgbGFiZWwsIEljb25dKSA9PiA8TmF2TGluayBrZXk9e3RvfSB0bz17dG99IGVuZCBjbGFzc05hbWU9eyh7aXNBY3RpdmV9KSA9PiBgYnRuICR7aXNBY3RpdmUgPyAnJyA6ICdzZWNvbmRhcnknfWB9PjxJY29uIHNpemU9ezE2fSBhcmlhLWhpZGRlbi8+e2xhYmVsfTwvTmF2TGluaz4pfQogICAgICA8L25hdj4KICAgIDwvaGVhZGVyPgogICAgPG1haW4gY2xhc3NOYW1lPSJzaGVsbCBzcGFjZS15LTUgcHktNiBzbTpweS05Ij4KICAgICAge3BhdGhuYW1lID09PSAnL2FwcCcgPyA8RGFzaGJvYXJkIGJ1c2luZXNzPXtidXNpbmVzcy5kYXRhfS8+IDoKICAgICAgICBwYXRobmFtZSA9PT0gJy9hcHAvY2F0YWxvZ28nID8gPENhdGFsb2dQYWdlLz4gOgogICAgICAgIHBhdGhuYW1lID09PSAnL2FwcC9hZ2VuZGEnID8gPEFnZW5kYSBrZXk9ImFnZW5kYSIgYnVzaW5lc3NOYW1lPXtidXNpbmVzcy5kYXRhLm5vbWV9IGJ1c2luZXNzU2x1Zz17YnVzaW5lc3MuZGF0YS5zbHVnfSBsb2dvVXJsPXtidXNpbmVzcy5kYXRhLmxvZ29fdXJsfS8+IDoKICAgICAgICBwYXRobmFtZSA9PT0gJy9hcHAvcm90YScgPyA8QWdlbmRhIGtleT0icm90YSIgcm91dGUvPiA6CiAgICAgICAgcGF0aG5hbWUgPT09ICcvYXBwL2ZpbmFuY2Vpcm8nID8gPEZpbmFuY2UgYnVzaW5lc3NOYW1lPXtidXNpbmVzcy5kYXRhLm5vbWV9IGxvZ29Vcmw9e2J1c2luZXNzLmRhdGEubG9nb191cmx9Lz4gOgogICAgICAgIHBhdGhuYW1lID09PSAnL2NvbmZpZ3VyYWNvZXMnID8gPFNldHRpbmdzUGFnZSBidXNpbmVzcz17YnVzaW5lc3MuZGF0YX0vPiA6CiAgICAgICAgPEVtcHR5IHRpdGxlPSJQw6FnaW5hIGluZGlzcG9uw612ZWwiIHRleHQ9IlZvbHRlIMOgIHZpc8OjbyBnZXJhbCBwYXJhIGNvbnRpbnVhci4iPjxMaW5rIGNsYXNzTmFtZT0iYnRuIiB0bz0iL2FwcCI+Vmlzw6NvIGdlcmFsPC9MaW5rPjwvRW1wdHk+fQogICAgPC9tYWluPgogIDwvPgp9Cg==
+import { useState } from 'react'
+import { Link, Navigate, NavLink, useLocation } from 'react-router-dom'
+import { CalendarDays, Gauge, LogOut, Map, Moon, Settings, Store, Sun, Wallet } from 'lucide-react'
+import { useTheme } from 'next-themes'
+import { toast } from 'sonner'
+import { db } from '../data'
+import { useBusiness, useSession } from '../session'
+import { Brand, Empty, Skeleton } from '../ui'
+import { Onboarding, SettingsPage } from './Business'
+import { CatalogPage } from './Catalog'
+import { Agenda, Dashboard } from './Operations'
+import Finance from './Finance'
+
+const nav = [
+  ['/app', 'Visão geral', Gauge], ['/app/agenda', 'Agenda', CalendarDays],
+  ['/app/catalogo', 'Catálogo', Store], ['/app/rota', 'Roteiro', Map], ['/app/financeiro', 'Financeiro', Wallet],
+  ['/configuracoes', 'Configurações', Settings],
+] as const
+
+export default function Studio() {
+  const session = useSession()
+  const business = useBusiness()
+  const { pathname } = useLocation()
+  const [leaving,setLeaving] = useState(false)
+  const {resolvedTheme,setTheme} = useTheme()
+  const dark = resolvedTheme === 'dark'
+
+  async function logout() {
+    setLeaving(true)
+    try {
+      const {error} = await db.auth.signOut({scope:'global'})
+      if (error) throw error
+      toast.success('Sessões encerradas em todos os dispositivos.')
+    } catch {
+      toast.error('Não foi possível encerrar a sessão. Tente novamente.')
+    } finally {
+      setLeaving(false)
+    }
+  }
+
+  if (session === undefined) return <Skeleton/>
+  if (!session) return <Navigate to="/login" replace/>
+  if (business.isPending) return <Skeleton/>
+  if (business.isError) return <main className="shell py-8"><Empty title="Falha ao abrir seu estabelecimento" text="Tente carregar os dados novamente."><button className="btn" onClick={() => void business.refetch()}>Tentar novamente</button></Empty></main>
+  if (!business.data) return pathname === '/onboarding' ? <Onboarding/> : <Navigate to="/onboarding" replace/>
+  if (pathname === '/onboarding') return <Navigate to="/app" replace/>
+  return <>
+    <header className="border-b border-border bg-card">
+      <div className="shell flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
+        <Brand onLogout={logout} disabled={leaving}/>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn secondary" onClick={()=>setTheme(dark?'light':'dark')}>
+            {dark?<Sun size={16} aria-hidden/>:<Moon size={16} aria-hidden/>}{dark?'Modo claro':'Modo escuro'}
+          </button>
+          <Link className="btn secondary" to={`/${business.data.slug}/agendar`} target="_blank" rel="noopener">Ver página pública</Link>
+          <button type="button" className="btn secondary" onClick={logout} disabled={leaving}><LogOut size={16} aria-hidden/>{leaving?'Saindo…':'Sair'}</button>
+        </div>
+      </div>
+      <nav aria-label="Área de trabalho" className="shell flex flex-wrap gap-1 pb-3">
+        {nav.map(([to, label, Icon]) => <NavLink key={to} to={to} end className={({isActive}) => `btn ${isActive ? '' : 'secondary'}`}><Icon size={16} aria-hidden/>{label}</NavLink>)}
+      </nav>
+    </header>
+    <main className="shell space-y-5 py-6 sm:py-9">
+      {pathname === '/app' ? <Dashboard business={business.data}/> :
+        pathname === '/app/catalogo' ? <CatalogPage/> :
+        pathname === '/app/agenda' ? <Agenda key="agenda" businessName={business.data.nome} businessSlug={business.data.slug} logoUrl={business.data.logo_url}/> :
+        pathname === '/app/rota' ? <Agenda key="rota" route/> :
+        pathname === '/app/financeiro' ? <Finance businessName={business.data.nome} logoUrl={business.data.logo_url}/> :
+        pathname === '/configuracoes' ? <SettingsPage business={business.data}/> :
+        <Empty title="Página indisponível" text="Volte à visão geral para continuar."><Link className="btn" to="/app">Visão geral</Link></Empty>}
+    </main>
+  </>
+}

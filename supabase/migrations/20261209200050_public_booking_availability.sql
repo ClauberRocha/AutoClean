@@ -1,1 +1,79 @@
-c2V0IGxvY2FsIHNlYXJjaF9wYXRoID0gcHVibGljLCBleHRlbnNpb25zOwoKYWx0ZXIgdGFibGUgcHVibGljLmFnZW5kYW1lbnRvcyBhZGQgY29sdW1uIHZhZ2FfYWdlbmRhIHNtYWxsaW50OwoKY3JlYXRlIGZ1bmN0aW9uIHB1YmxpYy5hdHJpYnVpcl92YWdhX2FnZW5kYSgpIHJldHVybnMgdHJpZ2dlcgpsYW5ndWFnZSBwbHBnc3FsIHNldCBzZWFyY2hfcGF0aD0nJyBhcyAkJApiZWdpbgogIGlmIG5ldy5zdGF0dXM9J2NhbmNlbGFkbycgdGhlbgogICAgbmV3LnZhZ2FfYWdlbmRhIDo9IG51bGw7CiAgICByZXR1cm4gbmV3OwogIGVuZCBpZjsKCiAgcGVyZm9ybSBwZ19hZHZpc29yeV94YWN0X2xvY2soaGFzaHRleHRleHRlbmRlZChuZXcudXNlcl9pZDo6dGV4dCwxKSk7CiAgc2VsZWN0IHZhZ2EgaW50byBuZXcudmFnYV9hZ2VuZGEKICBmcm9tIGdlbmVyYXRlX3NlcmllcygxLDIpIGFzIHZhZ2FzKHZhZ2EpCiAgd2hlcmUgbm90IGV4aXN0cyAoCiAgICBzZWxlY3QgMSBmcm9tIHB1YmxpYy5hZ2VuZGFtZW50b3MgYQogICAgd2hlcmUgYS51c2VyX2lkPW5ldy51c2VyX2lkIGFuZCBhLmlkPD5uZXcuaWQKICAgICAgYW5kIGEuc3RhdHVzPD4nY2FuY2VsYWRvJyBhbmQgYS52YWdhX2FnZW5kYT12YWdhCiAgICAgIGFuZCB0c3R6cmFuZ2UoYS5pbmljaW8sYS5maW0sJ1spJykgJiYgdHN0enJhbmdlKG5ldy5pbmljaW8sbmV3LmZpbSwnWyknKQogICkKICBvcmRlciBieSAodmFnYSBpcyBkaXN0aW5jdCBmcm9tIG5ldy52YWdhX2FnZW5kYSksdmFnYQogIGxpbWl0IDE7CiAgaWYgbmV3LnZhZ2FfYWdlbmRhIGlzIG51bGwgdGhlbgogICAgcmFpc2UgZXhjbHVzaW9uX3Zpb2xhdGlvbiB1c2luZyBtZXNzYWdlPSdBcyBkdWFzIHZhZ2FzIGVzdMOjbyBvY3VwYWRhcyBuZXN0ZSBob3LDoXJpby4nOwogIGVuZCBpZjsKICByZXR1cm4gbmV3OwplbmQgJCQ7CgpjcmVhdGUgdHJpZ2dlciBhZ2VuZGFfdmFnYSBiZWZvcmUgaW5zZXJ0IG9yIHVwZGF0ZSBvZiB1c2VyX2lkLGluaWNpbyxmaW0sc2Vydmljb19pZCxzdGF0dXMsdmFnYV9hZ2VuZGEKb24gcHVibGljLmFnZW5kYW1lbnRvcyBmb3IgZWFjaCByb3cgZXhlY3V0ZSBmdW5jdGlvbiBwdWJsaWMuYXRyaWJ1aXJfdmFnYV9hZ2VuZGEoKTsKCmRvICQkCmRlY2xhcmUgcGVkaWRvIHV1aWQ7CmJlZ2luCiAgZm9yIHBlZGlkbyBpbiBzZWxlY3QgaWQgZnJvbSBwdWJsaWMuYWdlbmRhbWVudG9zIHdoZXJlIHN0YXR1czw+J2NhbmNlbGFkbycgb3JkZXIgYnkgaW5pY2lvLGZpbSxpZCBsb29wCiAgICB1cGRhdGUgcHVibGljLmFnZW5kYW1lbnRvcyBzZXQgdmFnYV9hZ2VuZGE9bnVsbCB3aGVyZSBpZD1wZWRpZG87CiAgZW5kIGxvb3A7CmVuZCAkJDsKCmFsdGVyIHRhYmxlIHB1YmxpYy5hZ2VuZGFtZW50b3MKICBkcm9wIGNvbnN0cmFpbnQgYWdlbmRhX2hvcmFyaW9fb2N1cGFkbywKICBhZGQgY29uc3RyYWludCBhZ2VuZGFfdmFnYV92YWxpZGEgY2hlY2sgKAogICAgKHN0YXR1cz0nY2FuY2VsYWRvJyBhbmQgdmFnYV9hZ2VuZGEgaXMgbnVsbCkKICAgIG9yIChzdGF0dXM8PidjYW5jZWxhZG8nIGFuZCB2YWdhX2FnZW5kYSBpcyBub3QgbnVsbCBhbmQgdmFnYV9hZ2VuZGEgYmV0d2VlbiAxIGFuZCAyKQogICksCiAgYWRkIGNvbnN0cmFpbnQgYWdlbmRhX2hvcmFyaW9fb2N1cGFkbyBleGNsdWRlIHVzaW5nIGdpc3QKICAodXNlcl9pZCB3aXRoID0sIHZhZ2FfYWdlbmRhIHdpdGggPSwgdHN0enJhbmdlKGluaWNpbyxmaW0sJ1spJykgd2l0aCAmJikKICB3aGVyZSAoc3RhdHVzPD4nY2FuY2VsYWRvJyk7CgpjcmVhdGUgZnVuY3Rpb24gcHVibGljLmhvcmFyaW9zX2Rpc3Bvbml2ZWlzKHBfc2x1ZyB0ZXh0LHBfc2VydmljbyB1dWlkLHBfZGF0YSBkYXRlLHBfZGlhcyBpbnRlZ2VyKQpyZXR1cm5zIHRhYmxlKGluaWNpbyB0aW1lc3RhbXB0eikKbGFuZ3VhZ2Ugc3FsIHN0YWJsZSBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aD0nJyBhcyAkJAogIHdpdGggY2FuZGlkYXRvcyBhcyAoCiAgICBzZWxlY3Qgbi51c2VyX2lkLHMubWludXRvcywKICAgICAgKHBfZGF0YStkLmRpYSt0aW1lICcwODowMCcrbWFrZV9pbnRlcnZhbChtaW5zPT5oLm1pbnV0b3MpKSBhdCB0aW1lIHpvbmUgJ0FtZXJpY2EvRm9ydGFsZXphJyBhcyBpbmljaW8KICAgIGZyb20gcHVibGljLm5lZ29jaW9zIG4KICAgIGpvaW4gcHVibGljLnNlcnZpY29zIHMgb24gcy51c2VyX2lkPW4udXNlcl9pZCBhbmQgcy5pZD1wX3NlcnZpY28gYW5kIHMuYXRpdm8KICAgIGNyb3NzIGpvaW4gZ2VuZXJhdGVfc2VyaWVzKDAsbGVhc3QoZ3JlYXRlc3QoY29hbGVzY2UocF9kaWFzLDEpLDEpLDcpLTEpIGQoZGlhKQogICAgY3Jvc3Mgam9pbiBnZW5lcmF0ZV9zZXJpZXMoMCw1ODUsMTUpIGgobWludXRvcykKICAgIHdoZXJlIG4uc2x1Zz1wX3NsdWcgYW5kIHBfZGF0YSBiZXR3ZWVuIChub3coKSBhdCB0aW1lIHpvbmUgJ0FtZXJpY2EvRm9ydGFsZXphJyk6OmRhdGUKICAgICAgYW5kIChub3coKSBhdCB0aW1lIHpvbmUgJ0FtZXJpY2EvRm9ydGFsZXphJyk6OmRhdGUrOTAKICAgICAgYW5kIChzLm1pbnV0b3M+NjAwIG9yIGgubWludXRvcytzLm1pbnV0b3M8PTYwMCkKICApCiAgc2VsZWN0IGMuaW5pY2lvIGZyb20gY2FuZGlkYXRvcyBjCiAgd2hlcmUgYy5pbmljaW8+bm93KCkgYW5kIGMuaW5pY2lvPD1ub3coKStpbnRlcnZhbCAnOTAgZGF5cycKICAgIGFuZCBleGlzdHMgKAogICAgICBzZWxlY3QgMSBmcm9tIGdlbmVyYXRlX3NlcmllcygxLDIpIHYodmFnYSkKICAgICAgd2hlcmUgbm90IGV4aXN0cyAoCiAgICAgICAgc2VsZWN0IDEgZnJvbSBwdWJsaWMuYWdlbmRhbWVudG9zIGEKICAgICAgICB3aGVyZSBhLnVzZXJfaWQ9Yy51c2VyX2lkIGFuZCBhLnN0YXR1czw+J2NhbmNlbGFkbycgYW5kIGEudmFnYV9hZ2VuZGE9di52YWdhCiAgICAgICAgICBhbmQgdHN0enJhbmdlKGEuaW5pY2lvLGEuZmltLCdbKScpICYmIHRzdHpyYW5nZShjLmluaWNpbyxjLmluaWNpbyttYWtlX2ludGVydmFsKG1pbnM9PmMubWludXRvcyksJ1spJykKICAgICAgKQogICAgKQogIG9yZGVyIGJ5IGMuaW5pY2lvCiQkOwoKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMuaG9yYXJpb3NfZGlzcG9uaXZlaXModGV4dCx1dWlkLGRhdGUsaW50ZWdlcikgZnJvbSBwdWJsaWM7CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmhvcmFyaW9zX2Rpc3Bvbml2ZWlzKHRleHQsdXVpZCxkYXRlLGludGVnZXIpIHRvIGFub24sYXV0aGVudGljYXRlZDsNCg==
+set local search_path = public, extensions;
+
+alter table public.agendamentos add column vaga_agenda smallint;
+
+create function public.atribuir_vaga_agenda() returns trigger
+language plpgsql set search_path='' as $$
+begin
+  if new.status='cancelado' then
+    new.vaga_agenda := null;
+    return new;
+  end if;
+
+  perform pg_advisory_xact_lock(hashtextextended(new.user_id::text,1));
+  select vaga into new.vaga_agenda
+  from generate_series(1,2) as vagas(vaga)
+  where not exists (
+    select 1 from public.agendamentos a
+    where a.user_id=new.user_id and a.id<>new.id
+      and a.status<>'cancelado' and a.vaga_agenda=vaga
+      and tstzrange(a.inicio,a.fim,'[)') && tstzrange(new.inicio,new.fim,'[)')
+  )
+  order by (vaga is distinct from new.vaga_agenda),vaga
+  limit 1;
+  if new.vaga_agenda is null then
+    raise exclusion_violation using message='As duas vagas estão ocupadas neste horário.';
+  end if;
+  return new;
+end $$;
+
+create trigger agenda_vaga before insert or update of user_id,inicio,fim,servico_id,status,vaga_agenda
+on public.agendamentos for each row execute function public.atribuir_vaga_agenda();
+
+do $$
+declare pedido uuid;
+begin
+  for pedido in select id from public.agendamentos where status<>'cancelado' order by inicio,fim,id loop
+    update public.agendamentos set vaga_agenda=null where id=pedido;
+  end loop;
+end $$;
+
+alter table public.agendamentos
+  drop constraint agenda_horario_ocupado,
+  add constraint agenda_vaga_valida check (
+    (status='cancelado' and vaga_agenda is null)
+    or (status<>'cancelado' and vaga_agenda is not null and vaga_agenda between 1 and 2)
+  ),
+  add constraint agenda_horario_ocupado exclude using gist
+  (user_id with =, vaga_agenda with =, tstzrange(inicio,fim,'[)') with &&)
+  where (status<>'cancelado');
+
+create function public.horarios_disponiveis(p_slug text,p_servico uuid,p_data date,p_dias integer)
+returns table(inicio timestamptz)
+language sql stable security definer set search_path='' as $$
+  with candidatos as (
+    select n.user_id,s.minutos,
+      (p_data+d.dia+time '08:00'+make_interval(mins=>h.minutos)) at time zone 'America/Fortaleza' as inicio
+    from public.negocios n
+    join public.servicos s on s.user_id=n.user_id and s.id=p_servico and s.ativo
+    cross join generate_series(0,least(greatest(coalesce(p_dias,1),1),7)-1) d(dia)
+    cross join generate_series(0,585,15) h(minutos)
+    where n.slug=p_slug and p_data between (now() at time zone 'America/Fortaleza')::date
+      and (now() at time zone 'America/Fortaleza')::date+90
+      and (s.minutos>600 or h.minutos+s.minutos<=600)
+  )
+  select c.inicio from candidatos c
+  where c.inicio>now() and c.inicio<=now()+interval '90 days'
+    and exists (
+      select 1 from generate_series(1,2) v(vaga)
+      where not exists (
+        select 1 from public.agendamentos a
+        where a.user_id=c.user_id and a.status<>'cancelado' and a.vaga_agenda=v.vaga
+          and tstzrange(a.inicio,a.fim,'[)') && tstzrange(c.inicio,c.inicio+make_interval(mins=>c.minutos),'[)')
+      )
+    )
+  order by c.inicio
+$$;
+
+revoke all on function public.horarios_disponiveis(text,uuid,date,integer) from public;
+grant execute on function public.horarios_disponiveis(text,uuid,date,integer) to anon,authenticated;

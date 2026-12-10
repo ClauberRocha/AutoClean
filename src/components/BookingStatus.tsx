@@ -1,1 +1,12 @@
-aW1wb3J0IHsgQmFkZ2UgfSBmcm9tICcuL3VpL2JhZGdlJwppbXBvcnQgeyBib29raW5nU3RhdHVzTGFiZWxzIH0gZnJvbSAnLi4vZGF0YScKCmNvbnN0IHN0YXR1c0NvbG9yczpSZWNvcmQ8c3RyaW5nLHN0cmluZz49ewogIHBlbmRlbnRlOidiZy1vcmFuZ2UtMjAwIHRleHQtb3JhbmdlLTk1MCBob3ZlcjpiZy1vcmFuZ2UtMjAwJywKICBjb25maXJtYWRvOidiZy1ncmVlbi0yMDAgdGV4dC1ncmVlbi05NTAgaG92ZXI6YmctZ3JlZW4tMjAwJywKICBjYW5jZWxhZG86J2JnLXJlZC02MDAgdGV4dC13aGl0ZSBob3ZlcjpiZy1yZWQtNjAwJywKfQoKZXhwb3J0IGZ1bmN0aW9uIEJvb2tpbmdTdGF0dXMoe3N0YXR1c306e3N0YXR1czpzdHJpbmd9KSB7CiAgcmV0dXJuIDxCYWRnZSBjbGFzc05hbWU9e2Byb3VuZGVkLWZ1bGwgcHgtMyBweS0xIHRleHQtc20gZm9udC1tZWRpdW0gJHtzdGF0dXNDb2xvcnNbc3RhdHVzXSA/PyAnYmctYWNjZW50IHRleHQtYWNjZW50LWZvcmVncm91bmQgaG92ZXI6YmctYWNjZW50J31gfT57Ym9va2luZ1N0YXR1c0xhYmVsc1tzdGF0dXNdfTwvQmFkZ2U+Cn0K
+import { Badge } from './ui/badge'
+import { bookingStatusLabels } from '../data'
+
+const statusColors:Record<string,string>={
+  pendente:'bg-orange-200 text-orange-950 hover:bg-orange-200',
+  confirmado:'bg-green-200 text-green-950 hover:bg-green-200',
+  cancelado:'bg-red-600 text-white hover:bg-red-600',
+}
+
+export function BookingStatus({status}:{status:string}) {
+  return <Badge className={`rounded-full px-3 py-1 text-sm font-medium ${statusColors[status] ?? 'bg-accent text-accent-foreground hover:bg-accent'}`}>{bookingStatusLabels[status]}</Badge>
+}

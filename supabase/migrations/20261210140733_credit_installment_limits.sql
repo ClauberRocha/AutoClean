@@ -1,1 +1,8 @@
-LS0gVGhlIGxpbWl0cyBhcHBseSB0byBuZXcgcmVjZWlwdHMgd2l0aG91dCByZXdyaXRpbmcgb2xkZXIgcGF5bWVudHMuCmFsdGVyIHRhYmxlIHB1YmxpYy5yZWNlYmltZW50b3MKICBhZGQgY29uc3RyYWludCByZWNlYmltZW50b3NfbGltaXRlX2NyZWRpdG9fY2hlY2sgY2hlY2sgKAogICAgZm9ybWE8PidjcmVkaXRvJyBvciAoCiAgICAgIHBhcmNlbGFzPD1jYXNlIHdoZW4gdmFsb3I+NjAwIHRoZW4gNiBlbHNlIDMgZW5kCiAgICAgIGFuZCBwYXJjZWxhczw9dmFsb3IqMTAwCiAgICApCiAgKSBub3QgdmFsaWQ7DQo=
+-- The limits apply to new receipts without rewriting older payments.
+alter table public.recebimentos
+  add constraint recebimentos_limite_credito_check check (
+    forma<>'credito' or (
+      parcelas<=case when valor>600 then 6 else 3 end
+      and parcelas<=valor*100
+    )
+  ) not valid;

@@ -1,1 +1,25 @@
-ZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGxvYWRSZWNlaXB0TG9nbyh1cmw/OnN0cmluZykgewogIGlmKCF1cmwpIHJldHVybgogIHRyeSB7CiAgICBjb25zdCByZXNwb25zZT1hd2FpdCBmZXRjaCh1cmwse3NpZ25hbDpBYm9ydFNpZ25hbC50aW1lb3V0KDQwMDApfSkKICAgIGlmKCFyZXNwb25zZS5vaykgcmV0dXJuCiAgICBjb25zdCBzb3VyY2U9YXdhaXQgcmVzcG9uc2UuYmxvYigpCiAgICBpZihzb3VyY2Uuc2l6ZT4yMDk3MTUyKSByZXR1cm4KICAgIGNvbnN0IGltYWdlPWF3YWl0IGNyZWF0ZUltYWdlQml0bWFwKHNvdXJjZSkKICAgIHRyeSB7CiAgICAgIGNvbnN0IHNjYWxlPU1hdGgubWluKDEsNDgwL2ltYWdlLndpZHRoLDE4MC9pbWFnZS5oZWlnaHQpCiAgICAgIGNvbnN0IGNhbnZhcz1kb2N1bWVudC5jcmVhdGVFbGVtZW50KCdjYW52YXMnKQogICAgICBjYW52YXMud2lkdGg9TWF0aC5tYXgoMSxNYXRoLnJvdW5kKGltYWdlLndpZHRoKnNjYWxlKSkKICAgICAgY2FudmFzLmhlaWdodD1NYXRoLm1heCgxLE1hdGgucm91bmQoaW1hZ2UuaGVpZ2h0KnNjYWxlKSkKICAgICAgY29uc3QgY29udGV4dD1jYW52YXMuZ2V0Q29udGV4dCgnMmQnKQogICAgICBpZighY29udGV4dCkgcmV0dXJuCiAgICAgIGNvbnRleHQuZHJhd0ltYWdlKGltYWdlLDAsMCxjYW52YXMud2lkdGgsY2FudmFzLmhlaWdodCkKICAgICAgY29uc3QgcG5nPWF3YWl0IG5ldyBQcm9taXNlPEJsb2J8bnVsbD4ocmVzb2x2ZT0+Y2FudmFzLnRvQmxvYihyZXNvbHZlLCdpbWFnZS9wbmcnKSkKICAgICAgaWYocG5nKSByZXR1cm4gbmV3IFVpbnQ4QXJyYXkoYXdhaXQgcG5nLmFycmF5QnVmZmVyKCkpCiAgICB9IGZpbmFsbHkgewogICAgICBpbWFnZS5jbG9zZSgpCiAgICB9CiAgfSBjYXRjaCB7CiAgICByZXR1cm4gdW5kZWZpbmVkCiAgfQp9Cg==
+export async function loadReceiptLogo(url?:string) {
+  if(!url) return
+  try {
+    const response=await fetch(url,{signal:AbortSignal.timeout(4000)})
+    if(!response.ok) return
+    const source=await response.blob()
+    if(source.size>2097152) return
+    const image=await createImageBitmap(source)
+    try {
+      const scale=Math.min(1,480/image.width,180/image.height)
+      const canvas=document.createElement('canvas')
+      canvas.width=Math.max(1,Math.round(image.width*scale))
+      canvas.height=Math.max(1,Math.round(image.height*scale))
+      const context=canvas.getContext('2d')
+      if(!context) return
+      context.drawImage(image,0,0,canvas.width,canvas.height)
+      const png=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,'image/png'))
+      if(png) return new Uint8Array(await png.arrayBuffer())
+    } finally {
+      image.close()
+    }
+  } catch {
+    return undefined
+  }
+}

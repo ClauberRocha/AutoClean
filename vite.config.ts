@@ -1,1 +1,8 @@
-aW1wb3J0IHsgZGVmaW5lQ29uZmlnIH0gZnJvbSAndml0ZScKaW1wb3J0IHJlYWN0IGZyb20gJ0B2aXRlanMvcGx1Z2luLXJlYWN0JwoKZXhwb3J0IGRlZmF1bHQgZGVmaW5lQ29uZmlnKHsKICBwbHVnaW5zOiBbcmVhY3QoKV0sCiAgc2VydmVyOiB7IGhvc3Q6JzEyNy4wLjAuMScsIHBvcnQ6NTE3Mywgc3RyaWN0UG9ydDp0cnVlLCBoZWFkZXJzOnsnWC1BdXRvQ2xlYW4tRGV2JzonMSd9IH0sCiAgcmVzb2x2ZTogeyBhbGlhczogeyAnQCc6IG5ldyBVUkwoJy4vc3JjJyxpbXBvcnQubWV0YS51cmwpLnBhdGhuYW1lLnJlcGxhY2UoL15cLyg/PVtBLVphLXpdOikvLCcnKSB9IH0sCn0pCg==
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  server: { host:'127.0.0.1', port:5173, strictPort:true, headers:{'X-AutoClean-Dev':'1'} },
+  resolve: { alias: { '@': new URL('./src',import.meta.url).pathname.replace(/^\/(?=[A-Za-z]:)/,'') } },
+})

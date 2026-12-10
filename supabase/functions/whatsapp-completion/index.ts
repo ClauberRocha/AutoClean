@@ -1,1 +1,53 @@
-aW1wb3J0IHsgY3JlYXRlQ2xpZW50IH0gZnJvbSAnbnBtOkBzdXBhYmFzZS9zdXBhYmFzZS1qc0AyLjg5LjAnCgpjb25zdCBjb3JzPXsKICAnQWNjZXNzLUNvbnRyb2wtQWxsb3ctT3JpZ2luJzonKicsCiAgJ0FjY2Vzcy1Db250cm9sLUFsbG93LUhlYWRlcnMnOidhdXRob3JpemF0aW9uLCBhcGlrZXksIHgtY2xpZW50LWluZm8sIGNvbnRlbnQtdHlwZScsCiAgJ0FjY2Vzcy1Db250cm9sLUFsbG93LU1ldGhvZHMnOidQT1NULCBPUFRJT05TJywKfQpjb25zdCByZXBseT0oc3RhdHVzOnN0cmluZyxjb2RlPTIwMCk9PlJlc3BvbnNlLmpzb24oe3N0YXR1c30se3N0YXR1czpjb2RlLGhlYWRlcnM6Y29yc30pCgpEZW5vLnNlcnZlKGFzeW5jIHJlcXVlc3Q9PnsKICBpZihyZXF1ZXN0Lm1ldGhvZD09PSdPUFRJT05TJykgcmV0dXJuIG5ldyBSZXNwb25zZShudWxsLHtoZWFkZXJzOmNvcnN9KQogIGlmKHJlcXVlc3QubWV0aG9kIT09J1BPU1QnKSByZXR1cm4gcmVwbHkoJ3VuYXZhaWxhYmxlJyw0MDUpCiAgY29uc3QgYmVhcmVyPXJlcXVlc3QuaGVhZGVycy5nZXQoJ0F1dGhvcml6YXRpb24nKQogIGlmKCFiZWFyZXI/LnN0YXJ0c1dpdGgoJ0JlYXJlciAnKSkgcmV0dXJuIHJlcGx5KCd1bmF1dGhvcml6ZWQnLDQwMSkKICBjb25zdCBib2R5PWF3YWl0IHJlcXVlc3QuanNvbigpLmNhdGNoKCgpPT5udWxsKQogIGNvbnN0IGlkPWJvZHk/LmlkCiAgaWYodHlwZW9mIGlkIT09J3N0cmluZycgfHwgIS9eW2EtZjAtOV17OH0tW2EtZjAtOV17NH0tW2EtZjAtOV17NH0tW2EtZjAtOV17NH0tW2EtZjAtOV17MTJ9JC9pLnRlc3QoaWQpKSByZXR1cm4gcmVwbHkoJ3VuYXZhaWxhYmxlJyw0MDApCgogIGNvbnN0IGRiPWNyZWF0ZUNsaWVudChEZW5vLmVudi5nZXQoJ1NVUEFCQVNFX1VSTCcpISxEZW5vLmVudi5nZXQoJ1NVUEFCQVNFX1NFUlZJQ0VfUk9MRV9LRVknKSEsewogICAgYXV0aDp7cGVyc2lzdFNlc3Npb246ZmFsc2UsYXV0b1JlZnJlc2hUb2tlbjpmYWxzZX0sCiAgfSkKICBjb25zdCB7ZGF0YTp7dXNlcn0sZXJyb3I6YXV0aEVycm9yfT1hd2FpdCBkYi5hdXRoLmdldFVzZXIoYmVhcmVyLnNsaWNlKDcpKQogIGlmKGF1dGhFcnJvciB8fCAhdXNlcikgcmV0dXJuIHJlcGx5KCd1bmF1dGhvcml6ZWQnLDQwMSkKCiAgY29uc3QgdG9rZW49RGVuby5lbnYuZ2V0KCdXSEFUU0FQUF9BQ0NFU1NfVE9LRU4nKQogIGNvbnN0IHBob25lSWQ9RGVuby5lbnYuZ2V0KCdXSEFUU0FQUF9QSE9ORV9OVU1CRVJfSUQnKQogIGNvbnN0IHBpY2t1cFRlbXBsYXRlPURlbm8uZW52LmdldCgnV0hBVFNBUFBfQ09NUExFVElPTl9QSUNLVVBfVEVNUExBVEUnKQogIGNvbnN0IHJldHVyblRlbXBsYXRlPURlbm8uZW52LmdldCgnV0hBVFNBUFBfQ09NUExFVElPTl9SRVRVUk5fVEVNUExBVEUnKQogIGNvbnN0IHNsdWc9RGVuby5lbnYuZ2V0KCdXSEFUU0FQUF9CT09LSU5HX1NMVUcnKQogIGNvbnN0IHZlcnNpb249RGVuby5lbnYuZ2V0KCdXSEFUU0FQUF9HUkFQSF9WRVJTSU9OJykKICBpZighdG9rZW4gfHwgIXBob25lSWQgfHwgIS9eXGQrJC8udGVzdChwaG9uZUlkKSB8fCAhcGlja3VwVGVtcGxhdGUgfHwgIXJldHVyblRlbXBsYXRlIHx8ICFzbHVnIHx8ICF2ZXJzaW9uIHx8ICEvXnZcZCtcLlxkKyQvLnRlc3QodmVyc2lvbikpIHJldHVybiByZXBseSgndW5hdmFpbGFibGUnKQoKICB0cnkgewogICAgY29uc3Qge2RhdGEsZXJyb3J9PWF3YWl0IGRiLnJwYygncmVzZXJ2YXJfZW52aW9fY29uY2x1c2FvJyx7cF9pZDppZCxwX2Rvbm86dXNlci5pZCxwX3NsdWc6c2x1Z30pCiAgICBpZihlcnJvciB8fCAhZGF0YSkgcmV0dXJuIHJlcGx5KCd1bmF2YWlsYWJsZScpCiAgICBjb25zdCBib29raW5nPWRhdGEgYXMge3RlbGVmb25lOnN0cmluZztyZXRpcmFkYV9kZXZvbHVjYW86Ym9vbGVhbn0KICAgIGNvbnN0IHBob25lPWJvb2tpbmcudGVsZWZvbmUubGVuZ3RoPD0xMT9gNTUke2Jvb2tpbmcudGVsZWZvbmV9YDpib29raW5nLnRlbGVmb25lCiAgICBjb25zdCBzZW50PWF3YWl0IGZldGNoKGBodHRwczovL2dyYXBoLmZhY2Vib29rLmNvbS8ke3ZlcnNpb259LyR7cGhvbmVJZH0vbWVzc2FnZXNgLHsKICAgICAgbWV0aG9kOidQT1NUJywKICAgICAgaGVhZGVyczp7QXV0aG9yaXphdGlvbjpgQmVhcmVyICR7dG9rZW59YCwnQ29udGVudC1UeXBlJzonYXBwbGljYXRpb24vanNvbid9LAogICAgICBzaWduYWw6QWJvcnRTaWduYWwudGltZW91dCg3MDAwKSwKICAgICAgYm9keTpKU09OLnN0cmluZ2lmeSh7CiAgICAgICAgbWVzc2FnaW5nX3Byb2R1Y3Q6J3doYXRzYXBwJyx0bzpwaG9uZSx0eXBlOid0ZW1wbGF0ZScsCiAgICAgICAgdGVtcGxhdGU6e25hbWU6Ym9va2luZy5yZXRpcmFkYV9kZXZvbHVjYW8/cmV0dXJuVGVtcGxhdGU6cGlja3VwVGVtcGxhdGUsbGFuZ3VhZ2U6e2NvZGU6J3B0X0JSJ319LAogICAgICB9KSwKICAgIH0pCiAgICBpZighc2VudC5vayB8fCAhKGF3YWl0IHNlbnQuanNvbigpKS5tZXNzYWdlcz8uWzBdPy5pZCkgcmV0dXJuIHJlcGx5KCd1bmF2YWlsYWJsZScpCiAgICBhd2FpdCBkYi5mcm9tKCdhZ2VuZGFtZW50b3MnKS51cGRhdGUoe2NvbmNsdXNhb193aGF0c2FwcF9lbnZpYWRhX2VtOm5ldyBEYXRlKCkudG9JU09TdHJpbmcoKX0pLmVxKCdpZCcsaWQpLmVxKCd1c2VyX2lkJyx1c2VyLmlkKQogICAgcmV0dXJuIHJlcGx5KCdzdWJtaXR0ZWQnKQogIH0gY2F0Y2ggewogICAgcmV0dXJuIHJlcGx5KCd1bmF2YWlsYWJsZScpCiAgfQp9KQ0K
+import { createClient } from 'npm:@supabase/supabase-js@2.89.0'
+
+const cors={
+  'Access-Control-Allow-Origin':'*',
+  'Access-Control-Allow-Headers':'authorization, apikey, x-client-info, content-type',
+  'Access-Control-Allow-Methods':'POST, OPTIONS',
+}
+const reply=(status:string,code=200)=>Response.json({status},{status:code,headers:cors})
+
+Deno.serve(async request=>{
+  if(request.method==='OPTIONS') return new Response(null,{headers:cors})
+  if(request.method!=='POST') return reply('unavailable',405)
+  const bearer=request.headers.get('Authorization')
+  if(!bearer?.startsWith('Bearer ')) return reply('unauthorized',401)
+  const body=await request.json().catch(()=>null)
+  const id=body?.id
+  if(typeof id!=='string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id)) return reply('unavailable',400)
+
+  const db=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{
+    auth:{persistSession:false,autoRefreshToken:false},
+  })
+  const {data:{user},error:authError}=await db.auth.getUser(bearer.slice(7))
+  if(authError || !user) return reply('unauthorized',401)
+
+  const token=Deno.env.get('WHATSAPP_ACCESS_TOKEN')
+  const phoneId=Deno.env.get('WHATSAPP_PHONE_NUMBER_ID')
+  const pickupTemplate=Deno.env.get('WHATSAPP_COMPLETION_PICKUP_TEMPLATE')
+  const returnTemplate=Deno.env.get('WHATSAPP_COMPLETION_RETURN_TEMPLATE')
+  const slug=Deno.env.get('WHATSAPP_BOOKING_SLUG')
+  const version=Deno.env.get('WHATSAPP_GRAPH_VERSION')
+  if(!token || !phoneId || !/^\d+$/.test(phoneId) || !pickupTemplate || !returnTemplate || !slug || !version || !/^v\d+\.\d+$/.test(version)) return reply('unavailable')
+
+  try {
+    const {data,error}=await db.rpc('reservar_envio_conclusao',{p_id:id,p_dono:user.id,p_slug:slug})
+    if(error || !data) return reply('unavailable')
+    const booking=data as {telefone:string;retirada_devolucao:boolean}
+    const phone=booking.telefone.length<=11?`55${booking.telefone}`:booking.telefone
+    const sent=await fetch(`https://graph.facebook.com/${version}/${phoneId}/messages`,{
+      method:'POST',
+      headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},
+      signal:AbortSignal.timeout(7000),
+      body:JSON.stringify({
+        messaging_product:'whatsapp',to:phone,type:'template',
+        template:{name:booking.retirada_devolucao?returnTemplate:pickupTemplate,language:{code:'pt_BR'}},
+      }),
+    })
+    if(!sent.ok || !(await sent.json()).messages?.[0]?.id) return reply('unavailable')
+    await db.from('agendamentos').update({conclusao_whatsapp_enviada_em:new Date().toISOString()}).eq('id',id).eq('user_id',user.id)
+    return reply('submitted')
+  } catch {
+    return reply('unavailable')
+  }
+})

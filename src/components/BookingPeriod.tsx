@@ -1,1 +1,39 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCcKaW1wb3J0IHsgZm9ybWF0LCBwYXJzZUlTTyB9IGZyb20gJ2RhdGUtZm5zJwppbXBvcnQgeyBwdEJSIH0gZnJvbSAnZGF0ZS1mbnMvbG9jYWxlJwppbXBvcnQgeyBDYWxlbmRhckRheXMgfSBmcm9tICdsdWNpZGUtcmVhY3QnCmltcG9ydCB0eXBlIHsgRGF0ZVJhbmdlIH0gZnJvbSAncmVhY3QtZGF5LXBpY2tlcicKaW1wb3J0IHsgQ2FsZW5kYXIgfSBmcm9tICcuL3VpL2NhbGVuZGFyJwppbXBvcnQgeyBEaWFsb2csIERpYWxvZ0NvbnRlbnQsIERpYWxvZ0Rlc2NyaXB0aW9uLCBEaWFsb2dUaXRsZSwgRGlhbG9nVHJpZ2dlciB9IGZyb20gJy4vdWkvZGlhbG9nJwoKZXhwb3J0IGZ1bmN0aW9uIEJvb2tpbmdQZXJpb2Qoe3N0YXJ0LGVuZCxvbkNoYW5nZX06e3N0YXJ0OnN0cmluZztlbmQ6c3RyaW5nO29uQ2hhbmdlOihzdGFydDpzdHJpbmcsZW5kOnN0cmluZyk9PnZvaWR9KSB7CiAgY29uc3QgW29wZW4sc2V0T3Blbl09dXNlU3RhdGUoZmFsc2UpCiAgY29uc3QgW2RyYWZ0LHNldERyYWZ0XT11c2VTdGF0ZTxEYXRlUmFuZ2U+KCkKCiAgZnVuY3Rpb24gb3BlbkNhbGVuZGFyKG5leHQ6Ym9vbGVhbikgewogICAgaWYobmV4dCkgc2V0RHJhZnQoe2Zyb206cGFyc2VJU08oc3RhcnQpLHRvOnBhcnNlSVNPKGVuZCl9KQogICAgc2V0T3BlbihuZXh0KQogIH0KCiAgZnVuY3Rpb24gYXBwbHlDYWxlbmRhcigpIHsKICAgIGlmKCFkcmFmdD8uZnJvbSkgcmV0dXJuCiAgICBvbkNoYW5nZShmb3JtYXQoZHJhZnQuZnJvbSwneXl5eS1NTS1kZCcpLGZvcm1hdChkcmFmdC50byA/PyBkcmFmdC5mcm9tLCd5eXl5LU1NLWRkJykpCiAgICBzZXRPcGVuKGZhbHNlKQogIH0KCiAgcmV0dXJuIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBpdGVtcy1lbmQgZ2FwLTMiPgogICAgPGxhYmVsIGNsYXNzTmFtZT0ibGFiZWwiPkRhdGEgaW5pY2lhbDxpbnB1dCB0eXBlPSJkYXRlIiBjbGFzc05hbWU9ImZpZWxkIiB2YWx1ZT17c3RhcnR9CiAgICAgIG9uQ2hhbmdlPXtldmVudD0+e2NvbnN0IHZhbHVlPWV2ZW50LnRhcmdldC52YWx1ZTtpZih2YWx1ZSkgb25DaGFuZ2UodmFsdWUsZW5kPT09c3RhcnQgfHwgZW5kPHZhbHVlID8gdmFsdWUgOiBlbmQpfX0vPjwvbGFiZWw+CiAgICA8bGFiZWwgY2xhc3NOYW1lPSJsYWJlbCI+RGF0YSBmaW5hbDxpbnB1dCB0eXBlPSJkYXRlIiBjbGFzc05hbWU9ImZpZWxkIiBtaW49e3N0YXJ0fSB2YWx1ZT17ZW5kfQogICAgICBvbkNoYW5nZT17ZXZlbnQ9Pntjb25zdCB2YWx1ZT1ldmVudC50YXJnZXQudmFsdWU7aWYodmFsdWU+PXN0YXJ0KSBvbkNoYW5nZShzdGFydCx2YWx1ZSl9fS8+PC9sYWJlbD4KICAgIDxEaWFsb2cgb3Blbj17b3Blbn0gb25PcGVuQ2hhbmdlPXtvcGVuQ2FsZW5kYXJ9PgogICAgICA8RGlhbG9nVHJpZ2dlciBhc0NoaWxkPjxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImJ0biBzZWNvbmRhcnkiIGFyaWEtbGFiZWw9IkFicmlyIGNhbGVuZMOhcmlvIj48Q2FsZW5kYXJEYXlzIHNpemU9ezIwfS8+PC9idXR0b24+PC9EaWFsb2dUcmlnZ2VyPgogICAgICA8RGlhbG9nQ29udGVudCBjbGFzc05hbWU9InctW2NhbGMoMTAwJS0ycmVtKV0gbWF4LXctc20gcm91bmRlZC0yeGwgc2hhZG93LWxnIj4KICAgICAgICA8RGlhbG9nVGl0bGU+RXNjb2xoZXIgcGVyw61vZG88L0RpYWxvZ1RpdGxlPgogICAgICAgIDxEaWFsb2dEZXNjcmlwdGlvbj5TZWxlY2lvbmUgYSBwcmltZWlyYSBlIGEgw7psdGltYSBkYXRhIHF1ZSBkZXNlamEgdmlzdWFsaXphci48L0RpYWxvZ0Rlc2NyaXB0aW9uPgogICAgICAgIDxDYWxlbmRhciBtb2RlPSJyYW5nZSIgbG9jYWxlPXtwdEJSfSBkZWZhdWx0TW9udGg9e3BhcnNlSVNPKHN0YXJ0KX0gc2VsZWN0ZWQ9e2RyYWZ0fSBvblNlbGVjdD17c2V0RHJhZnR9Lz4KICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidG4iIGRpc2FibGVkPXshZHJhZnQ/LmZyb219IG9uQ2xpY2s9e2FwcGx5Q2FsZW5kYXJ9PkFwbGljYXIgcGVyw61vZG88L2J1dHRvbj4KICAgICAgPC9EaWFsb2dDb250ZW50PgogICAgPC9EaWFsb2c+CiAgPC9kaXY+Cn0K
+import { useState } from 'react'
+import { format, parseISO } from 'date-fns'
+import { ptBR } from 'date-fns/locale'
+import { CalendarDays } from 'lucide-react'
+import type { DateRange } from 'react-day-picker'
+import { Calendar } from './ui/calendar'
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from './ui/dialog'
+
+export function BookingPeriod({start,end,onChange}:{start:string;end:string;onChange:(start:string,end:string)=>void}) {
+  const [open,setOpen]=useState(false)
+  const [draft,setDraft]=useState<DateRange>()
+
+  function openCalendar(next:boolean) {
+    if(next) setDraft({from:parseISO(start),to:parseISO(end)})
+    setOpen(next)
+  }
+
+  function applyCalendar() {
+    if(!draft?.from) return
+    onChange(format(draft.from,'yyyy-MM-dd'),format(draft.to ?? draft.from,'yyyy-MM-dd'))
+    setOpen(false)
+  }
+
+  return <div className="flex flex-wrap items-end gap-3">
+    <label className="label">Data inicial<input type="date" className="field" value={start}
+      onChange={event=>{const value=event.target.value;if(value) onChange(value,end===start || end<value ? value : end)}}/></label>
+    <label className="label">Data final<input type="date" className="field" min={start} value={end}
+      onChange={event=>{const value=event.target.value;if(value>=start) onChange(start,value)}}/></label>
+    <Dialog open={open} onOpenChange={openCalendar}>
+      <DialogTrigger asChild><button type="button" className="btn secondary" aria-label="Abrir calendário"><CalendarDays size={20}/></button></DialogTrigger>
+      <DialogContent className="w-[calc(100%-2rem)] max-w-sm rounded-2xl shadow-lg">
+        <DialogTitle>Escolher período</DialogTitle>
+        <DialogDescription>Selecione a primeira e a última data que deseja visualizar.</DialogDescription>
+        <Calendar mode="range" locale={ptBR} defaultMonth={parseISO(start)} selected={draft} onSelect={setDraft}/>
+        <button type="button" className="btn" disabled={!draft?.from} onClick={applyCalendar}>Aplicar período</button>
+      </DialogContent>
+    </Dialog>
+  </div>
+}

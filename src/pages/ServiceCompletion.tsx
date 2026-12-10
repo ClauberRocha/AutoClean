@@ -1,1 +1,40 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCcKaW1wb3J0IHsgRGlhbG9nLCBEaWFsb2dDb250ZW50LCBEaWFsb2dEZXNjcmlwdGlvbiwgRGlhbG9nVGl0bGUgfSBmcm9tICcuLi9jb21wb25lbnRzL3VpL2RpYWxvZycKaW1wb3J0IHsgZGF0ZUxhYmVsLCBob3VycywgdHlwZSBCb29raW5nIH0gZnJvbSAnLi4vZGF0YScKCmV4cG9ydCBmdW5jdGlvbiBTZXJ2aWNlVGltZXMoe2Jvb2tpbmd9Ontib29raW5nOkJvb2tpbmd9KSB7CiAgaWYoIWJvb2tpbmcuZW50cmFkYV9yZWFsKSByZXR1cm4gbnVsbAogIGNvbnN0IGVsYXBzZWQ9Ym9va2luZy5jb25jbHVzYW9fcmVhbAogICAgPyAobmV3IERhdGUoYm9va2luZy5jb25jbHVzYW9fcmVhbCkuZ2V0VGltZSgpLW5ldyBEYXRlKGJvb2tpbmcuZW50cmFkYV9yZWFsKS5nZXRUaW1lKCkpLzYwMDAwCiAgICA6IHVuZGVmaW5lZAogIHJldHVybiA8ZGwgY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBnYXAteC02IGdhcC15LTIgcm91bmRlZC14bCBiZy1tdXRlZCBwLTMgdGV4dC1zbSI+CiAgICA8ZGl2PjxkdCBjbGFzc05hbWU9InRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+RW50cmFkYSBwYXJhIGxhdmFnZW08L2R0PjxkZCBjbGFzc05hbWU9ImZvbnQtbWVkaXVtIj57ZGF0ZUxhYmVsKGJvb2tpbmcuZW50cmFkYV9yZWFsKX08L2RkPjwvZGl2PgogICAge2Jvb2tpbmcuY29uY2x1c2FvX3JlYWwgJiYgPGRpdj48ZHQgY2xhc3NOYW1lPSJ0ZXh0LW11dGVkLWZvcmVncm91bmQiPkxhdmFnZW0gZmluYWxpemFkYTwvZHQ+PGRkIGNsYXNzTmFtZT0iZm9udC1tZWRpdW0iPntkYXRlTGFiZWwoYm9va2luZy5jb25jbHVzYW9fcmVhbCl9PC9kZD48L2Rpdj59CiAgICB7ZWxhcHNlZCE9PXVuZGVmaW5lZCAmJiA8ZGl2PjxkdCBjbGFzc05hbWU9InRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+VGVtcG8gbm8gcHJvY2Vzc288L2R0PjxkZCBjbGFzc05hbWU9ImZvbnQtbWVkaXVtIj57aG91cnMoZWxhcHNlZCl9IGg8L2RkPjwvZGl2Pn0KICA8L2RsPgp9CgpleHBvcnQgZnVuY3Rpb24gU2VydmljZUNvbXBsZXRpb24oe2Jvb2tpbmcsYnVzeSxjbG9zZSxjb25maXJtfTp7CiAgYm9va2luZzpCb29raW5nO2J1c3k6Ym9vbGVhbjtjbG9zZTooKT0+dm9pZDtjb25maXJtOihlbnRyeTpzdHJpbmd8bnVsbCk9PnZvaWQKfSkgewogIGNvbnN0IFtlbnRyeSxzZXRFbnRyeV09dXNlU3RhdGUoJycpCiAgY29uc3Qgc2FvTHVpc05vdz1uZXcgRGF0ZShEYXRlLm5vdygpLTMqMzYwMDAwMCkudG9JU09TdHJpbmcoKS5zbGljZSgwLDE2KQoKICByZXR1cm4gPERpYWxvZyBvcGVuIG9uT3BlbkNoYW5nZT17b3Blbj0+e2lmKCFvcGVuICYmICFidXN5KSBjbG9zZSgpfX0+CiAgICA8RGlhbG9nQ29udGVudCBjbGFzc05hbWU9InctW2NhbGMoMTAwJS0ycmVtKV0gbWF4LXctbWQgcm91bmRlZC0yeGwiPgogICAgICA8RGlhbG9nVGl0bGU+QSBsYXZhZ2VtIGZvaSBjb25jbHXDrWRhPzwvRGlhbG9nVGl0bGU+CiAgICAgIDxEaWFsb2dEZXNjcmlwdGlvbj5Db25maXJtZSBzb21lbnRlIHNlIG8gc2VydmnDp28gZGUge2Jvb2tpbmcuY2xpZW50ZX0gasOhIHRlcm1pbm91LiBPIHNpc3RlbWEgcmVnaXN0cmFyw6EgbyBob3LDoXJpbyBhdHVhbCBjb21vIHTDqXJtaW5vLjwvRGlhbG9nRGVzY3JpcHRpb24+CiAgICAgIDxmb3JtIGNsYXNzTmFtZT0ic3BhY2UteS00IiBvblN1Ym1pdD17ZXZlbnQ9PntldmVudC5wcmV2ZW50RGVmYXVsdCgpO2lmKCFidXN5KSBjb25maXJtKGJvb2tpbmcuZW50cmFkYV9yZWFsP251bGw6bmV3IERhdGUoYCR7ZW50cnl9OjAwLTAzOjAwYCkudG9JU09TdHJpbmcoKSl9fT4KICAgICAgICB7Ym9va2luZy5lbnRyYWRhX3JlYWwKICAgICAgICAgID8gPHAgY2xhc3NOYW1lPSJ0ZXh0LXNtIj5FbnRyYWRhIHJlZ2lzdHJhZGEgZW0ge2RhdGVMYWJlbChib29raW5nLmVudHJhZGFfcmVhbCl9LjwvcD4KICAgICAgICAgIDogPGxhYmVsIGNsYXNzTmFtZT0ibGFiZWwiPkRhdGEgZSBob3JhIHJlYWlzIGRhIGVudHJhZGEgZW0gU8OjbyBMdcOtcwogICAgICAgICAgICA8aW5wdXQgdHlwZT0iZGF0ZXRpbWUtbG9jYWwiIGNsYXNzTmFtZT0iZmllbGQiIHJlcXVpcmVkIG1heD17c2FvTHVpc05vd30gdmFsdWU9e2VudHJ5fSBvbkNoYW5nZT17ZXZlbnQ9PnNldEVudHJ5KGV2ZW50LnRhcmdldC52YWx1ZSl9Lz4KICAgICAgICAgIDwvbGFiZWw+fQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBqdXN0aWZ5LWVuZCBnYXAtMiI+CiAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidG4gc2Vjb25kYXJ5IiBkaXNhYmxlZD17YnVzeX0gb25DbGljaz17Y2xvc2V9PlZvbHRhcjwvYnV0dG9uPgogICAgICAgICAgPGJ1dHRvbiB0eXBlPSJzdWJtaXQiIGNsYXNzTmFtZT0iYnRuIiBkaXNhYmxlZD17YnVzeSB8fCAoIWJvb2tpbmcuZW50cmFkYV9yZWFsICYmICFlbnRyeSl9PlNpbSwgY29uY2x1aXIgbGF2YWdlbTwvYnV0dG9uPgogICAgICAgIDwvZGl2PgogICAgICA8L2Zvcm0+CiAgICA8L0RpYWxvZ0NvbnRlbnQ+CiAgPC9EaWFsb2c+Cn0K
+import { useState } from 'react'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
+import { dateLabel, hours, type Booking } from '../data'
+
+export function ServiceTimes({booking}:{booking:Booking}) {
+  if(!booking.entrada_real) return null
+  const elapsed=booking.conclusao_real
+    ? (new Date(booking.conclusao_real).getTime()-new Date(booking.entrada_real).getTime())/60000
+    : undefined
+  return <dl className="flex flex-wrap gap-x-6 gap-y-2 rounded-xl bg-muted p-3 text-sm">
+    <div><dt className="text-muted-foreground">Entrada para lavagem</dt><dd className="font-medium">{dateLabel(booking.entrada_real)}</dd></div>
+    {booking.conclusao_real && <div><dt className="text-muted-foreground">Lavagem finalizada</dt><dd className="font-medium">{dateLabel(booking.conclusao_real)}</dd></div>}
+    {elapsed!==undefined && <div><dt className="text-muted-foreground">Tempo no processo</dt><dd className="font-medium">{hours(elapsed)} h</dd></div>}
+  </dl>
+}
+
+export function ServiceCompletion({booking,busy,close,confirm}:{
+  booking:Booking;busy:boolean;close:()=>void;confirm:(entry:string|null)=>void
+}) {
+  const [entry,setEntry]=useState('')
+  const saoLuisNow=new Date(Date.now()-3*3600000).toISOString().slice(0,16)
+
+  return <Dialog open onOpenChange={open=>{if(!open && !busy) close()}}>
+    <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl">
+      <DialogTitle>A lavagem foi concluída?</DialogTitle>
+      <DialogDescription>Confirme somente se o serviço de {booking.cliente} já terminou. O sistema registrará o horário atual como término.</DialogDescription>
+      <form className="space-y-4" onSubmit={event=>{event.preventDefault();if(!busy) confirm(booking.entrada_real?null:new Date(`${entry}:00-03:00`).toISOString())}}>
+        {booking.entrada_real
+          ? <p className="text-sm">Entrada registrada em {dateLabel(booking.entrada_real)}.</p>
+          : <label className="label">Data e hora reais da entrada em São Luís
+            <input type="datetime-local" className="field" required max={saoLuisNow} value={entry} onChange={event=>setEntry(event.target.value)}/>
+          </label>}
+        <div className="flex flex-wrap justify-end gap-2">
+          <button type="button" className="btn secondary" disabled={busy} onClick={close}>Voltar</button>
+          <button type="submit" className="btn" disabled={busy || (!booking.entrada_real && !entry)}>Sim, concluir lavagem</button>
+        </div>
+      </form>
+    </DialogContent>
+  </Dialog>
+}

@@ -1,1 +1,127 @@
-aW1wb3J0IHsgdXNlU3RhdGUsIHR5cGUgQ2hhbmdlRXZlbnQgfSBmcm9tICdyZWFjdCcKaW1wb3J0IHsgTGluaywgdXNlTmF2aWdhdGUgfSBmcm9tICdyZWFjdC1yb3V0ZXItZG9tJwppbXBvcnQgeyB1c2VRdWVyeSwgdXNlUXVlcnlDbGllbnQgfSBmcm9tICdAdGFuc3RhY2svcmVhY3QtcXVlcnknCmltcG9ydCB7IHVzZUZvcm0gfSBmcm9tICdyZWFjdC1ob29rLWZvcm0nCmltcG9ydCB7IHpvZFJlc29sdmVyIH0gZnJvbSAnQGhvb2tmb3JtL3Jlc29sdmVycy96b2QnCmltcG9ydCB7IHogfSBmcm9tICd6b2QnCmltcG9ydCB7IHRvYXN0IH0gZnJvbSAnc29ubmVyJwppbXBvcnQgeyBkYiwgZGlnaXRzLCByZXN1bHQsIHNsdWdpZnksIHdoYXRzYXBwLCBkYXRlTGFiZWwsIHR5cGUgQnVzaW5lc3MgfSBmcm9tICcuLi9kYXRhJwppbXBvcnQgeyBpc0xvZ29GaWxlLCBsb2dvRmlsZUVycm9yLCBsb2dvRm9ybWF0cywgdXBsb2FkQnVzaW5lc3NMb2dvIH0gZnJvbSAnLi4vYnVzaW5lc3NMb2dvJwppbXBvcnQgeyB1c2VTZXNzaW9uIH0gZnJvbSAnLi4vc2Vzc2lvbicKaW1wb3J0IHsgQnJhbmQsIFBhZ2UsIFNrZWxldG9uIH0gZnJvbSAnLi4vdWknCgpjb25zdCBzY2hlbWEgPSB6Lm9iamVjdCh7CiAgbm9tZTp6LnN0cmluZygpLnRyaW0oKS5taW4oMiwnSW5mb3JtZSBvIG5vbWUgZG8gZXN0YWJlbGVjaW1lbnRvLicpLm1heCgxMDApLAogIHRlbGVmb25lOnouc3RyaW5nKCkudHJhbnNmb3JtKGRpZ2l0cykucGlwZSh6LnN0cmluZygpLnJlZ2V4KC9eKDU1KT9bMS05XVswLTldezksMTB9JC8sJ0luZm9ybWUgbyBXaGF0c0FwcCBjb20gRERELicpKSwKICBzbHVnOnouc3RyaW5nKCkucmVmaW5lKHY9Pi9eW2EtejAtOV1bYS16MC05LV17Miw1OX0kLy50ZXN0KHYpICYmICFbJ2FwcCcsJ2xvZ2luJywnc2lnbnVwJywnb25ib2FyZGluZycsJ2NvbmZpZ3VyYWNvZXMnLCd0ZXJtb3MnLCdwcml2YWNpZGFkZSddLmluY2x1ZGVzKHYpLCdVc2UgdW0gZW5kZXJlw6dvIHbDoWxpZG8gZSBkaXNwb27DrXZlbC4nKSwKICBjb3I6ei5zdHJpbmcoKS5yZWdleCgvXiNbYS1mQS1GMC05XXs2fSQvKSwKfSkKdHlwZSBWYWx1ZXMgPSB6LmluZmVyPHR5cGVvZiBzY2hlbWE+CgpleHBvcnQgZnVuY3Rpb24gT25ib2FyZGluZygpIHsgcmV0dXJuIDxCdXNpbmVzc0VkaXRvci8+IH0KCmV4cG9ydCBmdW5jdGlvbiBTZXR0aW5nc1BhZ2Uoe2J1c2luZXNzfTp7YnVzaW5lc3M6QnVzaW5lc3N9KSB7CiAgY29uc3Qgc2Vzc2lvbiA9IHVzZVNlc3Npb24oKQogIGNvbnN0IGlkID0gc2Vzc2lvbiEudXNlci5pZAogIGNvbnN0IHByb2ZpbGUgPSB1c2VRdWVyeSh7CiAgICBxdWVyeUtleTpbaWQsJ3BlcmZpbCddLAogICAgcXVlcnlGbjooKT0+cmVzdWx0PHtwbGFubzpzdHJpbmc7dHJpYWxfZW5kc19hdDpzdHJpbmd9PihkYi5mcm9tKCdwcm9maWxlcycpLnNlbGVjdCgncGxhbm8sdHJpYWxfZW5kc19hdCcpLmVxKCdpZCcsaWQpLnNpbmdsZSgpKSwKICB9KQogIGNvbnN0IHB1YmxpY1VybCA9IGAke2xvY2F0aW9uLm9yaWdpbn0vJHtidXNpbmVzcy5zbHVnfS9hZ2VuZGFyYAogIGFzeW5jIGZ1bmN0aW9uIGNvcHkoKSB7CiAgICB0cnkgeyBhd2FpdCBuYXZpZ2F0b3IuY2xpcGJvYXJkLndyaXRlVGV4dChwdWJsaWNVcmwpOyB0b2FzdC5zdWNjZXNzKCdMaW5rIGNvcGlhZG8uJykgfQogICAgY2F0Y2ggeyB0b2FzdC5lcnJvcignQ29waWUgbyBlbmRlcmXDp28gZXhpYmlkbyBubyBjYW1wby4nKSB9CiAgfQogIHJldHVybiA8UGFnZSB0aXRsZT0iQ29uZmlndXJhw6fDtWVzIj48aDEgY2xhc3NOYW1lPSJoZWFkaW5nIj5Db25maWd1cmHDp8O1ZXM8L2gxPgogICAgPEJ1c2luZXNzRWRpdG9yIGJ1c2luZXNzPXtidXNpbmVzc30vPgogICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJjYXJkIHNwYWNlLXktNCI+PGgyPkludGVncmHDp8O1ZXM8L2gyPgogICAgICA8bGFiZWwgY2xhc3NOYW1lPSJsYWJlbCI+TGluayBww7pibGljbzxpbnB1dCBjbGFzc05hbWU9ImZpZWxkIiByZWFkT25seSB2YWx1ZT17cHVibGljVXJsfS8+PC9sYWJlbD4KICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggZmxleC13cmFwIGdhcC0yIj48YnV0dG9uIGNsYXNzTmFtZT0iYnRuIiBvbkNsaWNrPXtjb3B5fT5Db3BpYXIgbGluazwvYnV0dG9uPgogICAgICAgIDxhIGNsYXNzTmFtZT0iYnRuIHNlY29uZGFyeSIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIgbm9yZWZlcnJlciIgaHJlZj17d2hhdHNhcHAoYnVzaW5lc3MudGVsZWZvbmUsYEFnZW5kZSBzdWEgbGF2YWdlbSBlbSAke3B1YmxpY1VybH1gKX0+QWJyaXIgV2hhdHNBcHA8L2E+PC9kaXY+CiAgICA8L3NlY3Rpb24+CiAgICA8c2VjdGlvbiBjbGFzc05hbWU9ImNhcmQgc3BhY2UteS0zIj48aDI+Q29udGEgZSBwbGFubzwvaDI+PHAgY2xhc3NOYW1lPSJicmVhay1hbGwiPntzZXNzaW9uIS51c2VyLmVtYWlsfTwvcD4KICAgICAge3Byb2ZpbGUuaXNQZW5kaW5nID8gPFNrZWxldG9uLz4gOiBwcm9maWxlLmlzRXJyb3IgPyA8YnV0dG9uIGNsYXNzTmFtZT0iYnRuIHNlY29uZGFyeSIgb25DbGljaz17KCk9PnZvaWQgcHJvZmlsZS5yZWZldGNoKCl9PlJlY2FycmVnYXIgcGxhbm88L2J1dHRvbj4gOiA8cD57cHJvZmlsZS5kYXRhLnBsYW5vPT09J3RyaWFsJyA/IGBUZXN0ZSBncsOhdGlzIGF0w6kgJHtkYXRlTGFiZWwocHJvZmlsZS5kYXRhLnRyaWFsX2VuZHNfYXQpfWAgOiBgUGxhbm8gJHtwcm9maWxlLmRhdGEucGxhbm99YH0gwrcgUiQgOTkgYSBSJCAxNzkvbcOqczwvcD59CiAgICA8L3NlY3Rpb24+PC9QYWdlPgp9CgpmdW5jdGlvbiBCdXNpbmVzc0VkaXRvcih7YnVzaW5lc3N9OntidXNpbmVzcz86QnVzaW5lc3N9KSB7CiAgY29uc3QgW3N0ZXAsc2V0U3RlcF0gPSB1c2VTdGF0ZSgwKQogIGNvbnN0IFtsb2dvLHNldExvZ29dID0gdXNlU3RhdGU8RmlsZT4oKQogIGNvbnN0IGlkID0gdXNlU2Vzc2lvbigpIS51c2VyLmlkCiAgY29uc3QgcXVlcnkgPSB1c2VRdWVyeUNsaWVudCgpCiAgY29uc3QgbmF2aWdhdGUgPSB1c2VOYXZpZ2F0ZSgpCiAgY29uc3Qge3JlZ2lzdGVyLHNldFZhbHVlLHRyaWdnZXIsaGFuZGxlU3VibWl0LGZvcm1TdGF0ZTp7ZXJyb3JzLGlzU3VibWl0dGluZ319PXVzZUZvcm08VmFsdWVzPih7CiAgICByZXNvbHZlcjp6b2RSZXNvbHZlcihzY2hlbWEpLGRlZmF1bHRWYWx1ZXM6YnVzaW5lc3MgPz8ge25vbWU6JycsdGVsZWZvbmU6JycsY29yOicjMDM2OWExJyxzbHVnOicnfSwKICB9KQogIGNvbnN0IG9uYm9hcmRpbmcgPSAhYnVzaW5lc3MKICBmdW5jdGlvbiBzZWxlY3RMb2dvKGV2ZW50OkNoYW5nZUV2ZW50PEhUTUxJbnB1dEVsZW1lbnQ+KSB7CiAgICBjb25zdCBmaWxlPWV2ZW50LnRhcmdldC5maWxlcz8uWzBdCiAgICBpZiAoIWZpbGUpIHsgc2V0TG9nbyh1bmRlZmluZWQpOyByZXR1cm4gfQogICAgaWYgKCFpc0xvZ29GaWxlKGZpbGUpKSB7CiAgICAgIGV2ZW50LnRhcmdldC52YWx1ZT0nJzsgc2V0TG9nbyh1bmRlZmluZWQpOyB0b2FzdC5lcnJvcihsb2dvRmlsZUVycm9yKTsgcmV0dXJuCiAgICB9CiAgICBzZXRMb2dvKGZpbGUpCiAgfQogIGFzeW5jIGZ1bmN0aW9uIGVuZEludmFsaWRTZXNzaW9uKCkgewogICAgYXdhaXQgZGIuYXV0aC5zaWduT3V0KHtzY29wZTonbG9jYWwnfSkKICAgIHRvYXN0LmVycm9yKCdTdWEgc2Vzc8OjbyBuw6NvIMOpIG1haXMgdsOhbGlkYS4gRW50cmUgbm92YW1lbnRlIG91IGNyaWUgdW1hIGNvbnRhIHBhcmEgY29uY2x1aXIgbyBjYWRhc3Ryby4nKQogICAgbmF2aWdhdGUoJy9sb2dpbicse3JlcGxhY2U6dHJ1ZX0pCiAgfQogIGFzeW5jIGZ1bmN0aW9uIHNhdmUodmFsdWVzOlZhbHVlcykgewogICAgbGV0IHVwbG9hZGVkOnN0cmluZ3x1bmRlZmluZWQKICAgIHRyeSB7CiAgICAgIGNvbnN0IHtkYXRhOnt1c2VyfSxlcnJvcjphdXRoRXJyb3J9ID0gYXdhaXQgZGIuYXV0aC5nZXRVc2VyKCkKICAgICAgaWYgKGF1dGhFcnJvciAmJiAhWzQwMCw0MDEsNDAzLDQwNF0uaW5jbHVkZXMoYXV0aEVycm9yLnN0YXR1cyA/PyAwKSkgewogICAgICAgIHRvYXN0LmVycm9yKCdOw6NvIGZvaSBwb3Nzw612ZWwgdmVyaWZpY2FyIHN1YSBzZXNzw6NvLiBDb25maXJhIGEgY29uZXjDo28gZSB0ZW50ZSBub3ZhbWVudGUuJykKICAgICAgICByZXR1cm4KICAgICAgfQogICAgICBpZiAoYXV0aEVycm9yIHx8IHVzZXI/LmlkICE9PSBpZCkgewogICAgICAgIGF3YWl0IGVuZEludmFsaWRTZXNzaW9uKCkKICAgICAgICByZXR1cm4KICAgICAgfQogICAgICBsZXQgbG9nb191cmw9YnVzaW5lc3M/LmxvZ29fdXJsCiAgICAgIGlmIChsb2dvKSB7CiAgICAgICAgY29uc3Qge3BhdGgsdXJsfT1hd2FpdCB1cGxvYWRCdXNpbmVzc0xvZ28oaWQsbG9nbykKICAgICAgICB1cGxvYWRlZD1wYXRoCiAgICAgICAgbG9nb191cmw9dXJsCiAgICAgIH0KICAgICAgY29uc3Qgc2F2ZWQ9YXdhaXQgcmVzdWx0PEJ1c2luZXNzPihkYi5mcm9tKCduZWdvY2lvcycpLnVwc2VydCh7Li4udmFsdWVzLGxvZ29fdXJsLHVzZXJfaWQ6aWR9KS5zZWxlY3QoKS5zaW5nbGUoKSkKICAgICAgcXVlcnkuc2V0UXVlcnlEYXRhKFtpZCwnbmVnb2Npb3MnXSxzYXZlZCkKICAgICAgYXdhaXQgcXVlcnkuaW52YWxpZGF0ZVF1ZXJpZXMoe3F1ZXJ5S2V5OlsncHVibGljJ119KQogICAgICB0b2FzdC5zdWNjZXNzKCdFc3RhYmVsZWNpbWVudG8gc2Fsdm8uJykKICAgICAgaWYgKG9uYm9hcmRpbmcpIG5hdmlnYXRlKCcvYXBwJyx7cmVwbGFjZTp0cnVlfSkKICAgIH0gY2F0Y2ggKGVycm9yKSB7CiAgICAgIGlmICh1cGxvYWRlZCkgYXdhaXQgZGIuc3RvcmFnZS5mcm9tKCdsb2dvcycpLnJlbW92ZShbdXBsb2FkZWRdKS5jYXRjaCgoKT0+e30pCiAgICAgIGNvbnN0IGNvZGU9KGVycm9yIGFzIHtjb2RlPzpzdHJpbmd9KS5jb2RlCiAgICAgIGlmIChjb2RlPT09JzIzNTAzJykgewogICAgICAgIGF3YWl0IGVuZEludmFsaWRTZXNzaW9uKCkKICAgICAgICByZXR1cm4KICAgICAgfQogICAgICB0b2FzdC5lcnJvcihjb2RlPT09JzIzNTA1Jz8nRXNzZSBsaW5rIGrDoSBlc3TDoSBlbSB1c28uIEVzY29saGEgb3V0cm8gZW5kZXJlw6dvLic6J07Do28gZm9pIHBvc3PDrXZlbCBzYWx2YXIgbyBwZXJmaWwgZG8gZXN0YWJlbGVjaW1lbnRvLicpCiAgICB9CiAgfQogIGFzeW5jIGZ1bmN0aW9uIG5leHQoKSB7CiAgICBpZiAoc3RlcD09PTAgJiYgIWF3YWl0IHRyaWdnZXIoWydub21lJywndGVsZWZvbmUnXSkpIHJldHVybgogICAgaWYgKHN0ZXA9PT0xICYmICFhd2FpdCB0cmlnZ2VyKFsnc2x1ZycsJ2NvciddKSkgcmV0dXJuCiAgICBzZXRTdGVwKHN0ZXArMSkKICB9CiAgY29uc3QgZWRpdG9yPTxmb3JtIGNsYXNzTmFtZT0iY2FyZCBncmlkIGdhcC00IiBvblN1Ym1pdD17ZXZlbnQ9PntpZihvbmJvYXJkaW5nICYmIHN0ZXA8Mil7ZXZlbnQucHJldmVudERlZmF1bHQoKTt2b2lkIG5leHQoKX1lbHNle3ZvaWQgaGFuZGxlU3VibWl0KHNhdmUpKGV2ZW50KX19fT4KICAgIDxoMj57b25ib2FyZGluZyA/IFsnUGVyZmlsIGRvIGVzdGFiZWxlY2ltZW50bycsJ0lkZW50aWRhZGUgZSBsaW5rJywnUHJpbWVpcm8gcGFzc28nXVtzdGVwXSA6ICdQZXJmaWwgZG8gZXN0YWJlbGVjaW1lbnRvJ308L2gyPgogICAgeyghb25ib2FyZGluZyB8fCBzdGVwPT09MCkgJiYgPD4KICAgICAgPGxhYmVsIGNsYXNzTmFtZT0ibGFiZWwiPk5vbWU8aW5wdXQgY2xhc3NOYW1lPSJmaWVsZCIgey4uLnJlZ2lzdGVyKCdub21lJyx7b25DaGFuZ2U6ZXZlbnQ9PntpZihvbmJvYXJkaW5nKSBzZXRWYWx1ZSgnc2x1Zycsc2x1Z2lmeShldmVudC50YXJnZXQudmFsdWUpKX19KX0vPjxzcGFuIGNsYXNzTmFtZT0idGV4dC1kZXN0cnVjdGl2ZSI+e2Vycm9ycy5ub21lPy5tZXNzYWdlfTwvc3Bhbj48L2xhYmVsPgogICAgICA8bGFiZWwgY2xhc3NOYW1lPSJsYWJlbCI+V2hhdHNBcHA8aW5wdXQgY2xhc3NOYW1lPSJmaWVsZCIgdHlwZT0idGVsIiB7Li4ucmVnaXN0ZXIoJ3RlbGVmb25lJyl9Lz48c3BhbiBjbGFzc05hbWU9InRleHQtZGVzdHJ1Y3RpdmUiPntlcnJvcnMudGVsZWZvbmU/Lm1lc3NhZ2V9PC9zcGFuPjwvbGFiZWw+CiAgICA8Lz59CiAgICB7KCFvbmJvYXJkaW5nIHx8IHN0ZXA9PT0xKSAmJiA8PgogICAgICA8bGFiZWwgY2xhc3NOYW1lPSJsYWJlbCI+RW5kZXJlw6dvIGRvIGNhdMOhbG9nbzxpbnB1dCBjbGFzc05hbWU9ImZpZWxkIiB7Li4ucmVnaXN0ZXIoJ3NsdWcnKX0vPjxzcGFuIGNsYXNzTmFtZT0idGV4dC1kZXN0cnVjdGl2ZSI+e2Vycm9ycy5zbHVnPy5tZXNzYWdlfTwvc3Bhbj48L2xhYmVsPgogICAgICA8bGFiZWwgY2xhc3NOYW1lPSJsYWJlbCI+Q29yIGRhIG1hcmNhPGlucHV0IGNsYXNzTmFtZT0iZmllbGQgbWF4LXctMjQiIHR5cGU9ImNvbG9yIiB7Li4ucmVnaXN0ZXIoJ2NvcicpfS8+PC9sYWJlbD4KICAgICAgPGxhYmVsIGNsYXNzTmFtZT0ibGFiZWwiPkxvZ290aXBvPGlucHV0IGNsYXNzTmFtZT0iZmllbGQiIHR5cGU9ImZpbGUiIGFjY2VwdD17bG9nb0Zvcm1hdHN9IG9uQ2hhbmdlPXtzZWxlY3RMb2dvfS8+e2xvZ28gJiYgPHNwYW4+e2xvZ28ubmFtZX08L3NwYW4+fTwvbGFiZWw+CiAgICA8Lz59CiAgICB7b25ib2FyZGluZyAmJiBzdGVwPT09MiAmJiA8cD5Db25jbHVhIG8gY2FkYXN0cm8gZSBhYnJhIG8gY2F0w6Fsb2dvIHBhcmEgYWRpY2lvbmFyIHNldSBwcmltZWlybyBzZXJ2acOnbyBlIGJhaXJyby4gQXNzaW0sIG9zIGNsaWVudGVzIGrDoSBwb2RlbSBlbnZpYXIgcGVkaWRvcyBwZWxvIHNldSBsaW5rLjwvcD59CiAgICB7c3RlcD09PTIgJiYgZXJyb3JzLnNsdWcgJiYgPHAgcm9sZT0iYWxlcnQiIGNsYXNzTmFtZT0idGV4dC1kZXN0cnVjdGl2ZSI+e2Vycm9ycy5zbHVnLm1lc3NhZ2V9PC9wPn0KICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBnYXAtMiI+CiAgICAgIHtvbmJvYXJkaW5nICYmIHN0ZXA+MCAmJiA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidG4gc2Vjb25kYXJ5IiBvbkNsaWNrPXsoKT0+c2V0U3RlcChzdGVwLTEpfT5Wb2x0YXI8L2J1dHRvbj59CiAgICAgIDxidXR0b24gY2xhc3NOYW1lPSJidG4iIGRpc2FibGVkPXtpc1N1Ym1pdHRpbmd9PntvbmJvYXJkaW5nID8gKHN0ZXA8MiA/ICdDb250aW51YXInIDogJ0NvbmNsdWlyIGNhZGFzdHJvJykgOiAnU2FsdmFyIGFsdGVyYcOnw7Vlcyd9PC9idXR0b24+CiAgICA8L2Rpdj4KICA8L2Zvcm0+CiAgcmV0dXJuIG9uYm9hcmRpbmcgPyA8UGFnZSB0aXRsZT0iQ29uZmlndXJlIHNldSBsYXZhLWphdG8iPjxtYWluIGNsYXNzTmFtZT0ic2hlbGwgbWF4LXcteGwgc3BhY2UteS01IHB5LTgiPjxCcmFuZC8+PGgxIGNsYXNzTmFtZT0iaGVhZGluZyI+Q29uZmlndXJlIHNldSBsYXZhLWphdG88L2gxPjxwcm9ncmVzcyBjbGFzc05hbWU9InctZnVsbCBhY2NlbnQtcHJpbWFyeSIgbWF4PXszfSB2YWx1ZT17c3RlcCsxfSBhcmlhLWxhYmVsPXtgRXRhcGEgJHtzdGVwKzF9IGRlIDNgfS8+e2VkaXRvcn08TGluayBjbGFzc05hbWU9InRleHQtc20gdW5kZXJsaW5lIiB0bz0iL3ByaXZhY2lkYWRlIj5Qcml2YWNpZGFkZTwvTGluaz48L21haW4+PC9QYWdlPiA6IGVkaXRvcgp9Cg==
+import { useState, type ChangeEvent } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { toast } from 'sonner'
+import { db, digits, result, slugify, whatsapp, dateLabel, type Business } from '../data'
+import { isLogoFile, logoFileError, logoFormats, uploadBusinessLogo } from '../businessLogo'
+import { useSession } from '../session'
+import { Brand, Page, Skeleton } from '../ui'
+
+const schema = z.object({
+  nome:z.string().trim().min(2,'Informe o nome do estabelecimento.').max(100),
+  telefone:z.string().transform(digits).pipe(z.string().regex(/^(55)?[1-9][0-9]{9,10}$/,'Informe o WhatsApp com DDD.')),
+  slug:z.string().refine(v=>/^[a-z0-9][a-z0-9-]{2,59}$/.test(v) && !['app','login','signup','onboarding','configuracoes','termos','privacidade'].includes(v),'Use um endereço válido e disponível.'),
+  cor:z.string().regex(/^#[a-fA-F0-9]{6}$/),
+})
+type Values = z.infer<typeof schema>
+
+export function Onboarding() { return <BusinessEditor/> }
+
+export function SettingsPage({business}:{business:Business}) {
+  const session = useSession()
+  const id = session!.user.id
+  const profile = useQuery({
+    queryKey:[id,'perfil'],
+    queryFn:()=>result<{plano:string;trial_ends_at:string}>(db.from('profiles').select('plano,trial_ends_at').eq('id',id).single()),
+  })
+  const publicUrl = `${location.origin}/${business.slug}/agendar`
+  async function copy() {
+    try { await navigator.clipboard.writeText(publicUrl); toast.success('Link copiado.') }
+    catch { toast.error('Copie o endereço exibido no campo.') }
+  }
+  return <Page title="Configurações"><h1 className="heading">Configurações</h1>
+    <BusinessEditor business={business}/>
+    <section className="card space-y-4"><h2>Integrações</h2>
+      <label className="label">Link público<input className="field" readOnly value={publicUrl}/></label>
+      <div className="flex flex-wrap gap-2"><button className="btn" onClick={copy}>Copiar link</button>
+        <a className="btn secondary" target="_blank" rel="noopener noreferrer" href={whatsapp(business.telefone,`Agende sua lavagem em ${publicUrl}`)}>Abrir WhatsApp</a></div>
+    </section>
+    <section className="card space-y-3"><h2>Conta e plano</h2><p className="break-all">{session!.user.email}</p>
+      {profile.isPending ? <Skeleton/> : profile.isError ? <button className="btn secondary" onClick={()=>void profile.refetch()}>Recarregar plano</button> : <p>{profile.data.plano==='trial' ? `Teste grátis até ${dateLabel(profile.data.trial_ends_at)}` : `Plano ${profile.data.plano}`} · R$ 99 a R$ 179/mês</p>}
+    </section></Page>
+}
+
+function BusinessEditor({business}:{business?:Business}) {
+  const [step,setStep] = useState(0)
+  const [logo,setLogo] = useState<File>()
+  const id = useSession()!.user.id
+  const query = useQueryClient()
+  const navigate = useNavigate()
+  const {register,setValue,trigger,handleSubmit,formState:{errors,isSubmitting}}=useForm<Values>({
+    resolver:zodResolver(schema),defaultValues:business ?? {nome:'',telefone:'',cor:'#0369a1',slug:''},
+  })
+  const onboarding = !business
+  function selectLogo(event:ChangeEvent<HTMLInputElement>) {
+    const file=event.target.files?.[0]
+    if (!file) { setLogo(undefined); return }
+    if (!isLogoFile(file)) {
+      event.target.value=''; setLogo(undefined); toast.error(logoFileError); return
+    }
+    setLogo(file)
+  }
+  async function endInvalidSession() {
+    await db.auth.signOut({scope:'local'})
+    toast.error('Sua sessão não é mais válida. Entre novamente ou crie uma conta para concluir o cadastro.')
+    navigate('/login',{replace:true})
+  }
+  async function save(values:Values) {
+    let uploaded:string|undefined
+    try {
+      const {data:{user},error:authError} = await db.auth.getUser()
+      if (authError && ![400,401,403,404].includes(authError.status ?? 0)) {
+        toast.error('Não foi possível verificar sua sessão. Confira a conexão e tente novamente.')
+        return
+      }
+      if (authError || user?.id !== id) {
+        await endInvalidSession()
+        return
+      }
+      let logo_url=business?.logo_url
+      if (logo) {
+        const {path,url}=await uploadBusinessLogo(id,logo)
+        uploaded=path
+        logo_url=url
+      }
+      const saved=await result<Business>(db.from('negocios').upsert({...values,logo_url,user_id:id}).select().single())
+      query.setQueryData([id,'negocios'],saved)
+      await query.invalidateQueries({queryKey:['public']})
+      toast.success('Estabelecimento salvo.')
+      if (onboarding) navigate('/app',{replace:true})
+    } catch (error) {
+      if (uploaded) await db.storage.from('logos').remove([uploaded]).catch(()=>{})
+      const code=(error as {code?:string}).code
+      if (code==='23503') {
+        await endInvalidSession()
+        return
+      }
+      toast.error(code==='23505'?'Esse link já está em uso. Escolha outro endereço.':'Não foi possível salvar o perfil do estabelecimento.')
+    }
+  }
+  async function next() {
+    if (step===0 && !await trigger(['nome','telefone'])) return
+    if (step===1 && !await trigger(['slug','cor'])) return
+    setStep(step+1)
+  }
+  const editor=<form className="card grid gap-4" onSubmit={event=>{if(onboarding && step<2){event.preventDefault();void next()}else{void handleSubmit(save)(event)}}}>
+    <h2>{onboarding ? ['Perfil do estabelecimento','Identidade e link','Primeiro passo'][step] : 'Perfil do estabelecimento'}</h2>
+    {(!onboarding || step===0) && <>
+      <label className="label">Nome<input className="field" {...register('nome',{onChange:event=>{if(onboarding) setValue('slug',slugify(event.target.value))}})}/><span className="text-destructive">{errors.nome?.message}</span></label>
+      <label className="label">WhatsApp<input className="field" type="tel" {...register('telefone')}/><span className="text-destructive">{errors.telefone?.message}</span></label>
+    </>}
+    {(!onboarding || step===1) && <>
+      <label className="label">Endereço do catálogo<input className="field" {...register('slug')}/><span className="text-destructive">{errors.slug?.message}</span></label>
+      <label className="label">Cor da marca<input className="field max-w-24" type="color" {...register('cor')}/></label>
+      <label className="label">Logotipo<input className="field" type="file" accept={logoFormats} onChange={selectLogo}/>{logo && <span>{logo.name}</span>}</label>
+    </>}
+    {onboarding && step===2 && <p>Conclua o cadastro e abra o catálogo para adicionar seu primeiro serviço e bairro. Assim, os clientes já podem enviar pedidos pelo seu link.</p>}
+    {step===2 && errors.slug && <p role="alert" className="text-destructive">{errors.slug.message}</p>}
+    <div className="flex flex-wrap gap-2">
+      {onboarding && step>0 && <button type="button" className="btn secondary" onClick={()=>setStep(step-1)}>Voltar</button>}
+      <button className="btn" disabled={isSubmitting}>{onboarding ? (step<2 ? 'Continuar' : 'Concluir cadastro') : 'Salvar alterações'}</button>
+    </div>
+  </form>
+  return onboarding ? <Page title="Configure seu lava-jato"><main className="shell max-w-xl space-y-5 py-8"><Brand/><h1 className="heading">Configure seu lava-jato</h1><progress className="w-full accent-primary" max={3} value={step+1} aria-label={`Etapa ${step+1} de 3`}/>{editor}<Link className="text-sm underline" to="/privacidade">Privacidade</Link></main></Page> : editor
+}

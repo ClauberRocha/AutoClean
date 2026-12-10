@@ -1,1 +1,139 @@
-Y3JlYXRlIHR5cGUgcHVibGljLmFwcF9yb2xlIGFzIGVudW0gKCdhZG1pbicsJ3VzZXInKTsKY3JlYXRlIHRhYmxlIHB1YmxpYy5wcm9maWxlcyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSByZWZlcmVuY2VzIGF1dGgudXNlcnMgb24gZGVsZXRlIGNhc2NhZGUsCiAgbm9tZSB0ZXh0LCBlbWFpbCB0ZXh0LCBhdmF0YXJfdXJsIHRleHQsIHBsYW5vIHRleHQgbm90IG51bGwgZGVmYXVsdCAndHJpYWwnLAogIHRyaWFsX2VuZHNfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSArIGludGVydmFsICc3IGRheXMnLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgdGFibGUgcHVibGljLnVzZXJfcm9sZXMgKAogIGlkIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICB1c2VyX2lkIHV1aWQgbm90IG51bGwgcmVmZXJlbmNlcyBhdXRoLnVzZXJzIG9uIGRlbGV0ZSBjYXNjYWRlLAogIHJvbGUgcHVibGljLmFwcF9yb2xlIG5vdCBudWxsLCB1bmlxdWUodXNlcl9pZCxyb2xlKQopOwpjcmVhdGUgZnVuY3Rpb24gcHVibGljLmhhc19yb2xlKF91c2VyX2lkIHV1aWQsX3JvbGUgcHVibGljLmFwcF9yb2xlKSByZXR1cm5zIGJvb2xlYW4KbGFuZ3VhZ2Ugc3FsIHN0YWJsZSBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9ICcnIGFzICQkCiAgc2VsZWN0IF91c2VyX2lkID0gYXV0aC51aWQoKSBhbmQgZXhpc3RzKHNlbGVjdCAxIGZyb20gcHVibGljLnVzZXJfcm9sZXMgd2hlcmUgdXNlcl9pZCA9IF91c2VyX2lkIGFuZCByb2xlID0gX3JvbGUpCiQkOwpyZXZva2UgYWxsIG9uIGZ1bmN0aW9uIHB1YmxpYy5oYXNfcm9sZSh1dWlkLHB1YmxpYy5hcHBfcm9sZSkgZnJvbSBwdWJsaWM7CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmhhc19yb2xlKHV1aWQscHVibGljLmFwcF9yb2xlKSB0byBhdXRoZW50aWNhdGVkLHNlcnZpY2Vfcm9sZTsKY3JlYXRlIGZ1bmN0aW9uIHB1YmxpYy5oYW5kbGVfbmV3X3VzZXIoKSByZXR1cm5zIHRyaWdnZXIgbGFuZ3VhZ2UgcGxwZ3NxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9ICcnIGFzICQkCmJlZ2luCiAgaW5zZXJ0IGludG8gcHVibGljLnByb2ZpbGVzKGlkLG5vbWUsZW1haWwpIHZhbHVlcyhuZXcuaWQsbmV3LnJhd191c2VyX21ldGFfZGF0YS0+PidmdWxsX25hbWUnLG5ldy5lbWFpbCk7CiAgaW5zZXJ0IGludG8gcHVibGljLnVzZXJfcm9sZXModXNlcl9pZCxyb2xlKSB2YWx1ZXMobmV3LmlkLCd1c2VyJyk7CiAgcmV0dXJuIG5ldzsKZW5kICQkOwpyZXZva2UgYWxsIG9uIGZ1bmN0aW9uIHB1YmxpYy5oYW5kbGVfbmV3X3VzZXIoKSBmcm9tIHB1YmxpYzsKY3JlYXRlIHRyaWdnZXIgaGFuZGxlX25ld191c2VyIGFmdGVyIGluc2VydCBvbiBhdXRoLnVzZXJzIGZvciBlYWNoIHJvdyBleGVjdXRlIGZ1bmN0aW9uIHB1YmxpYy5oYW5kbGVfbmV3X3VzZXIoKTsKCmNyZWF0ZSB0YWJsZSBwdWJsaWMubmVnb2Npb3MgKAogIHVzZXJfaWQgdXVpZCBwcmltYXJ5IGtleSByZWZlcmVuY2VzIGF1dGgudXNlcnMgb24gZGVsZXRlIGNhc2NhZGUgZGVmYXVsdCBhdXRoLnVpZCgpLAogIG5vbWUgdGV4dCBub3QgbnVsbCBjaGVjayhsZW5ndGgobm9tZSkgYmV0d2VlbiAyIGFuZCAxMDApLAogIHRlbGVmb25lIHRleHQgbm90IG51bGwgY2hlY2sodGVsZWZvbmUgfiAnXlswLTldezEwLDEzfSQnKSwKICBzbHVnIHRleHQgbm90IG51bGwgdW5pcXVlIGNoZWNrKHNsdWcgfiAnXlthLXowLTldW2EtejAtOS1dezIsNTl9JCcgYW5kIHNsdWcgbm90IGluICgnYXBwJywnbG9naW4nLCdzaWdudXAnLCdvbmJvYXJkaW5nJywnY29uZmlndXJhY29lcycsJ3Rlcm1vcycsJ3ByaXZhY2lkYWRlJykpLAogIGxvZ29fdXJsIHRleHQsIGNvciB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJyMwMzY5YTEnIGNoZWNrKGNvciB+ICdeI1thLWZBLUYwLTldezZ9JCcpLAogIHVwZGF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgdGFibGUgcHVibGljLnNlcnZpY29zICgKICBpZCB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCB1dWlkIG5vdCBudWxsIHJlZmVyZW5jZXMgYXV0aC51c2VycyBvbiBkZWxldGUgY2FzY2FkZSBkZWZhdWx0IGF1dGgudWlkKCksCiAgbm9tZSB0ZXh0IG5vdCBudWxsIGNoZWNrKGxlbmd0aChub21lKSBiZXR3ZWVuIDIgYW5kIDEwMCksCiAgcHJlY28gbnVtZXJpYygxMCwyKSBub3QgbnVsbCBjaGVjayhwcmVjbyA+IDApLAogIG1pbnV0b3MgaW50IG5vdCBudWxsIGNoZWNrKG1pbnV0b3MgYmV0d2VlbiA1IGFuZCA0ODApLAogIGF0aXZvIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlLAogIHVwZGF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwgdW5pcXVlKHVzZXJfaWQsaWQpCik7CmNyZWF0ZSB0YWJsZSBwdWJsaWMuYmFpcnJvcyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIHVzZXJfaWQgdXVpZCBub3QgbnVsbCByZWZlcmVuY2VzIGF1dGgudXNlcnMgb24gZGVsZXRlIGNhc2NhZGUgZGVmYXVsdCBhdXRoLnVpZCgpLAogIG5vbWUgdGV4dCBub3QgbnVsbCBjaGVjayhsZW5ndGgobm9tZSkgYmV0d2VlbiAyIGFuZCAxMDApLAogIGF0aXZvIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlLAogIHVwZGF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwgdW5pcXVlKHVzZXJfaWQsaWQpLCB1bmlxdWUodXNlcl9pZCxub21lKQopOwpjcmVhdGUgdGFibGUgcHVibGljLnBsYW5vcyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIHVzZXJfaWQgdXVpZCBub3QgbnVsbCByZWZlcmVuY2VzIGF1dGgudXNlcnMgb24gZGVsZXRlIGNhc2NhZGUgZGVmYXVsdCBhdXRoLnVpZCgpLAogIHNlcnZpY29faWQgdXVpZCBub3QgbnVsbCwKICBub21lIHRleHQgbm90IG51bGwgY2hlY2sobGVuZ3RoKG5vbWUpIGJldHdlZW4gMiBhbmQgMTAwKSwKICBwcmVjbyBudW1lcmljKDEwLDIpIG5vdCBudWxsIGNoZWNrKHByZWNvID4gMCksCiAgbGF2YWdlbnMgaW50IG5vdCBudWxsIGNoZWNrKGxhdmFnZW5zIGJldHdlZW4gMSBhbmQgMTIpLAogIGF0aXZvIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlLAogIHVwZGF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwgdW5pcXVlKHVzZXJfaWQsaWQpLAogIGZvcmVpZ24ga2V5KHVzZXJfaWQsc2Vydmljb19pZCkgcmVmZXJlbmNlcyBwdWJsaWMuc2Vydmljb3ModXNlcl9pZCxpZCkKKTsKY3JlYXRlIHRhYmxlIHB1YmxpYy5hZ2VuZGFtZW50b3MgKAogIGlkIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICB1c2VyX2lkIHV1aWQgbm90IG51bGwgcmVmZXJlbmNlcyBhdXRoLnVzZXJzIG9uIGRlbGV0ZSBjYXNjYWRlIGRlZmF1bHQgYXV0aC51aWQoKSwKICBzZXJ2aWNvX2lkIHV1aWQgbm90IG51bGwsIGJhaXJyb19pZCB1dWlkIG5vdCBudWxsLCBwbGFub19pZCB1dWlkLAogIGNsaWVudGUgdGV4dCBub3QgbnVsbCBjaGVjayhsZW5ndGgoY2xpZW50ZSkgYmV0d2VlbiAyIGFuZCAxMDApLAogIHRlbGVmb25lIHRleHQgbm90IG51bGwgY2hlY2sodGVsZWZvbmUgfiAnXlswLTldezEwLDEzfSQnKSwKICBlbmRlcmVjbyB0ZXh0IG5vdCBudWxsIGNoZWNrKGxlbmd0aChlbmRlcmVjbykgYmV0d2VlbiA1IGFuZCAyNDApLAogIGluaWNpbyB0aW1lc3RhbXB0eiBub3QgbnVsbCwKICBzdGF0dXMgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdwZW5kZW50ZScgY2hlY2soc3RhdHVzIGluICgncGVuZGVudGUnLCdjb25maXJtYWRvJywnY29uY2x1aWRvJywnY2FuY2VsYWRvJykpLAogIHZhbG9yIG51bWVyaWMoMTAsMikgbm90IG51bGwgY2hlY2sodmFsb3IgPj0gMCksCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpLCB1cGRhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgZm9yZWlnbiBrZXkodXNlcl9pZCxzZXJ2aWNvX2lkKSByZWZlcmVuY2VzIHB1YmxpYy5zZXJ2aWNvcyh1c2VyX2lkLGlkKSwKICBmb3JlaWduIGtleSh1c2VyX2lkLGJhaXJyb19pZCkgcmVmZXJlbmNlcyBwdWJsaWMuYmFpcnJvcyh1c2VyX2lkLGlkKSwKICBmb3JlaWduIGtleSh1c2VyX2lkLHBsYW5vX2lkKSByZWZlcmVuY2VzIHB1YmxpYy5wbGFub3ModXNlcl9pZCxpZCkKKTsKY3JlYXRlIGluZGV4IGFnZW5kYW1lbnRvc19kYXRhIG9uIHB1YmxpYy5hZ2VuZGFtZW50b3ModXNlcl9pZCxpbmljaW8pOwpjcmVhdGUgaW5kZXggYWdlbmRhbWVudG9zX3N0YXR1cyBvbiBwdWJsaWMuYWdlbmRhbWVudG9zKHVzZXJfaWQsc3RhdHVzKTsKY3JlYXRlIGluZGV4IGFnZW5kYW1lbnRvc19hdGl2aWRhZGUgb24gcHVibGljLmFnZW5kYW1lbnRvcyh1c2VyX2lkLHVwZGF0ZWRfYXQgZGVzYyk7CgpjcmVhdGUgZnVuY3Rpb24gcHVibGljLnRnX3NldF91cGRhdGVkX2F0KCkgcmV0dXJucyB0cmlnZ2VyIGxhbmd1YWdlIHBscGdzcWwgc2V0IHNlYXJjaF9wYXRoID0gJycgYXMgJCQKYmVnaW4gbmV3LnVwZGF0ZWRfYXQgPSBub3coKTsgcmV0dXJuIG5ldzsgZW5kICQkOwpkbyAkJApkZWNsYXJlIHQgdGV4dDsKYmVnaW4KICBmb3JlYWNoIHQgaW4gYXJyYXkgYXJyYXlbJ25lZ29jaW9zJywnc2Vydmljb3MnLCdiYWlycm9zJywncGxhbm9zJywnYWdlbmRhbWVudG9zJywncHJvZmlsZXMnLCd1c2VyX3JvbGVzJ10gbG9vcAogICAgZXhlY3V0ZSBmb3JtYXQoJ2FsdGVyIHRhYmxlIHB1YmxpYy4lSSBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5Jyx0KTsKICAgIGV4ZWN1dGUgZm9ybWF0KCdyZXZva2UgYWxsIG9uIHB1YmxpYy4lSSBmcm9tIGFub24nLHQpOwogICAgZXhlY3V0ZSBmb3JtYXQoJ2dyYW50IHNlbGVjdCwgaW5zZXJ0LCB1cGRhdGUsIGRlbGV0ZSBvbiBwdWJsaWMuJUkgdG8gYXV0aGVudGljYXRlZCcsdCk7CiAgICBleGVjdXRlIGZvcm1hdCgnZ3JhbnQgYWxsIG9uIHB1YmxpYy4lSSB0byBzZXJ2aWNlX3JvbGUnLHQpOwogICAgaWYgdCBub3QgaW4gKCdwcm9maWxlcycsJ3VzZXJfcm9sZXMnKSB0aGVuCiAgICAgIGV4ZWN1dGUgZm9ybWF0KCdjcmVhdGUgcG9saWN5IHByb3ByaWV0YXJpbyBvbiBwdWJsaWMuJUkgZm9yIGFsbCB0byBhdXRoZW50aWNhdGVkIHVzaW5nICh1c2VyX2lkID0gKHNlbGVjdCBhdXRoLnVpZCgpKSkgd2l0aCBjaGVjayAodXNlcl9pZCA9IChzZWxlY3QgYXV0aC51aWQoKSkpJyx0KTsKICAgICAgZXhlY3V0ZSBmb3JtYXQoJ2NyZWF0ZSB0cmlnZ2VyIHRnX3NldF91cGRhdGVkX2F0IGJlZm9yZSB1cGRhdGUgb24gcHVibGljLiVJIGZvciBlYWNoIHJvdyBleGVjdXRlIGZ1bmN0aW9uIHB1YmxpYy50Z19zZXRfdXBkYXRlZF9hdCgpJyx0KTsKICAgIGVuZCBpZjsKICBlbmQgbG9vcDsKZW5kICQkOwpjcmVhdGUgcG9saWN5IHBlcmZpbF9wcm9wcmlvIG9uIHB1YmxpYy5wcm9maWxlcyBmb3Igc2VsZWN0IHRvIGF1dGhlbnRpY2F0ZWQgdXNpbmcgKGlkID0gKHNlbGVjdCBhdXRoLnVpZCgpKSk7CmNyZWF0ZSBwb2xpY3kgcGFwZWxfcHJvcHJpbyBvbiBwdWJsaWMudXNlcl9yb2xlcyBmb3Igc2VsZWN0IHRvIGF1dGhlbnRpY2F0ZWQgdXNpbmcgKHVzZXJfaWQgPSAoc2VsZWN0IGF1dGgudWlkKCkpKTsKCmNyZWF0ZSBmdW5jdGlvbiBwdWJsaWMuY2F0YWxvZ29fcHVibGljbyhwX3NsdWcgdGV4dCkgcmV0dXJucyBqc29uYgpsYW5ndWFnZSBzcWwgc3RhYmxlIHNlY3VyaXR5IGRlZmluZXIgc2V0IHNlYXJjaF9wYXRoID0gJycgYXMgJCQKICBzZWxlY3QganNvbmJfYnVpbGRfb2JqZWN0KCdub21lJyxuLm5vbWUsJ2xvZ29fdXJsJyxuLmxvZ29fdXJsLCdjb3InLG4uY29yLAogICAgJ3NlcnZpY29zJyxjb2FsZXNjZSgoc2VsZWN0IGpzb25iX2FnZyhqc29uYl9idWlsZF9vYmplY3QoJ2lkJyxpZCwnbm9tZScsbm9tZSwncHJlY28nLHByZWNvLCdtaW51dG9zJyxtaW51dG9zKSBvcmRlciBieSBub21lKSBmcm9tIHB1YmxpYy5zZXJ2aWNvcyB3aGVyZSB1c2VyX2lkPW4udXNlcl9pZCBhbmQgYXRpdm8pLCdbXScpLAogICAgJ2JhaXJyb3MnLGNvYWxlc2NlKChzZWxlY3QganNvbmJfYWdnKGpzb25iX2J1aWxkX29iamVjdCgnaWQnLGlkLCdub21lJyxub21lKSBvcmRlciBieSBub21lKSBmcm9tIHB1YmxpYy5iYWlycm9zIHdoZXJlIHVzZXJfaWQ9bi51c2VyX2lkIGFuZCBhdGl2byksJ1tdJyksCiAgICAncGxhbm9zJyxjb2FsZXNjZSgoc2VsZWN0IGpzb25iX2FnZyhqc29uYl9idWlsZF9vYmplY3QoJ2lkJyxwLmlkLCdub21lJyxwLm5vbWUsJ3ByZWNvJyxwLnByZWNvLCdsYXZhZ2VucycscC5sYXZhZ2Vucywnc2Vydmljb19pZCcscC5zZXJ2aWNvX2lkKSBvcmRlciBieSBwLm5vbWUpIGZyb20gcHVibGljLnBsYW5vcyBwIGpvaW4gcHVibGljLnNlcnZpY29zIHMgb24gcy51c2VyX2lkPXAudXNlcl9pZCBhbmQgcy5pZD1wLnNlcnZpY29faWQgd2hlcmUgcC51c2VyX2lkPW4udXNlcl9pZCBhbmQgcC5hdGl2byBhbmQgcy5hdGl2byksJ1tdJykpCiAgZnJvbSBwdWJsaWMubmVnb2Npb3MgbiB3aGVyZSBuLnNsdWc9cF9zbHVnCiQkOwpjcmVhdGUgZnVuY3Rpb24gcHVibGljLnNvbGljaXRhcl9sYXZhZ2VtKHBfc2x1ZyB0ZXh0LHBfc2VydmljbyB1dWlkLHBfYmFpcnJvIHV1aWQscF9wbGFubyB1dWlkLHBfY2xpZW50ZSB0ZXh0LHBfdGVsZWZvbmUgdGV4dCxwX2VuZGVyZWNvIHRleHQscF9pbmljaW8gdGltZXN0YW1wdHopCnJldHVybnMgdXVpZCBsYW5ndWFnZSBwbHBnc3FsIHNlY3VyaXR5IGRlZmluZXIgc2V0IHNlYXJjaF9wYXRoID0gJycgYXMgJCQKZGVjbGFyZSBkb25vIHV1aWQ7IHByZWNvX3NlcnZpY28gbnVtZXJpYzsgcHJlY29fcGxhbm8gbnVtZXJpYzsgcGVkaWRvIHV1aWQ7CmJlZ2luCiAgaWYgcF9pbmljaW8gaXMgbnVsbCBvciBwX2luaWNpbyA8PSBub3coKSBvciBwX2luaWNpbyA+IG5vdygpICsgaW50ZXJ2YWwgJzkwIGRheXMnIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnRGF0YSBmb3JhIGRvIHBlcsOtb2RvIGRlIGFnZW5kYW1lbnRvLic7CiAgZW5kIGlmOwogIHNlbGVjdCB1c2VyX2lkIGludG8gZG9ubyBmcm9tIHB1YmxpYy5uZWdvY2lvcyB3aGVyZSBzbHVnPXBfc2x1ZzsKICBzZWxlY3QgcHJlY28gaW50byBwcmVjb19zZXJ2aWNvIGZyb20gcHVibGljLnNlcnZpY29zIHdoZXJlIHVzZXJfaWQ9ZG9ubyBhbmQgaWQ9cF9zZXJ2aWNvIGFuZCBhdGl2bzsKICBpZiBwcmVjb19zZXJ2aWNvIGlzIG51bGwgb3Igbm90IGV4aXN0cyhzZWxlY3QgMSBmcm9tIHB1YmxpYy5iYWlycm9zIHdoZXJlIHVzZXJfaWQ9ZG9ubyBhbmQgaWQ9cF9iYWlycm8gYW5kIGF0aXZvKSB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ1NlcnZpw6dvIG91IGJhaXJybyBpbmRpc3BvbsOtdmVsLic7CiAgZW5kIGlmOwogIGlmIHBfcGxhbm8gaXMgbm90IG51bGwgdGhlbgogICAgc2VsZWN0IHByZWNvIGludG8gcHJlY29fcGxhbm8gZnJvbSBwdWJsaWMucGxhbm9zIHdoZXJlIHVzZXJfaWQ9ZG9ubyBhbmQgaWQ9cF9wbGFubyBhbmQgc2Vydmljb19pZD1wX3NlcnZpY28gYW5kIGF0aXZvOwogICAgaWYgcHJlY29fcGxhbm8gaXMgbnVsbCB0aGVuIHJhaXNlIGV4Y2VwdGlvbiAnUGxhbm8gaW5kaXNwb27DrXZlbC4nOyBlbmQgaWY7CiAgZW5kIGlmOwogIGluc2VydCBpbnRvIHB1YmxpYy5hZ2VuZGFtZW50b3ModXNlcl9pZCxzZXJ2aWNvX2lkLGJhaXJyb19pZCxwbGFub19pZCxjbGllbnRlLHRlbGVmb25lLGVuZGVyZWNvLGluaWNpbyx2YWxvcikKICB2YWx1ZXMoZG9ubyxwX3NlcnZpY28scF9iYWlycm8scF9wbGFubyx0cmltKHBfY2xpZW50ZSkscF90ZWxlZm9uZSx0cmltKHBfZW5kZXJlY28pLHBfaW5pY2lvLGNvYWxlc2NlKHByZWNvX3BsYW5vLHByZWNvX3NlcnZpY28pKQogIHJldHVybmluZyBpZCBpbnRvIHBlZGlkbzsKICByZXR1cm4gcGVkaWRvOwplbmQgJCQ7CnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLmNhdGFsb2dvX3B1YmxpY28odGV4dCkgZnJvbSBwdWJsaWM7CnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLnNvbGljaXRhcl9sYXZhZ2VtKHRleHQsdXVpZCx1dWlkLHV1aWQsdGV4dCx0ZXh0LHRleHQsdGltZXN0YW1wdHopIGZyb20gcHVibGljOwpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5jYXRhbG9nb19wdWJsaWNvKHRleHQpIHRvIGFub24sYXV0aGVudGljYXRlZDsKZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMuc29saWNpdGFyX2xhdmFnZW0odGV4dCx1dWlkLHV1aWQsdXVpZCx0ZXh0LHRleHQsdGV4dCx0aW1lc3RhbXB0eikgdG8gYW5vbixhdXRoZW50aWNhdGVkOwoKaW5zZXJ0IGludG8gc3RvcmFnZS5idWNrZXRzKGlkLG5hbWUscHVibGljLGZpbGVfc2l6ZV9saW1pdCxhbGxvd2VkX21pbWVfdHlwZXMpCnZhbHVlcygnbG9nb3MnLCdsb2dvcycsdHJ1ZSwyMDk3MTUyLGFycmF5WydpbWFnZS9wbmcnLCdpbWFnZS9qcGVnJywnaW1hZ2Uvd2VicCddKTsKY3JlYXRlIHBvbGljeSBnZXJlbmNpYXJfbG9nb19wcm9wcmlvIG9uIHN0b3JhZ2Uub2JqZWN0cyBmb3IgYWxsIHRvIGF1dGhlbnRpY2F0ZWQKdXNpbmcgKGJ1Y2tldF9pZD0nbG9nb3MnIGFuZCAoc3RvcmFnZS5mb2xkZXJuYW1lKG5hbWUpKVsxXT0oc2VsZWN0IGF1dGgudWlkKCkpOjp0ZXh0KQp3aXRoIGNoZWNrIChidWNrZXRfaWQ9J2xvZ29zJyBhbmQgKHN0b3JhZ2UuZm9sZGVybmFtZShuYW1lKSlbMV09KHNlbGVjdCBhdXRoLnVpZCgpKTo6dGV4dCk7Cg==
+create type public.app_role as enum ('admin','user');
+create table public.profiles (
+  id uuid primary key references auth.users on delete cascade,
+  nome text, email text, avatar_url text, plano text not null default 'trial',
+  trial_ends_at timestamptz not null default now() + interval '7 days',
+  created_at timestamptz not null default now()
+);
+create table public.user_roles (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users on delete cascade,
+  role public.app_role not null, unique(user_id,role)
+);
+create function public.has_role(_user_id uuid,_role public.app_role) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select _user_id = auth.uid() and exists(select 1 from public.user_roles where user_id = _user_id and role = _role)
+$$;
+revoke all on function public.has_role(uuid,public.app_role) from public;
+grant execute on function public.has_role(uuid,public.app_role) to authenticated,service_role;
+create function public.handle_new_user() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.profiles(id,nome,email) values(new.id,new.raw_user_meta_data->>'full_name',new.email);
+  insert into public.user_roles(user_id,role) values(new.id,'user');
+  return new;
+end $$;
+revoke all on function public.handle_new_user() from public;
+create trigger handle_new_user after insert on auth.users for each row execute function public.handle_new_user();
+
+create table public.negocios (
+  user_id uuid primary key references auth.users on delete cascade default auth.uid(),
+  nome text not null check(length(nome) between 2 and 100),
+  telefone text not null check(telefone ~ '^[0-9]{10,13}$'),
+  slug text not null unique check(slug ~ '^[a-z0-9][a-z0-9-]{2,59}$' and slug not in ('app','login','signup','onboarding','configuracoes','termos','privacidade')),
+  logo_url text, cor text not null default '#0369a1' check(cor ~ '^#[a-fA-F0-9]{6}$'),
+  updated_at timestamptz not null default now()
+);
+create table public.servicos (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users on delete cascade default auth.uid(),
+  nome text not null check(length(nome) between 2 and 100),
+  preco numeric(10,2) not null check(preco > 0),
+  minutos int not null check(minutos between 5 and 480),
+  ativo boolean not null default true,
+  updated_at timestamptz not null default now(), unique(user_id,id)
+);
+create table public.bairros (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users on delete cascade default auth.uid(),
+  nome text not null check(length(nome) between 2 and 100),
+  ativo boolean not null default true,
+  updated_at timestamptz not null default now(), unique(user_id,id), unique(user_id,nome)
+);
+create table public.planos (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users on delete cascade default auth.uid(),
+  servico_id uuid not null,
+  nome text not null check(length(nome) between 2 and 100),
+  preco numeric(10,2) not null check(preco > 0),
+  lavagens int not null check(lavagens between 1 and 12),
+  ativo boolean not null default true,
+  updated_at timestamptz not null default now(), unique(user_id,id),
+  foreign key(user_id,servico_id) references public.servicos(user_id,id)
+);
+create table public.agendamentos (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users on delete cascade default auth.uid(),
+  servico_id uuid not null, bairro_id uuid not null, plano_id uuid,
+  cliente text not null check(length(cliente) between 2 and 100),
+  telefone text not null check(telefone ~ '^[0-9]{10,13}$'),
+  endereco text not null check(length(endereco) between 5 and 240),
+  inicio timestamptz not null,
+  status text not null default 'pendente' check(status in ('pendente','confirmado','concluido','cancelado')),
+  valor numeric(10,2) not null check(valor >= 0),
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
+  foreign key(user_id,servico_id) references public.servicos(user_id,id),
+  foreign key(user_id,bairro_id) references public.bairros(user_id,id),
+  foreign key(user_id,plano_id) references public.planos(user_id,id)
+);
+create index agendamentos_data on public.agendamentos(user_id,inicio);
+create index agendamentos_status on public.agendamentos(user_id,status);
+create index agendamentos_atividade on public.agendamentos(user_id,updated_at desc);
+
+create function public.tg_set_updated_at() returns trigger language plpgsql set search_path = '' as $$
+begin new.updated_at = now(); return new; end $$;
+do $$
+declare t text;
+begin
+  foreach t in array array['negocios','servicos','bairros','planos','agendamentos','profiles','user_roles'] loop
+    execute format('alter table public.%I enable row level security',t);
+    execute format('revoke all on public.%I from anon',t);
+    execute format('grant select, insert, update, delete on public.%I to authenticated',t);
+    execute format('grant all on public.%I to service_role',t);
+    if t not in ('profiles','user_roles') then
+      execute format('create policy proprietario on public.%I for all to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()))',t);
+      execute format('create trigger tg_set_updated_at before update on public.%I for each row execute function public.tg_set_updated_at()',t);
+    end if;
+  end loop;
+end $$;
+create policy perfil_proprio on public.profiles for select to authenticated using (id = (select auth.uid()));
+create policy papel_proprio on public.user_roles for select to authenticated using (user_id = (select auth.uid()));
+
+create function public.catalogo_publico(p_slug text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('nome',n.nome,'logo_url',n.logo_url,'cor',n.cor,
+    'servicos',coalesce((select jsonb_agg(jsonb_build_object('id',id,'nome',nome,'preco',preco,'minutos',minutos) order by nome) from public.servicos where user_id=n.user_id and ativo),'[]'),
+    'bairros',coalesce((select jsonb_agg(jsonb_build_object('id',id,'nome',nome) order by nome) from public.bairros where user_id=n.user_id and ativo),'[]'),
+    'planos',coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'nome',p.nome,'preco',p.preco,'lavagens',p.lavagens,'servico_id',p.servico_id) order by p.nome) from public.planos p join public.servicos s on s.user_id=p.user_id and s.id=p.servico_id where p.user_id=n.user_id and p.ativo and s.ativo),'[]'))
+  from public.negocios n where n.slug=p_slug
+$$;
+create function public.solicitar_lavagem(p_slug text,p_servico uuid,p_bairro uuid,p_plano uuid,p_cliente text,p_telefone text,p_endereco text,p_inicio timestamptz)
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare dono uuid; preco_servico numeric; preco_plano numeric; pedido uuid;
+begin
+  if p_inicio is null or p_inicio <= now() or p_inicio > now() + interval '90 days' then
+    raise exception 'Data fora do período de agendamento.';
+  end if;
+  select user_id into dono from public.negocios where slug=p_slug;
+  select preco into preco_servico from public.servicos where user_id=dono and id=p_servico and ativo;
+  if preco_servico is null or not exists(select 1 from public.bairros where user_id=dono and id=p_bairro and ativo) then
+    raise exception 'Serviço ou bairro indisponível.';
+  end if;
+  if p_plano is not null then
+    select preco into preco_plano from public.planos where user_id=dono and id=p_plano and servico_id=p_servico and ativo;
+    if preco_plano is null then raise exception 'Plano indisponível.'; end if;
+  end if;
+  insert into public.agendamentos(user_id,servico_id,bairro_id,plano_id,cliente,telefone,endereco,inicio,valor)
+  values(dono,p_servico,p_bairro,p_plano,trim(p_cliente),p_telefone,trim(p_endereco),p_inicio,coalesce(preco_plano,preco_servico))
+  returning id into pedido;
+  return pedido;
+end $$;
+revoke all on function public.catalogo_publico(text) from public;
+revoke all on function public.solicitar_lavagem(text,uuid,uuid,uuid,text,text,text,timestamptz) from public;
+grant execute on function public.catalogo_publico(text) to anon,authenticated;
+grant execute on function public.solicitar_lavagem(text,uuid,uuid,uuid,text,text,text,timestamptz) to anon,authenticated;
+
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('logos','logos',true,2097152,array['image/png','image/jpeg','image/webp']);
+create policy gerenciar_logo_proprio on storage.objects for all to authenticated
+using (bucket_id='logos' and (storage.foldername(name))[1]=(select auth.uid())::text)
+with check (bucket_id='logos' and (storage.foldername(name))[1]=(select auth.uid())::text);

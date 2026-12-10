@@ -1,1 +1,20 @@
-aW1wb3J0IHsgdXNlRWZmZWN0LCB1c2VTdGF0ZSwgdHlwZSBSZWFjdE5vZGUgfSBmcm9tICdyZWFjdCcKaW1wb3J0IHR5cGUgeyBTZXNzaW9uIH0gZnJvbSAnQHN1cGFiYXNlL3N1cGFiYXNlLWpzJwppbXBvcnQgeyB1c2VRdWVyeUNsaWVudCB9IGZyb20gJ0B0YW5zdGFjay9yZWFjdC1xdWVyeScKaW1wb3J0IHsgZGIgfSBmcm9tICcuL2RhdGEnCmltcG9ydCB7IFNlc3Npb25Db250ZXh0IH0gZnJvbSAnLi9zZXNzaW9uJwoKZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gU2Vzc2lvblByb3ZpZGVyKHtjaGlsZHJlbn06e2NoaWxkcmVuOlJlYWN0Tm9kZX0pIHsKICBjb25zdCBbc2Vzc2lvbixzZXRTZXNzaW9uXT11c2VTdGF0ZTxTZXNzaW9ufG51bGw+KCkKICBjb25zdCBxdWVyeT11c2VRdWVyeUNsaWVudCgpCiAgdXNlRWZmZWN0KCgpPT57CiAgICBsZXQgY3VycmVudDpzdHJpbmd8dW5kZWZpbmVkCiAgICBjb25zdCB7ZGF0YTp7c3Vic2NyaXB0aW9ufX09ZGIuYXV0aC5vbkF1dGhTdGF0ZUNoYW5nZSgoX2V2ZW50LG5leHQpPT57CiAgICAgIGlmKGN1cnJlbnQgJiYgY3VycmVudCE9PW5leHQ/LnVzZXIuaWQpIHF1ZXJ5LnJlbW92ZVF1ZXJpZXMoe3ByZWRpY2F0ZTplbnRyeT0+ZW50cnkucXVlcnlLZXlbMF09PT1jdXJyZW50fSkKICAgICAgY3VycmVudD1uZXh0Py51c2VyLmlkCiAgICAgIHNldFNlc3Npb24obmV4dCkKICAgIH0pCiAgICByZXR1cm4gKCk9PnN1YnNjcmlwdGlvbi51bnN1YnNjcmliZSgpCiAgfSxbcXVlcnldKQogIHJldHVybiA8U2Vzc2lvbkNvbnRleHQuUHJvdmlkZXIgdmFsdWU9e3Nlc3Npb259PntjaGlsZHJlbn08L1Nlc3Npb25Db250ZXh0LlByb3ZpZGVyPgp9Cg==
+import { useEffect, useState, type ReactNode } from 'react'
+import type { Session } from '@supabase/supabase-js'
+import { useQueryClient } from '@tanstack/react-query'
+import { db } from './data'
+import { SessionContext } from './session'
+
+export default function SessionProvider({children}:{children:ReactNode}) {
+  const [session,setSession]=useState<Session|null>()
+  const query=useQueryClient()
+  useEffect(()=>{
+    let current:string|undefined
+    const {data:{subscription}}=db.auth.onAuthStateChange((_event,next)=>{
+      if(current && current!==next?.user.id) query.removeQueries({predicate:entry=>entry.queryKey[0]===current})
+      current=next?.user.id
+      setSession(next)
+    })
+    return ()=>subscription.unsubscribe()
+  },[query])
+  return <SessionContext.Provider value={session}>{children}</SessionContext.Provider>
+}

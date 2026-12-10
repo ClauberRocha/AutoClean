@@ -1,1 +1,60 @@
-aW1wb3J0IHsgY3JlYXRlQ2xpZW50IH0gZnJvbSAnbnBtOkBzdXBhYmFzZS9zdXBhYmFzZS1qc0AyLjg5LjAnCgpjb25zdCBjb3JzPXsKICAnQWNjZXNzLUNvbnRyb2wtQWxsb3ctT3JpZ2luJzonKicsCiAgJ0FjY2Vzcy1Db250cm9sLUFsbG93LUhlYWRlcnMnOidhdXRob3JpemF0aW9uLCBhcGlrZXksIHgtY2xpZW50LWluZm8sIGNvbnRlbnQtdHlwZScsCiAgJ0FjY2Vzcy1Db250cm9sLUFsbG93LU1ldGhvZHMnOidQT1NULCBPUFRJT05TJywKfQpjb25zdCByZXBseT0oc3RhdHVzOnN0cmluZyxjb2RlPTIwMCk9PlJlc3BvbnNlLmpzb24oe3N0YXR1c30se3N0YXR1czpjb2RlLGhlYWRlcnM6Y29yc30pCmNvbnN0IHRpbWVab25lPSdBbWVyaWNhL0ZvcnRhbGV6YScKCkRlbm8uc2VydmUoYXN5bmMgcmVxdWVzdD0+ewogIGlmKHJlcXVlc3QubWV0aG9kPT09J09QVElPTlMnKSByZXR1cm4gbmV3IFJlc3BvbnNlKG51bGwse2hlYWRlcnM6Y29yc30pCiAgaWYocmVxdWVzdC5tZXRob2QhPT0nUE9TVCcpIHJldHVybiByZXBseSgndW5hdmFpbGFibGUnLDQwNSkKICBjb25zdCBiZWFyZXI9cmVxdWVzdC5oZWFkZXJzLmdldCgnQXV0aG9yaXphdGlvbicpCiAgaWYoIWJlYXJlcj8uc3RhcnRzV2l0aCgnQmVhcmVyICcpKSByZXR1cm4gcmVwbHkoJ3VuYXV0aG9yaXplZCcsNDAxKQogIGNvbnN0IGJvZHk9YXdhaXQgcmVxdWVzdC5qc29uKCkuY2F0Y2goKCk9Pm51bGwpCiAgY29uc3QgaWQ9Ym9keT8uaWQKICBpZih0eXBlb2YgaWQhPT0nc3RyaW5nJyB8fCAhL15bYS1mMC05XXs4fS1bYS1mMC05XXs0fS1bYS1mMC05XXs0fS1bYS1mMC05XXs0fS1bYS1mMC05XXsxMn0kL2kudGVzdChpZCkpIHJldHVybiByZXBseSgndW5hdmFpbGFibGUnLDQwMCkKCiAgY29uc3QgZGI9Y3JlYXRlQ2xpZW50KERlbm8uZW52LmdldCgnU1VQQUJBU0VfVVJMJykhLERlbm8uZW52LmdldCgnU1VQQUJBU0VfU0VSVklDRV9ST0xFX0tFWScpISx7CiAgICBhdXRoOntwZXJzaXN0U2Vzc2lvbjpmYWxzZSxhdXRvUmVmcmVzaFRva2VuOmZhbHNlfSwKICB9KQogIGNvbnN0IHtkYXRhOnt1c2VyfSxlcnJvcjphdXRoRXJyb3J9PWF3YWl0IGRiLmF1dGguZ2V0VXNlcihiZWFyZXIuc2xpY2UoNykpCiAgaWYoYXV0aEVycm9yIHx8ICF1c2VyKSByZXR1cm4gcmVwbHkoJ3VuYXV0aG9yaXplZCcsNDAxKQoKICBjb25zdCB0b2tlbj1EZW5vLmVudi5nZXQoJ1dIQVRTQVBQX0FDQ0VTU19UT0tFTicpCiAgY29uc3QgcGhvbmVJZD1EZW5vLmVudi5nZXQoJ1dIQVRTQVBQX1BIT05FX05VTUJFUl9JRCcpCiAgY29uc3QgdGVtcGxhdGU9RGVuby5lbnYuZ2V0KCdXSEFUU0FQUF9DT05GSVJNQVRJT05fVEVNUExBVEUnKQogIGNvbnN0IHNsdWc9RGVuby5lbnYuZ2V0KCdXSEFUU0FQUF9CT09LSU5HX1NMVUcnKQogIGNvbnN0IHZlcnNpb249RGVuby5lbnYuZ2V0KCdXSEFUU0FQUF9HUkFQSF9WRVJTSU9OJykKICBpZighdG9rZW4gfHwgIXBob25lSWQgfHwgIS9eXGQrJC8udGVzdChwaG9uZUlkKSB8fCAhdGVtcGxhdGUgfHwgIXNsdWcgfHwgIXZlcnNpb24gfHwgIS9edlxkK1wuXGQrJC8udGVzdCh2ZXJzaW9uKSkgcmV0dXJuIHJlcGx5KCd1bmF2YWlsYWJsZScpCgogIHRyeSB7CiAgICBjb25zdCB7ZGF0YSxlcnJvcn09YXdhaXQgZGIucnBjKCdyZXNlcnZhcl9lbnZpb19jb25maXJtYWNhbycse3BfaWQ6aWQscF9kb25vOnVzZXIuaWQscF9zbHVnOnNsdWd9KQogICAgaWYoZXJyb3IgfHwgIWRhdGEpIHJldHVybiByZXBseSgndW5hdmFpbGFibGUnKQogICAgY29uc3QgYm9va2luZz1kYXRhIGFzIHt0ZWxlZm9uZTpzdHJpbmc7aW5pY2lvOnN0cmluZztlc3RhYmVsZWNpbWVudG86c3RyaW5nfQogICAgY29uc3Qgc3RhcnQ9bmV3IERhdGUoYm9va2luZy5pbmljaW8pCiAgICBjb25zdCB2YWx1ZXM9WwogICAgICBib29raW5nLmVzdGFiZWxlY2ltZW50by5yZXBsYWNlKC9ccysvZywnICcpLnRyaW0oKSwKICAgICAgbmV3IEludGwuRGF0ZVRpbWVGb3JtYXQoJ3B0LUJSJyx7dGltZVpvbmUsZGF0ZVN0eWxlOidzaG9ydCd9KS5mb3JtYXQoc3RhcnQpLAogICAgICBuZXcgSW50bC5EYXRlVGltZUZvcm1hdCgncHQtQlInLHt0aW1lWm9uZSx0aW1lU3R5bGU6J3Nob3J0J30pLmZvcm1hdChzdGFydCksCiAgICBdCiAgICBjb25zdCByZXNwb25zZT1hd2FpdCBmZXRjaChgaHR0cHM6Ly9ncmFwaC5mYWNlYm9vay5jb20vJHt2ZXJzaW9ufS8ke3Bob25lSWR9L21lc3NhZ2VzYCx7CiAgICAgIG1ldGhvZDonUE9TVCcsCiAgICAgIGhlYWRlcnM6e0F1dGhvcml6YXRpb246YEJlYXJlciAke3Rva2VufWAsJ0NvbnRlbnQtVHlwZSc6J2FwcGxpY2F0aW9uL2pzb24nfSwKICAgICAgc2lnbmFsOkFib3J0U2lnbmFsLnRpbWVvdXQoNzAwMCksCiAgICAgIGJvZHk6SlNPTi5zdHJpbmdpZnkoewogICAgICAgIG1lc3NhZ2luZ19wcm9kdWN0Oid3aGF0c2FwcCcsdG86Ym9va2luZy50ZWxlZm9uZSx0eXBlOid0ZW1wbGF0ZScsCiAgICAgICAgdGVtcGxhdGU6e25hbWU6dGVtcGxhdGUsbGFuZ3VhZ2U6e2NvZGU6J3B0X0JSJ30sY29tcG9uZW50czpbCiAgICAgICAgICB7dHlwZTonYm9keScscGFyYW1ldGVyczp2YWx1ZXMubWFwKHRleHQ9Pih7dHlwZTondGV4dCcsdGV4dH0pKX0sCiAgICAgICAgXX0sCiAgICAgIH0pLAogICAgfSkKICAgIGlmKCFyZXNwb25zZS5vayB8fCAhKGF3YWl0IHJlc3BvbnNlLmpzb24oKSkubWVzc2FnZXM/LlswXT8uaWQpIHJldHVybiByZXBseSgndW5hdmFpbGFibGUnKQogICAgYXdhaXQgZGIuZnJvbSgnYWdlbmRhbWVudG9zJykudXBkYXRlKHtjb25maXJtYWNhb193aGF0c2FwcF9lbnZpYWRhX2VtOm5ldyBEYXRlKCkudG9JU09TdHJpbmcoKX0pLmVxKCdpZCcsaWQpLmVxKCd1c2VyX2lkJyx1c2VyLmlkKQogICAgcmV0dXJuIHJlcGx5KCdzdWJtaXR0ZWQnKQogIH0gY2F0Y2ggewogICAgcmV0dXJuIHJlcGx5KCd1bmF2YWlsYWJsZScpCiAgfQp9KQ0K
+import { createClient } from 'npm:@supabase/supabase-js@2.89.0'
+
+const cors={
+  'Access-Control-Allow-Origin':'*',
+  'Access-Control-Allow-Headers':'authorization, apikey, x-client-info, content-type',
+  'Access-Control-Allow-Methods':'POST, OPTIONS',
+}
+const reply=(status:string,code=200)=>Response.json({status},{status:code,headers:cors})
+const timeZone='America/Fortaleza'
+
+Deno.serve(async request=>{
+  if(request.method==='OPTIONS') return new Response(null,{headers:cors})
+  if(request.method!=='POST') return reply('unavailable',405)
+  const bearer=request.headers.get('Authorization')
+  if(!bearer?.startsWith('Bearer ')) return reply('unauthorized',401)
+  const body=await request.json().catch(()=>null)
+  const id=body?.id
+  if(typeof id!=='string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id)) return reply('unavailable',400)
+
+  const db=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{
+    auth:{persistSession:false,autoRefreshToken:false},
+  })
+  const {data:{user},error:authError}=await db.auth.getUser(bearer.slice(7))
+  if(authError || !user) return reply('unauthorized',401)
+
+  const token=Deno.env.get('WHATSAPP_ACCESS_TOKEN')
+  const phoneId=Deno.env.get('WHATSAPP_PHONE_NUMBER_ID')
+  const template=Deno.env.get('WHATSAPP_CONFIRMATION_TEMPLATE')
+  const slug=Deno.env.get('WHATSAPP_BOOKING_SLUG')
+  const version=Deno.env.get('WHATSAPP_GRAPH_VERSION')
+  if(!token || !phoneId || !/^\d+$/.test(phoneId) || !template || !slug || !version || !/^v\d+\.\d+$/.test(version)) return reply('unavailable')
+
+  try {
+    const {data,error}=await db.rpc('reservar_envio_confirmacao',{p_id:id,p_dono:user.id,p_slug:slug})
+    if(error || !data) return reply('unavailable')
+    const booking=data as {telefone:string;inicio:string;estabelecimento:string}
+    const start=new Date(booking.inicio)
+    const values=[
+      booking.estabelecimento.replace(/\s+/g,' ').trim(),
+      new Intl.DateTimeFormat('pt-BR',{timeZone,dateStyle:'short'}).format(start),
+      new Intl.DateTimeFormat('pt-BR',{timeZone,timeStyle:'short'}).format(start),
+    ]
+    const response=await fetch(`https://graph.facebook.com/${version}/${phoneId}/messages`,{
+      method:'POST',
+      headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},
+      signal:AbortSignal.timeout(7000),
+      body:JSON.stringify({
+        messaging_product:'whatsapp',to:booking.telefone,type:'template',
+        template:{name:template,language:{code:'pt_BR'},components:[
+          {type:'body',parameters:values.map(text=>({type:'text',text}))},
+        ]},
+      }),
+    })
+    if(!response.ok || !(await response.json()).messages?.[0]?.id) return reply('unavailable')
+    await db.from('agendamentos').update({confirmacao_whatsapp_enviada_em:new Date().toISOString()}).eq('id',id).eq('user_id',user.id)
+    return reply('submitted')
+  } catch {
+    return reply('unavailable')
+  }
+})

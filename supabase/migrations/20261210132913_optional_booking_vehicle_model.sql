@@ -1,1 +1,27 @@
-Y3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLnNvbGljaXRhcl9sYXZhZ2VtX2NvbV9jb21wcm92YW50ZSgKICBwX3NsdWcgdGV4dCxwX3NlcnZpY28gdXVpZCxwX2JhaXJybyB1dWlkLHBfcGxhbm8gdXVpZCxwX2NsaWVudGUgdGV4dCxwX3RlbGVmb25lIHRleHQsCiAgcF9lbmRlcmVjbyB0ZXh0LHBfaW5pY2lvIHRpbWVzdGFtcHR6LHBfd2hhdHNhcHAgYm9vbGVhbixwX2NvbmZpcm1hY2FvX3doYXRzYXBwIGJvb2xlYW4sCiAgcF90cmFuc3BvcnRlIGJvb2xlYW4scF9lbmRlcmVjb19kZXZvbHVjYW8gdGV4dCxwX3BsYWNhIHRleHQscF9tb2RlbG9fdmVpY3VsbyB0ZXh0LHBfY29uY2x1c2FvX3doYXRzYXBwIGJvb2xlYW4scF9kb2N1bWVudG8gdGV4dAopIHJldHVybnMganNvbmIKbGFuZ3VhZ2UgcGxwZ3NxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aD0nJyBhcyAkJApkZWNsYXJlCiAgY29tcHJvdmFudGUganNvbmI7CiAgZG9jdW1lbnRvIHRleHQ6PXJlZ2V4cF9yZXBsYWNlKHVwcGVyKHBfZG9jdW1lbnRvKSwnW15BLVowLTldJywnJywnZycpOwogIG1vZGVsbyB0ZXh0Oj1udWxsaWYodXBwZXIodHJpbShwX21vZGVsb192ZWljdWxvKSksJycpOwogIHBsYWNhIHRleHQ7CmJlZ2luCiAgaWYgZG9jdW1lbnRvIGlzIG51bGwgb3IgZG9jdW1lbnRvICF+ICdeKFswLTldezExfXxbQS1aMC05XXsxMn1bMC05XXsyfSkkJyB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ0luZm9ybWUgbyBDUEYgb3UgQ05QSiBubyBmb3JtYXRvIGNvcnJldG8uJyB1c2luZyBlcnJjb2RlPScyMjAyMyc7CiAgZW5kIGlmOwogIGlmIG1vZGVsbyBpcyBub3QgbnVsbCBhbmQgY2hhcl9sZW5ndGgobW9kZWxvKSBub3QgYmV0d2VlbiAyIGFuZCA4MCB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ0luZm9ybWUgYSBtYXJjYSBlIG8gbW9kZWxvIG91IGRlaXhlIG8gY2FtcG8gZW0gYnJhbmNvLicgdXNpbmcgZXJyY29kZT0nMjIwMjMnOwogIGVuZCBpZjsKICBjb21wcm92YW50ZTo9cHVibGljLnNvbGljaXRhcl9sYXZhZ2VtX2NvbV9jb21wcm92YW50ZSgKICAgIHBfc2x1ZyxwX3NlcnZpY28scF9iYWlycm8scF9wbGFubyxwX2NsaWVudGUscF90ZWxlZm9uZSxwX2VuZGVyZWNvLHBfaW5pY2lvLAogICAgcF93aGF0c2FwcCxwX2NvbmZpcm1hY2FvX3doYXRzYXBwLHBfdHJhbnNwb3J0ZSxwX2VuZGVyZWNvX2Rldm9sdWNhbyxwX3BsYWNhCiAgKTsKICB1cGRhdGUgcHVibGljLmFnZW5kYW1lbnRvcyBzZXQKICAgIGNsaWVudGVfZG9jdW1lbnRvPWRvY3VtZW50byxtb2RlbG9fdmVpY3Vsbz1tb2RlbG8sYWNlaXRhX2NvbmNsdXNhb193aGF0c2FwcD1jb2FsZXNjZShwX2NvbmNsdXNhb193aGF0c2FwcCxmYWxzZSkKICB3aGVyZSBpZD0oY29tcHJvdmFudGUtPj4naWQnKTo6dXVpZCByZXR1cm5pbmcgcGxhY2FfdmVpY3VsbyBpbnRvIHBsYWNhOwogIHJldHVybiBjb21wcm92YW50ZSB8fCBqc29uYl9idWlsZF9vYmplY3QoJ3BsYWNhX3ZlaWN1bG8nLHBsYWNhLCdtb2RlbG9fdmVpY3VsbycsbW9kZWxvKTsKZW5kICQkOw0K
+create or replace function public.solicitar_lavagem_com_comprovante(
+  p_slug text,p_servico uuid,p_bairro uuid,p_plano uuid,p_cliente text,p_telefone text,
+  p_endereco text,p_inicio timestamptz,p_whatsapp boolean,p_confirmacao_whatsapp boolean,
+  p_transporte boolean,p_endereco_devolucao text,p_placa text,p_modelo_veiculo text,p_conclusao_whatsapp boolean,p_documento text
+) returns jsonb
+language plpgsql security definer set search_path='' as $$
+declare
+  comprovante jsonb;
+  documento text:=regexp_replace(upper(p_documento),'[^A-Z0-9]','','g');
+  modelo text:=nullif(upper(trim(p_modelo_veiculo)),'');
+  placa text;
+begin
+  if documento is null or documento !~ '^([0-9]{11}|[A-Z0-9]{12}[0-9]{2})$' then
+    raise exception 'Informe o CPF ou CNPJ no formato correto.' using errcode='22023';
+  end if;
+  if modelo is not null and char_length(modelo) not between 2 and 80 then
+    raise exception 'Informe a marca e o modelo ou deixe o campo em branco.' using errcode='22023';
+  end if;
+  comprovante:=public.solicitar_lavagem_com_comprovante(
+    p_slug,p_servico,p_bairro,p_plano,p_cliente,p_telefone,p_endereco,p_inicio,
+    p_whatsapp,p_confirmacao_whatsapp,p_transporte,p_endereco_devolucao,p_placa
+  );
+  update public.agendamentos set
+    cliente_documento=documento,modelo_veiculo=modelo,aceita_conclusao_whatsapp=coalesce(p_conclusao_whatsapp,false)
+  where id=(comprovante->>'id')::uuid returning placa_veiculo into placa;
+  return comprovante || jsonb_build_object('placa_veiculo',placa,'modelo_veiculo',modelo);
+end $$;

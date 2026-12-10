@@ -1,1 +1,2 @@
-LS0gVGhlIGFnZW5kYV9ob3JhcmlvIHRyaWdnZXIgdmFsaWRhdGVzIHRoZSBzdGFydCB0aW1lIGFuZCBzdG9yZXMgdGhlIGVudGlyZSByZXNlcnZhdGlvbiB3aW5kb3cuCmRyb3AgdHJpZ2dlciBpZiBleGlzdHMgdmFsaWRhcl9ob3JhcmlvIG9uIHB1YmxpYy5hZ2VuZGFtZW50b3M7DQo=
+-- The agenda_horario trigger validates the start time and stores the entire reservation window.
+drop trigger if exists validar_horario on public.agendamentos;

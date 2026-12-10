@@ -1,1 +1,126 @@
-aW1wb3J0IHsgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCcKaW1wb3J0IHsgdXNlUXVlcnkgfSBmcm9tICdAdGFuc3RhY2svcmVhY3QtcXVlcnknCmltcG9ydCB7IGFkZERheXMsIGVuZE9mTW9udGgsIGZvcm1hdCwgcGFyc2VJU08sIHN0YXJ0T2ZNb250aCB9IGZyb20gJ2RhdGUtZm5zJwppbXBvcnQgeyBMaW5rIH0gZnJvbSAncmVhY3Qtcm91dGVyLWRvbScKaW1wb3J0IHsgQm9va2luZ1BlcmlvZCB9IGZyb20gJy4uL2NvbXBvbmVudHMvQm9va2luZ1BlcmlvZCcKaW1wb3J0IHsgQ2FyZCB9IGZyb20gJy4uL2NvbXBvbmVudHMvdWkvY2FyZCcKaW1wb3J0IHsgQmFkZ2UgfSBmcm9tICcuLi9jb21wb25lbnRzL3VpL2JhZGdlJwppbXBvcnQgeyBUYWJsZSwgVGFibGVCb2R5LCBUYWJsZUNlbGwsIFRhYmxlSGVhZCwgVGFibGVIZWFkZXIsIFRhYmxlUm93IH0gZnJvbSAnLi4vY29tcG9uZW50cy91aS90YWJsZScKaW1wb3J0IHsgZGIsIGRheSwgZGF0ZUxhYmVsLCBtb25leSwgcmVzdWx0IH0gZnJvbSAnLi4vZGF0YScKaW1wb3J0IHsgY2hhcmdlQ29sdW1ucywgcGF5bWVudE1ldGhvZHMsIHBheW1lbnRTdGF0dXNMYWJlbHMsIHR5cGUgQ2hhcmdlLCB0eXBlIFBheW1lbnQsIHR5cGUgUGF5bWVudFN0YXR1cyB9IGZyb20gJy4uL3BheW1lbnRzJwppbXBvcnQgeyB1c2VTZXNzaW9uIH0gZnJvbSAnLi4vc2Vzc2lvbicKaW1wb3J0IHsgRW1wdHksIFBhZ2UsIFNrZWxldG9uIH0gZnJvbSAnLi4vdWknCmltcG9ydCB7IFBheW1lbnREcmF3ZXIgfSBmcm9tICcuL1BheW1lbnREcmF3ZXInCgpjb25zdCBjb2xvcnM6UmVjb3JkPFBheW1lbnRTdGF0dXMsc3RyaW5nPj17CiAgcGVuZGVudGU6J2JnLWRlc3RydWN0aXZlIHRleHQtZGVzdHJ1Y3RpdmUtZm9yZWdyb3VuZCBob3ZlcjpiZy1kZXN0cnVjdGl2ZScsCiAgcGFyY2lhbDonYmctYWNjZW50IHRleHQtYWNjZW50LWZvcmVncm91bmQgaG92ZXI6YmctYWNjZW50JywKICBwYWdvOidiZy1ncmVlbi0yMDAgdGV4dC1ncmVlbi05NTAgaG92ZXI6YmctZ3JlZW4tMjAwJywKfQpjb25zdCBwYWdlU2l6ZXM9WzUsMTAsMjAsNTBdCnR5cGUgRmluYW5jZUNoYXJnZT1DaGFyZ2UgJiB7cmVjZWJpbWVudG9zOlBpY2s8UGF5bWVudCwnZm9ybWEnfCdyZWNlYmlkb19lbSc+W119CgpmdW5jdGlvbiBsYXN0UmVjZWlwdFRpbWUoY2hhcmdlOkZpbmFuY2VDaGFyZ2UpIHsKICByZXR1cm4gY2hhcmdlLnJlY2ViaW1lbnRvcy5yZWR1Y2UoKGxhdGVzdCxwYXltZW50KT0+TWF0aC5tYXgobGF0ZXN0LERhdGUucGFyc2UocGF5bWVudC5yZWNlYmlkb19lbSkpLE51bWJlci5ORUdBVElWRV9JTkZJTklUWSkKfQoKZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gRmluYW5jZSh7YnVzaW5lc3NOYW1lLGxvZ29Vcmx9OntidXNpbmVzc05hbWU6c3RyaW5nO2xvZ29Vcmw/OnN0cmluZ30pIHsKICBjb25zdCBpZD11c2VTZXNzaW9uKCkhLnVzZXIuaWQKICBjb25zdCB0b2RheT1wYXJzZUlTTyhkYXkoKSkKICBjb25zdCBbc3RhcnQsc2V0U3RhcnRdPXVzZVN0YXRlKCgpPT5mb3JtYXQoc3RhcnRPZk1vbnRoKHRvZGF5KSwneXl5eS1NTS1kZCcpKQogIGNvbnN0IFtlbmQsc2V0RW5kXT11c2VTdGF0ZSgoKT0+Zm9ybWF0KGVuZE9mTW9udGgodG9kYXkpLCd5eXl5LU1NLWRkJykpCiAgY29uc3QgW3N0YXR1cyxzZXRTdGF0dXNdPXVzZVN0YXRlPFBheW1lbnRTdGF0dXN8Jyc+KCcnKQogIGNvbnN0IFtzaXplLHNldFNpemVdPXVzZVN0YXRlKDUpCiAgY29uc3QgW3JlcXVlc3RlZFBhZ2Usc2V0UGFnZV09dXNlU3RhdGUoMSkKICBjb25zdCBbc2VsZWN0ZWQsc2V0U2VsZWN0ZWRdPXVzZVN0YXRlPHN0cmluZz4oKQogIGNvbnN0IHF1ZXJ5PXVzZVF1ZXJ5KHsKICAgIHF1ZXJ5S2V5OltpZCwnZmluYW5jZWlybycsJ3BlcmlvZG8nLHN0YXJ0LGVuZF0sCiAgICBxdWVyeUZuOmFzeW5jKHtzaWduYWx9KT0+ewogICAgICBjb25zdCByb3dzOkZpbmFuY2VDaGFyZ2VbXT1bXQogICAgICBjb25zdCBuZXh0PWZvcm1hdChhZGREYXlzKHBhcnNlSVNPKGVuZCksMSksJ3l5eXktTU0tZGQnKQogICAgICBjb25zdCBzaXplPTI1MAogICAgICBmb3IobGV0IG9mZnNldD0wOztvZmZzZXQrPXNpemUpIHsKICAgICAgICBjb25zdCBwYWdlPWF3YWl0IHJlc3VsdDxGaW5hbmNlQ2hhcmdlW10+KGRiLmZyb20oJ2NvYnJhbmNhcycpLnNlbGVjdChgJHtjaGFyZ2VDb2x1bW5zfSxyZWNlYmltZW50b3MhcmVjZWJpbWVudG9zX3VzZXJfaWRfY29icmFuY2FfaWRfZmtleShmb3JtYSxyZWNlYmlkb19lbSlgKQogICAgICAgICAgLmd0ZSgnYWdlbmRhbWVudG9zLmluaWNpbycsYCR7c3RhcnR9VDAwOjAwOjAwLTAzOjAwYCkubHQoJ2FnZW5kYW1lbnRvcy5pbmljaW8nLGAke25leHR9VDAwOjAwOjAwLTAzOjAwYCkKICAgICAgICAgIC5vcmRlcignaWQnKS5yYW5nZShvZmZzZXQsb2Zmc2V0K3NpemUtMSkuYWJvcnRTaWduYWwoc2lnbmFsKSkKICAgICAgICByb3dzLnB1c2goLi4ucGFnZSkKICAgICAgICBpZihwYWdlLmxlbmd0aDxzaXplKSByZXR1cm4gcm93cy5maWx0ZXIocm93PT5yb3cuYWdlbmRhbWVudG9zLnN0YXR1cyE9PSdjYW5jZWxhZG8nIHx8IE51bWJlcihyb3cudmFsb3JfcGFnbyk+MCkKICAgICAgICAgIC5tYXAoY2hhcmdlPT4oe2NoYXJnZSxyZWNlaXZlZEF0Omxhc3RSZWNlaXB0VGltZShjaGFyZ2UpfSkpCiAgICAgICAgICAuc29ydCgoYSxiKT0+Yi5yZWNlaXZlZEF0LWEucmVjZWl2ZWRBdCB8fCBEYXRlLnBhcnNlKGIuY2hhcmdlLmFnZW5kYW1lbnRvcy5pbmljaW8pLURhdGUucGFyc2UoYS5jaGFyZ2UuYWdlbmRhbWVudG9zLmluaWNpbykpCiAgICAgICAgICAubWFwKCh7Y2hhcmdlfSk9PmNoYXJnZSkKICAgICAgfQogICAgfSwKICB9KQogIGNvbnN0IHJvd3M9cXVlcnkuZGF0YSA/PyBbXQogIGNvbnN0IGZpbHRlcmVkPXN0YXR1cz9yb3dzLmZpbHRlcihyb3c9PnJvdy5zdGF0dXM9PT1zdGF0dXMpOnJvd3MKICBjb25zdCBwYWdlcz1NYXRoLm1heCgxLE1hdGguY2VpbChmaWx0ZXJlZC5sZW5ndGgvc2l6ZSkpCiAgY29uc3QgcGFnZT1NYXRoLm1pbihyZXF1ZXN0ZWRQYWdlLHBhZ2VzKQogIGNvbnN0IG9mZnNldD0ocGFnZS0xKSpzaXplCiAgY29uc3QgdmlzaWJsZT1maWx0ZXJlZC5zbGljZShvZmZzZXQsb2Zmc2V0K3NpemUpCiAgY29uc3QgYW1vdW50cz1yb3dzLnJlZHVjZSgodG90YWxzLHJvdyk9Pih7CiAgICByZWNlaXZlZDp0b3RhbHMucmVjZWl2ZWQrTnVtYmVyKHJvdy52YWxvcl9wYWdvKSwKICAgIGR1ZTp0b3RhbHMuZHVlKyhyb3cuYWdlbmRhbWVudG9zLnN0YXR1cz09PSdjYW5jZWxhZG8nPzA6TnVtYmVyKHJvdy5zYWxkbykpLAogIH0pLHtyZWNlaXZlZDowLGR1ZTowfSkKCiAgcmV0dXJuIDxQYWdlIHRpdGxlPSJGaW5hbmNlaXJvIj4KICAgIDxoMSBjbGFzc05hbWU9ImhlYWRpbmciPkZpbmFuY2Vpcm88L2gxPgogICAgPGRpdiBjbGFzc05hbWU9ImZsZXggZmxleC13cmFwIGl0ZW1zLWVuZCBqdXN0aWZ5LWJldHdlZW4gZ2FwLTMiPgogICAgICA8ZGl2IGNsYXNzTmFtZT0ic3BhY2UteS0xIj4KICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtc20gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj5QZXLDrW9kbyBwZWxhIGRhdGEgZG8gYXRlbmRpbWVudG8gb3UgaW7DrWNpbyBkbyBjaWNsbzwvcD4KICAgICAgICA8Qm9va2luZ1BlcmlvZCBzdGFydD17c3RhcnR9IGVuZD17ZW5kfSBvbkNoYW5nZT17KGZyb20sdG8pPT57c2V0U3RhcnQoZnJvbSk7c2V0RW5kKHRvKTtzZXRQYWdlKDEpfX0vPgogICAgICA8L2Rpdj4KICAgICAgPGxhYmVsIGNsYXNzTmFtZT0ibGFiZWwiPlN0YXR1cyBkbyBwYWdhbWVudG8KICAgICAgICA8c2VsZWN0IGNsYXNzTmFtZT0iZmllbGQiIGFyaWEtbGFiZWw9IlN0YXR1cyBkbyBwYWdhbWVudG8iIHZhbHVlPXtzdGF0dXN9IG9uQ2hhbmdlPXtldmVudD0+e3NldFN0YXR1cyhldmVudC50YXJnZXQudmFsdWUgYXMgUGF5bWVudFN0YXR1c3wnJyk7c2V0UGFnZSgxKX19PgogICAgICAgICAgPG9wdGlvbiB2YWx1ZT0iIj5Ub2Rvczwvb3B0aW9uPgogICAgICAgICAge09iamVjdC5lbnRyaWVzKHBheW1lbnRTdGF0dXNMYWJlbHMpLm1hcCgoW2tleSxsYWJlbF0pPT48b3B0aW9uIGtleT17a2V5fSB2YWx1ZT17a2V5fT57bGFiZWx9PC9vcHRpb24+KX0KICAgICAgICA8L3NlbGVjdD4KICAgICAgPC9sYWJlbD4KICAgICAgPGxhYmVsIGNsYXNzTmFtZT0ibGFiZWwiPlBvciBww6FnaW5hCiAgICAgICAgPHNlbGVjdCBjbGFzc05hbWU9ImZpZWxkIiBhcmlhLWxhYmVsPSJDb2JyYW7Dp2FzIHBvciBww6FnaW5hIiB2YWx1ZT17c2l6ZX0gb25DaGFuZ2U9e2V2ZW50PT57c2V0U2l6ZShOdW1iZXIoZXZlbnQudGFyZ2V0LnZhbHVlKSk7c2V0UGFnZSgxKX19PgogICAgICAgICAge3BhZ2VTaXplcy5tYXAodmFsdWU9PjxvcHRpb24ga2V5PXt2YWx1ZX0gdmFsdWU9e3ZhbHVlfT57dmFsdWV9PC9vcHRpb24+KX0KICAgICAgICA8L3NlbGVjdD4KICAgICAgPC9sYWJlbD4KICAgIDwvZGl2PgogICAge3F1ZXJ5LmlzUGVuZGluZz88U2tlbGV0b24vPjpxdWVyeS5pc0Vycm9yPwogICAgICA8RW1wdHkgdGl0bGU9Ik7Do28gZm9pIHBvc3PDrXZlbCBjYXJyZWdhciBvIGZpbmFuY2Vpcm8iIHRleHQ9IkNvbmZpcmEgYSBjb25leMOjbyBlIHRlbnRlIG5vdmFtZW50ZS4iPjxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImJ0biIgb25DbGljaz17KCk9PnZvaWQgcXVlcnkucmVmZXRjaCgpfT5SZWNhcnJlZ2FyPC9idXR0b24+PC9FbXB0eT46CiAgICAgIDw+CiAgICAgICAgPHNlY3Rpb24gYXJpYS1sYWJlbD0iUmVzdW1vIGRvIHBlcsOtb2RvIiBjbGFzc05hbWU9ImdyaWQgZ2FwLTMgc206Z3JpZC1jb2xzLTIiPgogICAgICAgICAgPENhcmQgY2xhc3NOYW1lPSJjYXJkIj48aDIgY2xhc3NOYW1lPSJ0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+UmVjZWJpZG88L2gyPjxwIGNsYXNzTmFtZT0idGV4dC0yeGwgZm9udC1ib2xkIj57bW9uZXkoYW1vdW50cy5yZWNlaXZlZCl9PC9wPjwvQ2FyZD4KICAgICAgICAgIDxDYXJkIGNsYXNzTmFtZT0iY2FyZCI+PGgyIGNsYXNzTmFtZT0idGV4dC1zbSB0ZXh0LW11dGVkLWZvcmVncm91bmQiPkEgcmVjZWJlcjwvaDI+PHAgY2xhc3NOYW1lPSJ0ZXh0LTJ4bCBmb250LWJvbGQiPnttb25leShhbW91bnRzLmR1ZSl9PC9wPjwvQ2FyZD4KICAgICAgICA8L3NlY3Rpb24+CiAgICAgICAgeyF2aXNpYmxlLmxlbmd0aD88RW1wdHkgdGl0bGU9Ik5lbmh1bWEgY29icmFuw6dhIGVuY29udHJhZGEiIHRleHQ9IkFsdGVyZSBvIHBlcsOtb2RvIG91IG8gc3RhdHVzIHBhcmEgY29uc3VsdGFyIG91dHJvcyBwZWRpZG9zLiI+PExpbmsgY2xhc3NOYW1lPSJidG4gc2Vjb25kYXJ5IiB0bz0iL2FwcC9hZ2VuZGEiPkFicmlyIGFnZW5kYTwvTGluaz48L0VtcHR5PjoKICAgICAgICAgIDw+PGRpdiBjbGFzc05hbWU9ImNhcmQgb3ZlcmZsb3ctaGlkZGVuICFwLTAiPgogICAgICAgICAgICA8VGFibGUgYXJpYS1sYWJlbD0iQ29icmFuw6dhcyBlIHJlY2ViaW1lbnRvcyI+CiAgICAgICAgICAgICAgPFRhYmxlSGVhZGVyPjxUYWJsZVJvdz4KICAgICAgICAgICAgICAgIDxUYWJsZUhlYWQgc2NvcGU9ImNvbCI+Q2xpZW50ZTwvVGFibGVIZWFkPjxUYWJsZUhlYWQgc2NvcGU9ImNvbCI+QXRlbmRpbWVudG88L1RhYmxlSGVhZD48VGFibGVIZWFkIHNjb3BlPSJjb2wiPlRvdGFsPC9UYWJsZUhlYWQ+CiAgICAgICAgICAgICAgICA8VGFibGVIZWFkIHNjb3BlPSJjb2wiPlJlY2ViaWRvPC9UYWJsZUhlYWQ+PFRhYmxlSGVhZCBzY29wZT0iY29sIj5TYWxkbzwvVGFibGVIZWFkPjxUYWJsZUhlYWQgc2NvcGU9ImNvbCI+U3RhdHVzPC9UYWJsZUhlYWQ+PFRhYmxlSGVhZCBzY29wZT0iY29sIj5Bw6fDo288L1RhYmxlSGVhZD4KICAgICAgICAgICAgICA8L1RhYmxlUm93PjwvVGFibGVIZWFkZXI+CiAgICAgICAgICAgICAgPFRhYmxlQm9keT57dmlzaWJsZS5tYXAocm93PT48VGFibGVSb3cga2V5PXtyb3cuaWR9PgogICAgICAgICAgICAgICAgPFRhYmxlQ2VsbD48c3Ryb25nPntyb3cuYWdlbmRhbWVudG9zLmNsaWVudGV9PC9zdHJvbmc+e3Jvdy5hZ2VuZGFtZW50b3MucGxhY2FfdmVpY3VsbyAmJiA8cCBjbGFzc05hbWU9InRleHQteHMgdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj57cm93LmFnZW5kYW1lbnRvcy5wbGFjYV92ZWljdWxvfTwvcD59PC9UYWJsZUNlbGw+CiAgICAgICAgICAgICAgICA8VGFibGVDZWxsPjxzcGFuIGNsYXNzTmFtZT0id2hpdGVzcGFjZS1ub3dyYXAiPntkYXRlTGFiZWwocm93LmFnZW5kYW1lbnRvcy5pbmljaW8pfTwvc3Bhbj48cCBjbGFzc05hbWU9InRleHQteHMgdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj57cm93LmFnZW5kYW1lbnRvcy5wbGFub19pZD8nTWVuc2FsaWRhZGUnOnJvdy5hZ2VuZGFtZW50b3Muc2Vydmljb3Mubm9tZX08L3A+PC9UYWJsZUNlbGw+CiAgICAgICAgICAgICAgICA8VGFibGVDZWxsIGNsYXNzTmFtZT0id2hpdGVzcGFjZS1ub3dyYXAiPnttb25leShOdW1iZXIocm93LnRvdGFsKSl9PC9UYWJsZUNlbGw+CiAgICAgICAgICAgICAgICA8VGFibGVDZWxsIGNsYXNzTmFtZT0id2hpdGVzcGFjZS1ub3dyYXAiPnttb25leShOdW1iZXIocm93LnZhbG9yX3BhZ28pKX08L1RhYmxlQ2VsbD4KICAgICAgICAgICAgICAgIDxUYWJsZUNlbGwgY2xhc3NOYW1lPSJ3aGl0ZXNwYWNlLW5vd3JhcCI+e3Jvdy5hZ2VuZGFtZW50b3Muc3RhdHVzPT09J2NhbmNlbGFkbyc/J+KAlCc6bW9uZXkoTnVtYmVyKHJvdy5zYWxkbykpfTwvVGFibGVDZWxsPgogICAgICAgICAgICAgICAgPFRhYmxlQ2VsbD4KICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0yIj4KICAgICAgICAgICAgICAgICAgICA8QmFkZ2UgY2xhc3NOYW1lPXtjb2xvcnNbcm93LnN0YXR1c119PntwYXltZW50U3RhdHVzTGFiZWxzW3Jvdy5zdGF0dXNdfTwvQmFkZ2U+CiAgICAgICAgICAgICAgICAgICAge3Jvdy5zdGF0dXM9PT0ncGFnbycgJiYgcm93LnJlY2ViaW1lbnRvcy5sZW5ndGg+MCAmJgogICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LXNtIj57Wy4uLm5ldyBTZXQocm93LnJlY2ViaW1lbnRvcy5tYXAocGF5bWVudD0+cGF5bWVudE1ldGhvZHNbcGF5bWVudC5mb3JtYV0pKV0uam9pbignICsgJyl9PC9zcGFuPn0KICAgICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICAgIHtyb3cuYWdlbmRhbWVudG9zLnN0YXR1cz09PSdjYW5jZWxhZG8nICYmIDxwIGNsYXNzTmFtZT0idGV4dC14cyB0ZXh0LW11dGVkLWZvcmVncm91bmQiPlBlZGlkbyBjYW5jZWxhZG88L3A+fQogICAgICAgICAgICAgICAgPC9UYWJsZUNlbGw+CiAgICAgICAgICAgICAgICA8VGFibGVDZWxsPjxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImJ0biBzZWNvbmRhcnkgd2hpdGVzcGFjZS1ub3dyYXAiIG9uQ2xpY2s9eygpPT5zZXRTZWxlY3RlZChyb3cuYWdlbmRhbWVudG9faWQpfT57cm93LnN0YXR1cz09PSdwYWdvJyB8fCByb3cuYWdlbmRhbWVudG9zLnN0YXR1cz09PSdjYW5jZWxhZG8nPydWZXIgcmVjZWJpbWVudG9zJzonQWJyaXIgY29icmFuw6dhJ308L2J1dHRvbj48L1RhYmxlQ2VsbD4KICAgICAgICAgICAgICA8L1RhYmxlUm93Pil9PC9UYWJsZUJvZHk+CiAgICAgICAgICAgIDwvVGFibGU+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxuYXYgY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIGdhcC0zIiBhcmlhLWxhYmVsPSJQYWdpbmHDp8OjbyBkbyBGaW5hbmNlaXJvIj4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJ0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCIgYXJpYS1saXZlPSJwb2xpdGUiPntvZmZzZXQrMX3igJN7TWF0aC5taW4ob2Zmc2V0K3NpemUsZmlsdGVyZWQubGVuZ3RoKX0gZGUge2ZpbHRlcmVkLmxlbmd0aH0gwrcgUMOhZ2luYSB7cGFnZX0gZGUge3BhZ2VzfTwvcD4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggZ2FwLTIiPgogICAgICAgICAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImJ0biBzZWNvbmRhcnkiIGRpc2FibGVkPXtwYWdlPT09MX0gb25DbGljaz17KCk9PnNldFBhZ2UocGFnZS0xKX0+QW50ZXJpb3I8L2J1dHRvbj4KICAgICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidG4gc2Vjb25kYXJ5IiBkaXNhYmxlZD17cGFnZT09PXBhZ2VzfSBvbkNsaWNrPXsoKT0+c2V0UGFnZShwYWdlKzEpfT5QcsOzeGltYTwvYnV0dG9uPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDwvbmF2PjwvPn0KICAgICAgPC8+fQogICAge3NlbGVjdGVkICYmIDxQYXltZW50RHJhd2VyIGJvb2tpbmdJZD17c2VsZWN0ZWR9IGJ1c2luZXNzTmFtZT17YnVzaW5lc3NOYW1lfSBsb2dvVXJsPXtsb2dvVXJsfSBjbG9zZT17KCk9PnNldFNlbGVjdGVkKHVuZGVmaW5lZCl9Lz59CiAgPC9QYWdlPgp9Cg==
+import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { addDays, endOfMonth, format, parseISO, startOfMonth } from 'date-fns'
+import { Link } from 'react-router-dom'
+import { BookingPeriod } from '../components/BookingPeriod'
+import { Card } from '../components/ui/card'
+import { Badge } from '../components/ui/badge'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table'
+import { db, day, dateLabel, money, result } from '../data'
+import { chargeColumns, paymentMethods, paymentStatusLabels, type Charge, type Payment, type PaymentStatus } from '../payments'
+import { useSession } from '../session'
+import { Empty, Page, Skeleton } from '../ui'
+import { PaymentDrawer } from './PaymentDrawer'
+
+const colors:Record<PaymentStatus,string>={
+  pendente:'bg-destructive text-destructive-foreground hover:bg-destructive',
+  parcial:'bg-accent text-accent-foreground hover:bg-accent',
+  pago:'bg-green-200 text-green-950 hover:bg-green-200',
+}
+const pageSizes=[5,10,20,50]
+type FinanceCharge=Charge & {recebimentos:Pick<Payment,'forma'|'recebido_em'>[]}
+
+function lastReceiptTime(charge:FinanceCharge) {
+  return charge.recebimentos.reduce((latest,payment)=>Math.max(latest,Date.parse(payment.recebido_em)),Number.NEGATIVE_INFINITY)
+}
+
+export default function Finance({businessName,logoUrl}:{businessName:string;logoUrl?:string}) {
+  const id=useSession()!.user.id
+  const today=parseISO(day())
+  const [start,setStart]=useState(()=>format(startOfMonth(today),'yyyy-MM-dd'))
+  const [end,setEnd]=useState(()=>format(endOfMonth(today),'yyyy-MM-dd'))
+  const [status,setStatus]=useState<PaymentStatus|''>('')
+  const [size,setSize]=useState(5)
+  const [requestedPage,setPage]=useState(1)
+  const [selected,setSelected]=useState<string>()
+  const query=useQuery({
+    queryKey:[id,'financeiro','periodo',start,end],
+    queryFn:async({signal})=>{
+      const rows:FinanceCharge[]=[]
+      const next=format(addDays(parseISO(end),1),'yyyy-MM-dd')
+      const size=250
+      for(let offset=0;;offset+=size) {
+        const page=await result<FinanceCharge[]>(db.from('cobrancas').select(`${chargeColumns},recebimentos!recebimentos_user_id_cobranca_id_fkey(forma,recebido_em)`)
+          .gte('agendamentos.inicio',`${start}T00:00:00-03:00`).lt('agendamentos.inicio',`${next}T00:00:00-03:00`)
+          .order('id').range(offset,offset+size-1).abortSignal(signal))
+        rows.push(...page)
+        if(page.length<size) return rows.filter(row=>row.agendamentos.status!=='cancelado' || Number(row.valor_pago)>0)
+          .map(charge=>({charge,receivedAt:lastReceiptTime(charge)}))
+          .sort((a,b)=>b.receivedAt-a.receivedAt || Date.parse(b.charge.agendamentos.inicio)-Date.parse(a.charge.agendamentos.inicio))
+          .map(({charge})=>charge)
+      }
+    },
+  })
+  const rows=query.data ?? []
+  const filtered=status?rows.filter(row=>row.status===status):rows
+  const pages=Math.max(1,Math.ceil(filtered.length/size))
+  const page=Math.min(requestedPage,pages)
+  const offset=(page-1)*size
+  const visible=filtered.slice(offset,offset+size)
+  const amounts=rows.reduce((totals,row)=>({
+    received:totals.received+Number(row.valor_pago),
+    due:totals.due+(row.agendamentos.status==='cancelado'?0:Number(row.saldo)),
+  }),{received:0,due:0})
+
+  return <Page title="Financeiro">
+    <h1 className="heading">Financeiro</h1>
+    <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="space-y-1">
+        <p className="text-sm text-muted-foreground">Período pela data do atendimento ou início do ciclo</p>
+        <BookingPeriod start={start} end={end} onChange={(from,to)=>{setStart(from);setEnd(to);setPage(1)}}/>
+      </div>
+      <label className="label">Status do pagamento
+        <select className="field" aria-label="Status do pagamento" value={status} onChange={event=>{setStatus(event.target.value as PaymentStatus|'');setPage(1)}}>
+          <option value="">Todos</option>
+          {Object.entries(paymentStatusLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}
+        </select>
+      </label>
+      <label className="label">Por página
+        <select className="field" aria-label="Cobranças por página" value={size} onChange={event=>{setSize(Number(event.target.value));setPage(1)}}>
+          {pageSizes.map(value=><option key={value} value={value}>{value}</option>)}
+        </select>
+      </label>
+    </div>
+    {query.isPending?<Skeleton/>:query.isError?
+      <Empty title="Não foi possível carregar o financeiro" text="Confira a conexão e tente novamente."><button type="button" className="btn" onClick={()=>void query.refetch()}>Recarregar</button></Empty>:
+      <>
+        <section aria-label="Resumo do período" className="grid gap-3 sm:grid-cols-2">
+          <Card className="card"><h2 className="text-sm text-muted-foreground">Recebido</h2><p className="text-2xl font-bold">{money(amounts.received)}</p></Card>
+          <Card className="card"><h2 className="text-sm text-muted-foreground">A receber</h2><p className="text-2xl font-bold">{money(amounts.due)}</p></Card>
+        </section>
+        {!visible.length?<Empty title="Nenhuma cobrança encontrada" text="Altere o período ou o status para consultar outros pedidos."><Link className="btn secondary" to="/app/agenda">Abrir agenda</Link></Empty>:
+          <><div className="card overflow-hidden !p-0">
+            <Table aria-label="Cobranças e recebimentos">
+              <TableHeader><TableRow>
+                <TableHead scope="col">Cliente</TableHead><TableHead scope="col">Atendimento</TableHead><TableHead scope="col">Total</TableHead>
+                <TableHead scope="col">Recebido</TableHead><TableHead scope="col">Saldo</TableHead><TableHead scope="col">Status</TableHead><TableHead scope="col">Ação</TableHead>
+              </TableRow></TableHeader>
+              <TableBody>{visible.map(row=><TableRow key={row.id}>
+                <TableCell><strong>{row.agendamentos.cliente}</strong>{row.agendamentos.placa_veiculo && <p className="text-xs text-muted-foreground">{row.agendamentos.placa_veiculo}</p>}</TableCell>
+                <TableCell><span className="whitespace-nowrap">{dateLabel(row.agendamentos.inicio)}</span><p className="text-xs text-muted-foreground">{row.agendamentos.plano_id?'Mensalidade':row.agendamentos.servicos.nome}</p></TableCell>
+                <TableCell className="whitespace-nowrap">{money(Number(row.total))}</TableCell>
+                <TableCell className="whitespace-nowrap">{money(Number(row.valor_pago))}</TableCell>
+                <TableCell className="whitespace-nowrap">{row.agendamentos.status==='cancelado'?'—':money(Number(row.saldo))}</TableCell>
+                <TableCell>
+                  <div className="flex items-center gap-2">
+                    <Badge className={colors[row.status]}>{paymentStatusLabels[row.status]}</Badge>
+                    {row.status==='pago' && row.recebimentos.length>0 &&
+                      <span className="text-sm">{[...new Set(row.recebimentos.map(payment=>paymentMethods[payment.forma]))].join(' + ')}</span>}
+                  </div>
+                  {row.agendamentos.status==='cancelado' && <p className="text-xs text-muted-foreground">Pedido cancelado</p>}
+                </TableCell>
+                <TableCell><button type="button" className="btn secondary whitespace-nowrap" onClick={()=>setSelected(row.agendamento_id)}>{row.status==='pago' || row.agendamentos.status==='cancelado'?'Ver recebimentos':'Abrir cobrança'}</button></TableCell>
+              </TableRow>)}</TableBody>
+            </Table>
+          </div>
+          <nav className="flex flex-wrap items-center justify-between gap-3" aria-label="Paginação do Financeiro">
+            <p className="text-sm text-muted-foreground" aria-live="polite">{offset+1}–{Math.min(offset+size,filtered.length)} de {filtered.length} · Página {page} de {pages}</p>
+            <div className="flex gap-2">
+              <button type="button" className="btn secondary" disabled={page===1} onClick={()=>setPage(page-1)}>Anterior</button>
+              <button type="button" className="btn secondary" disabled={page===pages} onClick={()=>setPage(page+1)}>Próxima</button>
+            </div>
+          </nav></>}
+      </>}
+    {selected && <PaymentDrawer bookingId={selected} businessName={businessName} logoUrl={logoUrl} close={()=>setSelected(undefined)}/>}
+  </Page>
+}

@@ -1,1 +1,2 @@
-YWxsb3dCdWlsZHM6CiAgZXNidWlsZDogdHJ1ZQo=
+allowBuilds:
+  esbuild: true

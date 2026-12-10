@@ -1,1 +1,84 @@
-aW1wb3J0IHsgY3JlYXRlQ2xpZW50IH0gZnJvbSAnbnBtOkBzdXBhYmFzZS9zdXBhYmFzZS1qc0AyLjg5LjAnCmltcG9ydCB7IGNyZWF0ZUJvb2tpbmdSZWNlaXB0LCB0eXBlIEJvb2tpbmdSZWNlaXB0IH0gZnJvbSAnLi9yZWNlaXB0LnRzJwoKY29uc3QgY29ycz17CiAgJ0FjY2Vzcy1Db250cm9sLUFsbG93LU9yaWdpbic6JyonLAogICdBY2Nlc3MtQ29udHJvbC1BbGxvdy1IZWFkZXJzJzonYXV0aG9yaXphdGlvbiwgYXBpa2V5LCB4LWNsaWVudC1pbmZvLCBjb250ZW50LXR5cGUnLAogICdBY2Nlc3MtQ29udHJvbC1BbGxvdy1NZXRob2RzJzonUE9TVCwgT1BUSU9OUycsCn0KY29uc3QgcmVwbHk9KHN0YXR1czpzdHJpbmcpPT5SZXNwb25zZS5qc29uKHtzdGF0dXN9LHtoZWFkZXJzOmNvcnN9KQoKYXN5bmMgZnVuY3Rpb24gbG9hZExvZ28oYmFzZVVybDpzdHJpbmcsbG9nb1VybD86c3RyaW5nKSB7CiAgaWYoIWxvZ29VcmwpIHJldHVybgogIHRyeSB7CiAgICBjb25zdCB7cGF0aG5hbWV9PW5ldyBVUkwobG9nb1VybCkKICAgIGlmKCEvXlwvc3RvcmFnZVwvdjFcL29iamVjdFwvcHVibGljXC9sb2dvc1wvW2EtZjAtOS1dezM2fVwvW2EtZjAtOS1dezM2fVwuKHBuZ3xqcGVnfHdlYnApJC9pLnRlc3QocGF0aG5hbWUpKSByZXR1cm4KICAgIGNvbnN0IHJlc3BvbnNlPWF3YWl0IGZldGNoKG5ldyBVUkwocGF0aG5hbWUsYmFzZVVybCkse3JlZGlyZWN0OidlcnJvcicsc2lnbmFsOkFib3J0U2lnbmFsLnRpbWVvdXQoMzAwMCl9KQogICAgaWYoIXJlc3BvbnNlLm9rKSByZXR1cm4KICAgIGNvbnN0IGJ5dGVzPW5ldyBVaW50OEFycmF5KGF3YWl0IHJlc3BvbnNlLmFycmF5QnVmZmVyKCkpCiAgICBpZihieXRlcy5sZW5ndGg+MjA5NzE1MikgcmV0dXJuCiAgICBpZighcGF0aG5hbWUuZW5kc1dpdGgoJy53ZWJwJykpIHJldHVybiBieXRlcwoKICAgIGNvbnN0IHtkZWNvZGUsZ2V0V2VicEluZm99PWF3YWl0IGltcG9ydCgnbnBtOkBzdGFja3Nqcy90cy13ZWJwQDAuMS43JykKICAgIGNvbnN0IGluZm89Z2V0V2VicEluZm8oYnl0ZXMpCiAgICBpZighaW5mbyB8fCBpbmZvLmhhc0FuaW1hdGlvbiB8fCBpbmZvLndpZHRoKmluZm8uaGVpZ2h0PjEwNDg1NzYpIHJldHVybgogICAgY29uc3Qge3dpZHRoLGhlaWdodCxkYXRhfT1kZWNvZGUoYnl0ZXMpCiAgICBjb25zdCB7ZGVmYXVsdDp7UE5HfX09YXdhaXQgaW1wb3J0KCducG06cG5nanNANy4wLjAnKQogICAgY29uc3QgcG5nPW5ldyBQTkcoe3dpZHRoLGhlaWdodH0pCiAgICBwbmcuZGF0YS5zZXQoZGF0YSkKICAgIHJldHVybiBQTkcuc3luYy53cml0ZShwbmcpCiAgfSBjYXRjaCB7CiAgICByZXR1cm4gdW5kZWZpbmVkCiAgfQp9CgpEZW5vLnNlcnZlKGFzeW5jIHJlcXVlc3Q9PnsKICBpZihyZXF1ZXN0Lm1ldGhvZD09PSdPUFRJT05TJykgcmV0dXJuIG5ldyBSZXNwb25zZShudWxsLHtoZWFkZXJzOmNvcnN9KQogIGlmKHJlcXVlc3QubWV0aG9kIT09J1BPU1QnKSByZXR1cm4gbmV3IFJlc3BvbnNlKG51bGwse3N0YXR1czo0MDUsaGVhZGVyczpjb3JzfSkKICBjb25zdCBib2R5PWF3YWl0IHJlcXVlc3QuanNvbigpLmNhdGNoKCgpPT5udWxsKQogIGlmKHR5cGVvZiBib2R5Py5pZCE9PSdzdHJpbmcnIHx8ICEvXlthLWYwLTldezh9LVthLWYwLTldezR9LVthLWYwLTldezR9LVthLWYwLTldezR9LVthLWYwLTldezEyfSQvaS50ZXN0KGJvZHkuaWQpKSByZXR1cm4gcmVwbHkoJ3VuYXZhaWxhYmxlJykKICBjb25zdCB0b2tlbj1EZW5vLmVudi5nZXQoJ1dIQVRTQVBQX0FDQ0VTU19UT0tFTicpCiAgY29uc3QgcGhvbmVJZD1EZW5vLmVudi5nZXQoJ1dIQVRTQVBQX1BIT05FX05VTUJFUl9JRCcpCiAgY29uc3QgdGVtcGxhdGU9RGVuby5lbnYuZ2V0KCdXSEFUU0FQUF9SRUNFSVBUX1RFTVBMQVRFJykKICBjb25zdCBzbHVnPURlbm8uZW52LmdldCgnV0hBVFNBUFBfQk9PS0lOR19TTFVHJykKICBjb25zdCB2ZXJzaW9uPURlbm8uZW52LmdldCgnV0hBVFNBUFBfR1JBUEhfVkVSU0lPTicpCiAgaWYoIXRva2VuIHx8ICFwaG9uZUlkIHx8ICEvXlxkKyQvLnRlc3QocGhvbmVJZCkgfHwgIXRlbXBsYXRlIHx8ICFzbHVnIHx8ICF2ZXJzaW9uIHx8ICEvXnZcZCtcLlxkKyQvLnRlc3QodmVyc2lvbikpIHJldHVybiByZXBseSgndW5hdmFpbGFibGUnKQoKICBjb25zdCBiYXNlVXJsPURlbm8uZW52LmdldCgnU1VQQUJBU0VfVVJMJykhCiAgY29uc3QgZGI9Y3JlYXRlQ2xpZW50KGJhc2VVcmwsRGVuby5lbnYuZ2V0KCdTVVBBQkFTRV9TRVJWSUNFX1JPTEVfS0VZJykhLHsKICAgIGF1dGg6e3BlcnNpc3RTZXNzaW9uOmZhbHNlLGF1dG9SZWZyZXNoVG9rZW46ZmFsc2V9LAogIH0pCiAgdHJ5IHsKICAgIGNvbnN0IHtkYXRhLGVycm9yfT1hd2FpdCBkYi5ycGMoJ3Jlc2VydmFyX2VudmlvX2NvbXByb3ZhbnRlJyx7cF9pZDpib2R5LmlkLHBfc2x1ZzpzbHVnfSkKICAgIGlmKGVycm9yIHx8ICFkYXRhKSByZXR1cm4gcmVwbHkoJ3VuYXZhaWxhYmxlJykKICAgIGNvbnN0IHJlY2VpcHQ9ZGF0YSBhcyBCb29raW5nUmVjZWlwdCAmIHt0ZWxlZm9uZTpzdHJpbmd9CiAgICBjb25zdCB7ZGF0YTpidXNpbmVzc309YXdhaXQgZGIuZnJvbSgnbmVnb2Npb3MnKS5zZWxlY3QoJ2xvZ29fdXJsJykuZXEoJ3NsdWcnLHNsdWcpLm1heWJlU2luZ2xlKCkKICAgIGNvbnN0IGJ5dGVzPWF3YWl0IGNyZWF0ZUJvb2tpbmdSZWNlaXB0KHJlY2VpcHQsYXdhaXQgbG9hZExvZ28oYmFzZVVybCxidXNpbmVzcz8ubG9nb191cmwpKQogICAgY29uc3QgZmlsZW5hbWU9YGNvbXByb3ZhbnRlLSR7cmVjZWlwdC5pZC5zbGljZSgwLDgpfS5wZGZgCiAgICBjb25zdCBmaWxlPW5ldyBCbG9iKFtuZXcgVWludDhBcnJheShieXRlcyldLHt0eXBlOidhcHBsaWNhdGlvbi9wZGYnfSkKICAgIGNvbnN0IG1lZGlhPW5ldyBGb3JtRGF0YSgpCiAgICBtZWRpYS5zZXQoJ21lc3NhZ2luZ19wcm9kdWN0Jywnd2hhdHNhcHAnKQogICAgbWVkaWEuc2V0KCd0eXBlJywnYXBwbGljYXRpb24vcGRmJykKICAgIG1lZGlhLnNldCgnZmlsZScsZmlsZSxmaWxlbmFtZSkKICAgIGNvbnN0IHVybD1gaHR0cHM6Ly9ncmFwaC5mYWNlYm9vay5jb20vJHt2ZXJzaW9ufS8ke3Bob25lSWR9YAogICAgY29uc3QgaGVhZGVycz17QXV0aG9yaXphdGlvbjpgQmVhcmVyICR7dG9rZW59YH0KICAgIGNvbnN0IHVwbG9hZGVkPWF3YWl0IGZldGNoKGAke3VybH0vbWVkaWFgLHttZXRob2Q6J1BPU1QnLGhlYWRlcnMsYm9keTptZWRpYSxzaWduYWw6QWJvcnRTaWduYWwudGltZW91dCg3MDAwKX0pCiAgICBpZighdXBsb2FkZWQub2spIHJldHVybiByZXBseSgndW5hdmFpbGFibGUnKQogICAgY29uc3Qge2lkOm1lZGlhSWR9PWF3YWl0IHVwbG9hZGVkLmpzb24oKQogICAgaWYoIW1lZGlhSWQpIHJldHVybiByZXBseSgndW5hdmFpbGFibGUnKQogICAgY29uc3Qgc2VudD1hd2FpdCBmZXRjaChgJHt1cmx9L21lc3NhZ2VzYCx7CiAgICAgIG1ldGhvZDonUE9TVCcsaGVhZGVyczp7Li4uaGVhZGVycywnQ29udGVudC1UeXBlJzonYXBwbGljYXRpb24vanNvbid9LHNpZ25hbDpBYm9ydFNpZ25hbC50aW1lb3V0KDcwMDApLAogICAgICBib2R5OkpTT04uc3RyaW5naWZ5KHsKICAgICAgICBtZXNzYWdpbmdfcHJvZHVjdDond2hhdHNhcHAnLHRvOnJlY2VpcHQudGVsZWZvbmUsdHlwZTondGVtcGxhdGUnLAogICAgICAgIHRlbXBsYXRlOntuYW1lOnRlbXBsYXRlLGxhbmd1YWdlOntjb2RlOidwdF9CUid9LGNvbXBvbmVudHM6WwogICAgICAgICAge3R5cGU6J2hlYWRlcicscGFyYW1ldGVyczpbe3R5cGU6J2RvY3VtZW50Jyxkb2N1bWVudDp7aWQ6bWVkaWFJZCxmaWxlbmFtZX19XX0sCiAgICAgICAgXX0sCiAgICAgIH0pLAogICAgfSkKICAgIGlmKCFzZW50Lm9rIHx8ICEoYXdhaXQgc2VudC5qc29uKCkpLm1lc3NhZ2VzPy5bMF0/LmlkKSByZXR1cm4gcmVwbHkoJ3VuYXZhaWxhYmxlJykKICAgIGF3YWl0IGRiLmZyb20oJ2FnZW5kYW1lbnRvcycpLnVwZGF0ZSh7Y29tcHJvdmFudGVfd2hhdHNhcHBfZW52aWFkb19lbTpuZXcgRGF0ZSgpLnRvSVNPU3RyaW5nKCl9KS5lcSgnaWQnLHJlY2VpcHQuaWQpCiAgICByZXR1cm4gcmVwbHkoJ3N1Ym1pdHRlZCcpCiAgfSBjYXRjaCB7CiAgICByZXR1cm4gcmVwbHkoJ3VuYXZhaWxhYmxlJykKICB9Cn0pDQo=
+import { createClient } from 'npm:@supabase/supabase-js@2.89.0'
+import { createBookingReceipt, type BookingReceipt } from './receipt.ts'
+
+const cors={
+  'Access-Control-Allow-Origin':'*',
+  'Access-Control-Allow-Headers':'authorization, apikey, x-client-info, content-type',
+  'Access-Control-Allow-Methods':'POST, OPTIONS',
+}
+const reply=(status:string)=>Response.json({status},{headers:cors})
+
+async function loadLogo(baseUrl:string,logoUrl?:string) {
+  if(!logoUrl) return
+  try {
+    const {pathname}=new URL(logoUrl)
+    if(!/^\/storage\/v1\/object\/public\/logos\/[a-f0-9-]{36}\/[a-f0-9-]{36}\.(png|jpeg|webp)$/i.test(pathname)) return
+    const response=await fetch(new URL(pathname,baseUrl),{redirect:'error',signal:AbortSignal.timeout(3000)})
+    if(!response.ok) return
+    const bytes=new Uint8Array(await response.arrayBuffer())
+    if(bytes.length>2097152) return
+    if(!pathname.endsWith('.webp')) return bytes
+
+    const {decode,getWebpInfo}=await import('npm:@stacksjs/ts-webp@0.1.7')
+    const info=getWebpInfo(bytes)
+    if(!info || info.hasAnimation || info.width*info.height>1048576) return
+    const {width,height,data}=decode(bytes)
+    const {default:{PNG}}=await import('npm:pngjs@7.0.0')
+    const png=new PNG({width,height})
+    png.data.set(data)
+    return PNG.sync.write(png)
+  } catch {
+    return undefined
+  }
+}
+
+Deno.serve(async request=>{
+  if(request.method==='OPTIONS') return new Response(null,{headers:cors})
+  if(request.method!=='POST') return new Response(null,{status:405,headers:cors})
+  const body=await request.json().catch(()=>null)
+  if(typeof body?.id!=='string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(body.id)) return reply('unavailable')
+  const token=Deno.env.get('WHATSAPP_ACCESS_TOKEN')
+  const phoneId=Deno.env.get('WHATSAPP_PHONE_NUMBER_ID')
+  const template=Deno.env.get('WHATSAPP_RECEIPT_TEMPLATE')
+  const slug=Deno.env.get('WHATSAPP_BOOKING_SLUG')
+  const version=Deno.env.get('WHATSAPP_GRAPH_VERSION')
+  if(!token || !phoneId || !/^\d+$/.test(phoneId) || !template || !slug || !version || !/^v\d+\.\d+$/.test(version)) return reply('unavailable')
+
+  const baseUrl=Deno.env.get('SUPABASE_URL')!
+  const db=createClient(baseUrl,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{
+    auth:{persistSession:false,autoRefreshToken:false},
+  })
+  try {
+    const {data,error}=await db.rpc('reservar_envio_comprovante',{p_id:body.id,p_slug:slug})
+    if(error || !data) return reply('unavailable')
+    const receipt=data as BookingReceipt & {telefone:string}
+    const {data:business}=await db.from('negocios').select('logo_url').eq('slug',slug).maybeSingle()
+    const bytes=await createBookingReceipt(receipt,await loadLogo(baseUrl,business?.logo_url))
+    const filename=`comprovante-${receipt.id.slice(0,8)}.pdf`
+    const file=new Blob([new Uint8Array(bytes)],{type:'application/pdf'})
+    const media=new FormData()
+    media.set('messaging_product','whatsapp')
+    media.set('type','application/pdf')
+    media.set('file',file,filename)
+    const url=`https://graph.facebook.com/${version}/${phoneId}`
+    const headers={Authorization:`Bearer ${token}`}
+    const uploaded=await fetch(`${url}/media`,{method:'POST',headers,body:media,signal:AbortSignal.timeout(7000)})
+    if(!uploaded.ok) return reply('unavailable')
+    const {id:mediaId}=await uploaded.json()
+    if(!mediaId) return reply('unavailable')
+    const sent=await fetch(`${url}/messages`,{
+      method:'POST',headers:{...headers,'Content-Type':'application/json'},signal:AbortSignal.timeout(7000),
+      body:JSON.stringify({
+        messaging_product:'whatsapp',to:receipt.telefone,type:'template',
+        template:{name:template,language:{code:'pt_BR'},components:[
+          {type:'header',parameters:[{type:'document',document:{id:mediaId,filename}}]},
+        ]},
+      }),
+    })
+    if(!sent.ok || !(await sent.json()).messages?.[0]?.id) return reply('unavailable')
+    await db.from('agendamentos').update({comprovante_whatsapp_enviado_em:new Date().toISOString()}).eq('id',receipt.id)
+    return reply('submitted')
+  } catch {
+    return reply('unavailable')
+  }
+})

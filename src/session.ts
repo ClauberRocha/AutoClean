@@ -1,1 +1,12 @@
-aW1wb3J0IHsgY3JlYXRlQ29udGV4dCwgdXNlQ29udGV4dCB9IGZyb20gJ3JlYWN0JwppbXBvcnQgdHlwZSB7IFNlc3Npb24gfSBmcm9tICdAc3VwYWJhc2Uvc3VwYWJhc2UtanMnCmltcG9ydCB7IHVzZVF1ZXJ5IH0gZnJvbSAnQHRhbnN0YWNrL3JlYWN0LXF1ZXJ5JwppbXBvcnQgeyBkYiwgcmVzdWx0LCB0eXBlIEJ1c2luZXNzIH0gZnJvbSAnLi9kYXRhJwoKZXhwb3J0IGNvbnN0IFNlc3Npb25Db250ZXh0ID0gY3JlYXRlQ29udGV4dDxTZXNzaW9uIHwgbnVsbCB8IHVuZGVmaW5lZD4odW5kZWZpbmVkKQpleHBvcnQgY29uc3QgdXNlU2Vzc2lvbiA9ICgpID0+IHVzZUNvbnRleHQoU2Vzc2lvbkNvbnRleHQpCgpleHBvcnQgZnVuY3Rpb24gdXNlQnVzaW5lc3MoKSB7CiAgY29uc3QgaWQ9dXNlU2Vzc2lvbigpPy51c2VyLmlkCiAgcmV0dXJuIHVzZVF1ZXJ5KHtxdWVyeUtleTpbaWQsJ25lZ29jaW9zJ10sZW5hYmxlZDohIWlkLHF1ZXJ5Rm46KCk9PnJlc3VsdDxCdXNpbmVzc3xudWxsPihkYi5mcm9tKCduZWdvY2lvcycpLnNlbGVjdCgnKicpLmVxKCd1c2VyX2lkJyxpZCEpLm1heWJlU2luZ2xlKCkpfSkKfQo=
+import { createContext, useContext } from 'react'
+import type { Session } from '@supabase/supabase-js'
+import { useQuery } from '@tanstack/react-query'
+import { db, result, type Business } from './data'
+
+export const SessionContext = createContext<Session | null | undefined>(undefined)
+export const useSession = () => useContext(SessionContext)
+
+export function useBusiness() {
+  const id=useSession()?.user.id
+  return useQuery({queryKey:[id,'negocios'],enabled:!!id,queryFn:()=>result<Business|null>(db.from('negocios').select('*').eq('user_id',id!).maybeSingle())})
+}

@@ -1,1 +1,213 @@
-aW1wb3J0IHsgdXNlUmVmLCB1c2VTdGF0ZSB9IGZyb20gJ3JlYWN0JwppbXBvcnQgeyB1c2VRdWVyeSwgdXNlUXVlcnlDbGllbnQgfSBmcm9tICdAdGFuc3RhY2svcmVhY3QtcXVlcnknCmltcG9ydCB7IERvd25sb2FkLCBNZXNzYWdlQ2lyY2xlIH0gZnJvbSAnbHVjaWRlLXJlYWN0JwppbXBvcnQgeyB0b2FzdCB9IGZyb20gJ3Nvbm5lcicKaW1wb3J0IHsgU2hlZXQsIFNoZWV0Q29udGVudCwgU2hlZXREZXNjcmlwdGlvbiwgU2hlZXRUaXRsZSB9IGZyb20gJy4uL2NvbXBvbmVudHMvdWkvc2hlZXQnCmltcG9ydCB7IERpYWxvZywgRGlhbG9nQ29udGVudCwgRGlhbG9nRGVzY3JpcHRpb24sIERpYWxvZ1RpdGxlIH0gZnJvbSAnLi4vY29tcG9uZW50cy91aS9kaWFsb2cnCmltcG9ydCB7IE1vbmV5SW5wdXQgfSBmcm9tICcuLi9jb21wb25lbnRzL01vbmV5SW5wdXQnCmltcG9ydCB7IGRiLCBkYXksIGRhdGVMYWJlbCwgbW9uZXksIHJlc3VsdCwgd2hhdHNhcHAgfSBmcm9tICcuLi9kYXRhJwppbXBvcnQgeyBjaGFyZ2VLZXksIGNyZWRpdEluc3RhbGxtZW50TGltaXQsIGNyZWRpdFBheW1lbnRMYWJlbCwgbG9hZENoYXJnZSwgcGF5bWVudE1ldGhvZExhYmVsLCBwYXltZW50TWV0aG9kcywgcGF5bWVudFN0YXR1c0xhYmVscywgdHlwZSBDaGFyZ2UsIHR5cGUgUGF5bWVudCwgdHlwZSBQYXltZW50TWV0aG9kIH0gZnJvbSAnLi4vcGF5bWVudHMnCmltcG9ydCB7IGxvYWRSZWNlaXB0TG9nbyB9IGZyb20gJy4uL3JlY2VpcHRMb2dvJwppbXBvcnQgeyB1c2VTZXNzaW9uIH0gZnJvbSAnLi4vc2Vzc2lvbicKaW1wb3J0IHsgRW1wdHksIFNrZWxldG9uIH0gZnJvbSAnLi4vdWknCgpleHBvcnQgZnVuY3Rpb24gUGF5bWVudERyYXdlcih7Ym9va2luZ0lkLGJ1c2luZXNzTmFtZSxsb2dvVXJsLGNsb3NlfTp7Ym9va2luZ0lkOnN0cmluZztidXNpbmVzc05hbWU6c3RyaW5nO2xvZ29Vcmw/OnN0cmluZztjbG9zZTooKT0+dm9pZH0pIHsKICBjb25zdCB1c2VyPXVzZVNlc3Npb24oKSEudXNlci5pZAogIGNvbnN0IHF1ZXJ5PXVzZVF1ZXJ5KHtxdWVyeUtleTpjaGFyZ2VLZXkodXNlcixib29raW5nSWQpLHF1ZXJ5Rm46KCk9PmxvYWRDaGFyZ2UoYm9va2luZ0lkKX0pCiAgcmV0dXJuIDxTaGVldCBvcGVuIG9uT3BlbkNoYW5nZT17b3Blbj0+e2lmKCFvcGVuKSBjbG9zZSgpfX0+CiAgICA8U2hlZXRDb250ZW50IGNsYXNzTmFtZT0idy1mdWxsIG92ZXJmbG93LXktYXV0byBzbTptYXgtdy1sZyI+CiAgICAgIDxTaGVldFRpdGxlPlJlY2ViaW1lbnRvPC9TaGVldFRpdGxlPgogICAgICA8U2hlZXREZXNjcmlwdGlvbiBjbGFzc05hbWU9Im1iLTQiPkNvbmZpcmEgYSBjb2JyYW7Dp2EgZSByZWdpc3RyZSBvIHZhbG9yIHJlY2ViaWRvLjwvU2hlZXREZXNjcmlwdGlvbj4KICAgICAge3F1ZXJ5LmlzUGVuZGluZz88U2tlbGV0b24vPjpxdWVyeS5pc0Vycm9yPwogICAgICAgIDxFbXB0eSB0aXRsZT0iTsOjbyBmb2kgcG9zc8OtdmVsIGFicmlyIGEgY29icmFuw6dhIiB0ZXh0PSJDb25maXJhIGEgY29uZXjDo28gZSB0ZW50ZSBub3ZhbWVudGUuIj48YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidG4iIG9uQ2xpY2s9eygpPT52b2lkIHF1ZXJ5LnJlZmV0Y2goKX0+UmVjYXJyZWdhcjwvYnV0dG9uPjwvRW1wdHk+OgogICAgICAgIHF1ZXJ5LmRhdGE/PENoYXJnZUZvcm0ga2V5PXtxdWVyeS5kYXRhLnVwZGF0ZWRfYXR9IGNoYXJnZT17cXVlcnkuZGF0YX0gYnVzaW5lc3NOYW1lPXtidXNpbmVzc05hbWV9IGxvZ29Vcmw9e2xvZ29Vcmx9Lz46CiAgICAgICAgPEVtcHR5IHRpdGxlPSJDb2JyYW7Dp2EgaW5kaXNwb27DrXZlbCIgdGV4dD0iQSBjb2JyYW7Dp2EgYXBhcmVjZSBxdWFuZG8gbyBwZWRpZG8gY29tIHZhbG9yIMOpIGNvbmZpcm1hZG8uIi8+fQogICAgPC9TaGVldENvbnRlbnQ+CiAgPC9TaGVldD4KfQoKY29uc3QgY2VudHM9KHZhbHVlOm51bWJlcik9Pk1hdGgucm91bmQoTnVtYmVyKHZhbHVlKSoxMDApCmNvbnN0IGRpc3BsYXk9KHZhbHVlOm51bWJlcik9Pm1vbmV5KHZhbHVlLzEwMCkKCmZ1bmN0aW9uIGRvd25sb2FkUmVjZWlwdChmaWxlOkZpbGUpIHsKICBjb25zdCB1cmw9VVJMLmNyZWF0ZU9iamVjdFVSTChmaWxlKQogIGNvbnN0IGxpbms9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnYScpCiAgbGluay5ocmVmPXVybAogIGxpbmsuZG93bmxvYWQ9ZmlsZS5uYW1lCiAgbGluay5jbGljaygpCiAgc2V0VGltZW91dCgoKT0+VVJMLnJldm9rZU9iamVjdFVSTCh1cmwpLDEwMDApCn0KCmZ1bmN0aW9uIENoYXJnZUZvcm0oe2NoYXJnZSxidXNpbmVzc05hbWUsbG9nb1VybH06e2NoYXJnZTpDaGFyZ2U7YnVzaW5lc3NOYW1lOnN0cmluZztsb2dvVXJsPzpzdHJpbmd9KSB7CiAgY29uc3QgdXNlcj11c2VTZXNzaW9uKCkhLnVzZXIuaWQKICBjb25zdCBjYWNoZT11c2VRdWVyeUNsaWVudCgpCiAgY29uc3QgYm9va2luZz1jaGFyZ2UuYWdlbmRhbWVudG9zCiAgY29uc3QgW2ZlZSxzZXRGZWVdPXVzZVN0YXRlKGNlbnRzKGNoYXJnZS50YXhhKSkKICBjb25zdCBbZGlzY291bnQsc2V0RGlzY291bnRdPXVzZVN0YXRlKGNlbnRzKGNoYXJnZS5kZXNjb250bykpCiAgY29uc3QgW2Ftb3VudCxzZXRBbW91bnRdPXVzZVN0YXRlKGNlbnRzKGNoYXJnZS5zYWxkbykpCiAgY29uc3QgW21ldGhvZCxzZXRNZXRob2RdPXVzZVN0YXRlPFBheW1lbnRNZXRob2R8Jyc+KCcnKQogIGNvbnN0IFtpbnN0YWxsbWVudHMsc2V0SW5zdGFsbG1lbnRzXT11c2VTdGF0ZSgxKQogIGNvbnN0IFtzYXZpbmcsc2V0U2F2aW5nXT11c2VTdGF0ZShmYWxzZSkKICBjb25zdCBbZG93bmxvYWRpbmcsc2V0RG93bmxvYWRpbmddPXVzZVN0YXRlPHN0cmluZz4oKQogIGNvbnN0IFtyZWNlaXB0VG9TaGFyZSxzZXRSZWNlaXB0VG9TaGFyZV09dXNlU3RhdGU8RmlsZT4oKQogIGNvbnN0IGxhc3RPcGVyYXRpb249dXNlUmVmPHtrZXk6c3RyaW5nO2lkOnN0cmluZ30+KCkKICBjb25zdCBpdGVtcz11c2VRdWVyeSh7CiAgICBxdWVyeUtleTpbdXNlciwnZmluYW5jZWlybycsJ3JlY2ViaW1lbnRvcycsY2hhcmdlLmlkXSwKICAgIHF1ZXJ5Rm46KCk9PnJlc3VsdDxQYXltZW50W10+KGRiLmZyb20oJ3JlY2ViaW1lbnRvcycpLnNlbGVjdCgnaWQsdmFsb3IsZm9ybWEscGFyY2VsYXMsc2FsZG9fYXBvcyxyZWNlYmlkb19lbScpCiAgICAgIC5lcSgnY29icmFuY2FfaWQnLGNoYXJnZS5pZCkub3JkZXIoJ3JlY2ViaWRvX2VtJyx7YXNjZW5kaW5nOmZhbHNlfSkpLAogIH0pCiAgY29uc3QgYmFzZT1jZW50cyhjaGFyZ2UudmFsb3Jfc2VydmljbykKICBjb25zdCBwYWlkPWNlbnRzKGNoYXJnZS52YWxvcl9wYWdvKQogIGNvbnN0IHRvdGFsPWJhc2UrZmVlLWRpc2NvdW50CiAgY29uc3QgYmFsYW5jZT10b3RhbC1wYWlkCiAgY29uc3QgZWRpdGFibGU9Wydjb25maXJtYWRvJywnY29uY2x1aWRvJ10uaW5jbHVkZXMoYm9va2luZy5zdGF0dXMpCiAgY29uc3QgYWRqdXN0ZWQ9ZmVlIT09Y2VudHMoY2hhcmdlLnRheGEpIHx8IGRpc2NvdW50IT09Y2VudHMoY2hhcmdlLmRlc2NvbnRvKQogIGNvbnN0IGFkanVzdG1lbnRzVmFsaWQ9YmFsYW5jZT49MCAmJiBmZWU8PTk5OTk5OTk5OTkgJiYgZGlzY291bnQ8PTk5OTk5OTk5OTkKICBjb25zdCBjcmVkaXQ9bWV0aG9kPT09J2NyZWRpdG8nCiAgY29uc3QgbGltaXQ9Y3JlZGl0SW5zdGFsbG1lbnRMaW1pdChhbW91bnQpCiAgY29uc3QgaW5zdGFsbG1lbnRzVmFsaWQ9IWNyZWRpdCB8fCAoaW5zdGFsbG1lbnRzPj0xICYmIGluc3RhbGxtZW50czw9bGltaXQpCiAgY29uc3QgcGF5YWJsZT1lZGl0YWJsZSAmJiBhZGp1c3RtZW50c1ZhbGlkICYmIGFtb3VudD4wICYmIGFtb3VudDw9YmFsYW5jZSAmJiAhIW1ldGhvZCAmJiBpbnN0YWxsbWVudHNWYWxpZAoKICBmdW5jdGlvbiB1cGRhdGVBbW91bnQodmFsdWU6bnVtYmVyKSB7CiAgICBzZXRBbW91bnQodmFsdWUpCiAgICBzZXRJbnN0YWxsbWVudHMoY3VycmVudD0+TWF0aC5taW4oY3VycmVudCxjcmVkaXRJbnN0YWxsbWVudExpbWl0KHZhbHVlKSkpCiAgfQoKICBhc3luYyBmdW5jdGlvbiBzYXZlKHJlZ2lzdGVyUGF5bWVudDpib29sZWFuKSB7CiAgICBpZihzYXZpbmcgfHwgIWVkaXRhYmxlIHx8ICFhZGp1c3RtZW50c1ZhbGlkIHx8IChyZWdpc3RlclBheW1lbnQgJiYgIXBheWFibGUpKSByZXR1cm4KICAgIHNldFNhdmluZyh0cnVlKQogICAgY29uc3Qga2V5PUpTT04uc3RyaW5naWZ5KFtmZWUsZGlzY291bnQsYW1vdW50LG1ldGhvZCxjcmVkaXQ/aW5zdGFsbG1lbnRzOm51bGxdKQogICAgaWYocmVnaXN0ZXJQYXltZW50ICYmIGxhc3RPcGVyYXRpb24uY3VycmVudD8ua2V5IT09a2V5KSBsYXN0T3BlcmF0aW9uLmN1cnJlbnQ9e2tleSxpZDpjcnlwdG8ucmFuZG9tVVVJRCgpfQogICAgdHJ5IHsKICAgICAgYXdhaXQgcmVzdWx0KGRiLnJwYygnYXR1YWxpemFyX3JlY2ViaW1lbnRvJyx7CiAgICAgICAgcF9jb2JyYW5jYTpjaGFyZ2UuaWQscF92ZXJzYW86Y2hhcmdlLnVwZGF0ZWRfYXQscF90YXhhOmZlZS8xMDAscF9kZXNjb250bzpkaXNjb3VudC8xMDAsCiAgICAgICAgcF92YWxvcjpyZWdpc3RlclBheW1lbnQ/YW1vdW50LzEwMDpudWxsLHBfZm9ybWE6cmVnaXN0ZXJQYXltZW50P21ldGhvZDpudWxsLAogICAgICAgIHBfb3BlcmFjYW86cmVnaXN0ZXJQYXltZW50P2xhc3RPcGVyYXRpb24uY3VycmVudCEuaWQ6bnVsbCwKICAgICAgICBwX3BhcmNlbGFzOnJlZ2lzdGVyUGF5bWVudCAmJiBjcmVkaXQ/aW5zdGFsbG1lbnRzOm51bGwsCiAgICAgIH0pKQogICAgICBsYXN0T3BlcmF0aW9uLmN1cnJlbnQ9dW5kZWZpbmVkCiAgICAgIGF3YWl0IFByb21pc2UuYWxsKFtjYWNoZS5pbnZhbGlkYXRlUXVlcmllcyh7cXVlcnlLZXk6W3VzZXIsJ2ZpbmFuY2Vpcm8nXX0pLGNhY2hlLmludmFsaWRhdGVRdWVyaWVzKHtxdWVyeUtleTpbdXNlciwnYWdlbmRhJ119KV0pCiAgICAgIHRvYXN0LnN1Y2Nlc3MocmVnaXN0ZXJQYXltZW50PydSZWNlYmltZW50byByZWdpc3RyYWRvLic6J0FqdXN0ZXMgZGEgY29icmFuw6dhIHNhbHZvcy4nKQogICAgfSBjYXRjaChlcnJvcikgewogICAgICBpZigoZXJyb3IgYXMge2NvZGU/OnN0cmluZ30pLmNvZGU9PT0nNDAwMDEnKSB7CiAgICAgICAgYXdhaXQgY2FjaGUuaW52YWxpZGF0ZVF1ZXJpZXMoe3F1ZXJ5S2V5Olt1c2VyLCdmaW5hbmNlaXJvJ119KQogICAgICAgIHRvYXN0LmVycm9yKCdBIGNvYnJhbsOnYSBmb2kgYXR1YWxpemFkYSBlbSBvdXRyYSB0ZWxhLiBSZXZpc2Ugb3MgdmFsb3JlcyBhbnRlcyBkZSBjb250aW51YXIuJykKICAgICAgfSBlbHNlIHRvYXN0LmVycm9yKCdOw6NvIGZvaSBwb3Nzw612ZWwgc2FsdmFyLiBDb25maXJhIG9zIHZhbG9yZXMgb3UgdGVudGUgbm92YW1lbnRlLicpCiAgICB9IGZpbmFsbHkge3NldFNhdmluZyhmYWxzZSl9CiAgfQoKICBhc3luYyBmdW5jdGlvbiBwcmVwYXJlUmVjZWlwdChwYXltZW50OlBheW1lbnQsZm9yV2hhdHNBcHA9ZmFsc2UpIHsKICAgIHNldERvd25sb2FkaW5nKHBheW1lbnQuaWQpCiAgICB0cnkgewogICAgICBjb25zdCB7Y3JlYXRlUGF5bWVudFJlY2VpcHR9PWF3YWl0IGltcG9ydCgnLi4vcGF5bWVudFJlY2VpcHQnKQogICAgICBjb25zdCBieXRlcz1hd2FpdCBjcmVhdGVQYXltZW50UmVjZWlwdChidXNpbmVzc05hbWUsY2hhcmdlLHBheW1lbnQsYXdhaXQgbG9hZFJlY2VpcHRMb2dvKGxvZ29VcmwpKQogICAgICBjb25zdCBkYXRlPWRheShuZXcgRGF0ZShwYXltZW50LnJlY2ViaWRvX2VtKSkuc3BsaXQoJy0nKS5yZXZlcnNlKCkuam9pbignLScpCiAgICAgIGNvbnN0IGZpcnN0TmFtZT1ib29raW5nLmNsaWVudGUudHJpbSgpLnNwbGl0KC9ccysvKVswXS5yZXBsYWNlKC9bXlxwe0x9XHB7TX1ccHtOfSctXS9ndSwnJykuc2xpY2UoMCw4MCkKICAgICAgY29uc3QgZmlsZT1uZXcgRmlsZShbbmV3IFVpbnQ4QXJyYXkoYnl0ZXMpXSxgcGFnYW1lbnRvLSR7ZGF0ZX0tJHtmaXJzdE5hbWUgfHwgJ2NsaWVudGUnfS5wZGZgLHt0eXBlOidhcHBsaWNhdGlvbi9wZGYnfSkKICAgICAgaWYoZm9yV2hhdHNBcHApIHNldFJlY2VpcHRUb1NoYXJlKGZpbGUpCiAgICAgIGVsc2UgZG93bmxvYWRSZWNlaXB0KGZpbGUpCiAgICB9IGNhdGNoIHsKICAgICAgdG9hc3QuZXJyb3IoJ07Do28gZm9pIHBvc3PDrXZlbCBnZXJhciBvIGNvbXByb3ZhbnRlIGRlIHBhZ2FtZW50by4nKQogICAgfSBmaW5hbGx5IHtzZXREb3dubG9hZGluZyh1bmRlZmluZWQpfQogIH0KCiAgY29uc3QgY2FuU2hhcmVSZWNlaXB0PXJlY2VpcHRUb1NoYXJlICYmIHR5cGVvZiBuYXZpZ2F0b3Iuc2hhcmU9PT0nZnVuY3Rpb24nICYmIG5hdmlnYXRvci5jYW5TaGFyZT8uKHtmaWxlczpbcmVjZWlwdFRvU2hhcmVdfSkKCiAgYXN5bmMgZnVuY3Rpb24gc2hhcmVSZWNlaXB0KGZpbGU6RmlsZSkgewogICAgdHJ5IHsKICAgICAgYXdhaXQgbmF2aWdhdG9yLnNoYXJlKHtmaWxlczpbZmlsZV19KQogICAgICBzZXRSZWNlaXB0VG9TaGFyZSh1bmRlZmluZWQpCiAgICB9IGNhdGNoKGVycm9yKSB7CiAgICAgIGlmKCEoZXJyb3IgaW5zdGFuY2VvZiBET01FeGNlcHRpb24gJiYgZXJyb3IubmFtZT09PSdBYm9ydEVycm9yJykpIHsKICAgICAgICB0b2FzdC5lcnJvcignVXNlIEJhaXhhciBQREYgZSBhYnJpciBjb252ZXJzYSBwYXJhIGFuZXhhciBvIGNvbXByb3ZhbnRlIG5vIFdoYXRzQXBwLicpCiAgICAgIH0KICAgIH0KICB9CgogIHJldHVybiA8ZGl2IGNsYXNzTmFtZT0ic3BhY2UteS01Ij4KICAgIDxzZWN0aW9uIGNsYXNzTmFtZT0ic3BhY2UteS0yIHJvdW5kZWQteGwgYmctbXV0ZWQgcC00Ij4KICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggZmxleC13cmFwIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gZ2FwLTIiPjxoMz57Ym9va2luZy5jbGllbnRlfTwvaDM+PHN0cm9uZyBjbGFzc05hbWU9e2B0ZXh0LXNtICR7Y2hhcmdlLnN0YXR1cz09PSdwZW5kZW50ZSc/J3RleHQtZGVzdHJ1Y3RpdmUnOicnfWB9PntwYXltZW50U3RhdHVzTGFiZWxzW2NoYXJnZS5zdGF0dXNdfTwvc3Ryb25nPjwvZGl2PgogICAgICA8cCBjbGFzc05hbWU9InRleHQtc20iPntib29raW5nLnBsYW5vX2lkPydNZW5zYWxpZGFkZSDCtyAnOicnfXtib29raW5nLnNlcnZpY29zLm5vbWV9PC9wPgogICAgICA8cCBjbGFzc05hbWU9InRleHQtc20gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj57ZGF0ZUxhYmVsKGJvb2tpbmcuaW5pY2lvKX17Ym9va2luZy5wbGFjYV92ZWljdWxvP2AgwrcgJHtib29raW5nLnBsYWNhX3ZlaWN1bG99YDonJ308L3A+CiAgICAgIHshZWRpdGFibGUgJiYgPHAgY2xhc3NOYW1lPSJ0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+RXN0ZSBwZWRpZG8gZm9pIGNhbmNlbGFkby4gT3MgcmVjZWJpbWVudG9zIGrDoSByZWdpc3RyYWRvcyBjb250aW51YW0gZGlzcG9uw612ZWlzLjwvcD59CiAgICA8L3NlY3Rpb24+CiAgICA8c2VjdGlvbiBjbGFzc05hbWU9InNwYWNlLXktMyI+CiAgICAgIDxoMz5WYWxvciBkYSBjb2JyYW7Dp2E8L2gzPgogICAgICB7ZWRpdGFibGUgJiYgPGRpdiBjbGFzc05hbWU9ImdyaWQgZ2FwLTMgc206Z3JpZC1jb2xzLTIiPgogICAgICAgIHtib29raW5nLnJldGlyYWRhX2Rldm9sdWNhbyAmJiA8TW9uZXlJbnB1dCBsYWJlbD0iVGF4YSBkZSByZXRpcmFkYSBlIGRldm9sdcOnw6NvIiB2YWx1ZT17ZmVlfSBvbkNoYW5nZT17c2V0RmVlfSBkaXNhYmxlZD17c2F2aW5nfS8+fQogICAgICAgIDxNb25leUlucHV0IGxhYmVsPSJEZXNjb250byIgdmFsdWU9e2Rpc2NvdW50fSBvbkNoYW5nZT17c2V0RGlzY291bnR9IGRpc2FibGVkPXtzYXZpbmd9Lz4KICAgICAgPC9kaXY+fQogICAgICA8ZGwgY2xhc3NOYW1lPSJncmlkIGdyaWQtY29scy1bMWZyX2F1dG9dIGdhcC0yIHRleHQtc20iPgogICAgICAgIDxkdD57Ym9va2luZy5wbGFub19pZD8nVmFsb3IgZGEgbWVuc2FsaWRhZGUnOidWYWxvciBkbyBzZXJ2acOnbyd9PC9kdD48ZGQ+e2Rpc3BsYXkoYmFzZSl9PC9kZD4KICAgICAgICB7ISFmZWUgJiYgPD48ZHQ+VGF4YSBkZSByZXRpcmFkYSBlIGRldm9sdcOnw6NvPC9kdD48ZGQ+e2Rpc3BsYXkoZmVlKX08L2RkPjwvPn0KICAgICAgICB7ISFkaXNjb3VudCAmJiA8PjxkdD5EZXNjb250bzwvZHQ+PGRkPuKIkiB7ZGlzcGxheShkaXNjb3VudCl9PC9kZD48Lz59CiAgICAgICAgPGR0PlRvdGFsPC9kdD48ZGQgY2xhc3NOYW1lPSJmb250LXNlbWlib2xkIj57ZGlzcGxheSh0b3RhbCl9PC9kZD4KICAgICAgICA8ZHQ+SsOhIHJlY2ViaWRvPC9kdD48ZGQ+e2Rpc3BsYXkocGFpZCl9PC9kZD4KICAgICAgICA8ZHQgY2xhc3NOYW1lPSJmb250LXNlbWlib2xkIj5TYWxkbyBhIHJlY2ViZXI8L2R0PjxkZCBjbGFzc05hbWU9ImZvbnQtYm9sZCI+e2Rpc3BsYXkoYmFsYW5jZSl9PC9kZD4KICAgICAgPC9kbD4KICAgICAgeyFhZGp1c3RtZW50c1ZhbGlkICYmIDxwIHJvbGU9ImFsZXJ0IiBjbGFzc05hbWU9InRleHQtc20gdGV4dC1kZXN0cnVjdGl2ZSI+Q29uZmlyYSBvcyBhanVzdGVzLiBPIHRvdGFsIGRldmUgY29icmlyIG8gdmFsb3IgasOhIHJlY2ViaWRvLjwvcD59CiAgICAgIHtlZGl0YWJsZSAmJiBhZGp1c3RlZCAmJiA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidG4gc2Vjb25kYXJ5IiBkaXNhYmxlZD17c2F2aW5nIHx8ICFhZGp1c3RtZW50c1ZhbGlkfSBvbkNsaWNrPXsoKT0+dm9pZCBzYXZlKGZhbHNlKX0+U2FsdmFyIGFqdXN0ZXM8L2J1dHRvbj59CiAgICA8L3NlY3Rpb24+CiAgICB7ZWRpdGFibGUgJiYgYmFsYW5jZT4wICYmIDxmb3JtIGNsYXNzTmFtZT0ic3BhY2UteS0zIGJvcmRlci10IGJvcmRlci1ib3JkZXIgcHQtNCIgb25TdWJtaXQ9e2V2ZW50PT57ZXZlbnQucHJldmVudERlZmF1bHQoKTt2b2lkIHNhdmUodHJ1ZSl9fT4KICAgICAgPGgzPlJlZ2lzdHJhciBwYWdhbWVudG88L2gzPgogICAgICA8TW9uZXlJbnB1dCBsYWJlbD0iVmFsb3IgcmVjZWJpZG8iIHZhbHVlPXthbW91bnR9IG9uQ2hhbmdlPXt1cGRhdGVBbW91bnR9IGRpc2FibGVkPXtzYXZpbmd9Lz4KICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT0iYnRuIHNlY29uZGFyeSIgZGlzYWJsZWQ9e3NhdmluZyB8fCBhbW91bnQ9PT1iYWxhbmNlfSBvbkNsaWNrPXsoKT0+dXBkYXRlQW1vdW50KGJhbGFuY2UpfT5Vc2FyIHNhbGRvIHRvdGFsPC9idXR0b24+CiAgICAgIDxsYWJlbCBjbGFzc05hbWU9ImxhYmVsIj5Gb3JtYSBkZSBwYWdhbWVudG8KICAgICAgICA8c2VsZWN0IGFyaWEtbGFiZWw9IkZvcm1hIGRlIHBhZ2FtZW50byIgY2xhc3NOYW1lPSJmaWVsZCIgdmFsdWU9e21ldGhvZH0gcmVxdWlyZWQgZGlzYWJsZWQ9e3NhdmluZ30gb25DaGFuZ2U9e2V2ZW50PT5zZXRNZXRob2QoZXZlbnQudGFyZ2V0LnZhbHVlIGFzIFBheW1lbnRNZXRob2R8JycpfT4KICAgICAgICAgIDxvcHRpb24gdmFsdWU9IiI+U2VsZWNpb25lPC9vcHRpb24+CiAgICAgICAgICB7T2JqZWN0LmVudHJpZXMocGF5bWVudE1ldGhvZHMpLmZpbHRlcigoW2tleV0pPT5rZXkhPT0nY2FydGFvJykubWFwKChba2V5LGxhYmVsXSk9PjxvcHRpb24gdmFsdWU9e2tleX0ga2V5PXtrZXl9PntsYWJlbH08L29wdGlvbj4pfQogICAgICAgIDwvc2VsZWN0PgogICAgICA8L2xhYmVsPgogICAgICB7Y3JlZGl0ICYmIDxkaXYgY2xhc3NOYW1lPSJzcGFjZS15LTIiPgogICAgICAgIDxsYWJlbCBjbGFzc05hbWU9ImxhYmVsIj5Ow7ptZXJvIGRlIHBhcmNlbGFzCiAgICAgICAgICA8c2VsZWN0IGFyaWEtbGFiZWw9Ik7Dum1lcm8gZGUgcGFyY2VsYXMiIGNsYXNzTmFtZT0iZmllbGQiIHZhbHVlPXtpbnN0YWxsbWVudHN9CiAgICAgICAgICAgIG9uQ2hhbmdlPXtldmVudD0+c2V0SW5zdGFsbG1lbnRzKE51bWJlcihldmVudC50YXJnZXQudmFsdWUpKX0gZGlzYWJsZWQ9e3NhdmluZyB8fCBhbW91bnQ8PTB9PgogICAgICAgICAgICB7QXJyYXkuZnJvbSh7bGVuZ3RoOmxpbWl0fSwoXyxpbmRleCk9PmluZGV4KzEpLm1hcChjb3VudD0+PG9wdGlvbiBrZXk9e2NvdW50fSB2YWx1ZT17Y291bnR9Pntjb3VudD09PTE/JzF4IMOgIHZpc3RhJzpgJHtjb3VudH14YH08L29wdGlvbj4pfQogICAgICAgICAgPC9zZWxlY3Q+CiAgICAgICAgPC9sYWJlbD4KICAgICAgICB7YW1vdW50PjAgJiYgPHAgY2xhc3NOYW1lPSJyb3VuZGVkLXhsIGJnLW11dGVkIHAtMyB0ZXh0LXNtIiBhcmlhLWxpdmU9InBvbGl0ZSI+CiAgICAgICAgICA8c3Ryb25nPkZvcm1hIGRlIHBhZ2FtZW50bzwvc3Ryb25nPiB7Y3JlZGl0UGF5bWVudExhYmVsKGFtb3VudCxpbnN0YWxsbWVudHMpfQogICAgICAgIDwvcD59CiAgICAgIDwvZGl2Pn0KICAgICAge2Ftb3VudD5iYWxhbmNlICYmIDxwIHJvbGU9ImFsZXJ0IiBjbGFzc05hbWU9InRleHQtc20gdGV4dC1kZXN0cnVjdGl2ZSI+TyB2YWxvciByZWNlYmlkbyBuw6NvIHBvZGUgdWx0cmFwYXNzYXIgbyBzYWxkby48L3A+fQogICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBmbGV4LXdyYXAgZ2FwLTIiPgogICAgICAgIDxidXR0b24gdHlwZT0ic3VibWl0IiBjbGFzc05hbWU9ImJ0biIgZGlzYWJsZWQ9e3NhdmluZyB8fCAhcGF5YWJsZX0+Q29uZmlybWFyIHJlY2ViaW1lbnRvPC9idXR0b24+CiAgICAgICAge2FkanVzdGVkID8gPHAgY2xhc3NOYW1lPSJ0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+U2FsdmUgb3MgYWp1c3RlcyBhbnRlcyBkZSBzb2xpY2l0YXIgcGFnYW1lbnRvLjwvcD4gOgogICAgICAgICAgPGEgY2xhc3NOYW1lPSJidG4gc2Vjb25kYXJ5IiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciBub3JlZmVycmVyIgogICAgICAgICAgICBocmVmPXt3aGF0c2FwcChib29raW5nLnRlbGVmb25lLGBPbMOhLCAke2Jvb2tpbmcuY2xpZW50ZX0hIE8gc2FsZG8gYSBwYWdhciBkZSAke2Jvb2tpbmcucGxhbm9faWQ/J3N1YSBtZW5zYWxpZGFkZSc6J3NldSBhdGVuZGltZW50byd9IMOpICR7bW9uZXkoTnVtYmVyKGNoYXJnZS5zYWxkbykpfS4gUG9kZW1vcyBjb21iaW5hciBvIHBhZ2FtZW50byBwb3IgYXF1aT9gKX0+U29saWNpdGFyIHBhZ2FtZW50byBwZWxvIFdoYXRzQXBwPC9hPn0KICAgICAgPC9kaXY+CiAgICA8L2Zvcm0+fQogICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJzcGFjZS15LTMgYm9yZGVyLXQgYm9yZGVyLWJvcmRlciBwdC00Ij4KICAgICAgPGgzPkNvbXByb3ZhbnRlcyBkZSBwYWdhbWVudG88L2gzPgogICAgICB7aXRlbXMuaXNQZW5kaW5nPzxTa2VsZXRvbi8+Oml0ZW1zLmlzRXJyb3I/PGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT0iYnRuIHNlY29uZGFyeSIgb25DbGljaz17KCk9PnZvaWQgaXRlbXMucmVmZXRjaCgpfT5SZWNhcnJlZ2FyIGNvbXByb3ZhbnRlczwvYnV0dG9uPjoKICAgICAgICAhaXRlbXMuZGF0YS5sZW5ndGg/PHAgY2xhc3NOYW1lPSJ0ZXh0LXNtIHRleHQtbXV0ZWQtZm9yZWdyb3VuZCI+TmVuaHVtIHBhZ2FtZW50byByZWdpc3RyYWRvLjwvcD46CiAgICAgICAgPHVsIGNsYXNzTmFtZT0iZGl2aWRlLXkgZGl2aWRlLWJvcmRlciI+e2l0ZW1zLmRhdGEubWFwKHBheW1lbnQ9PjxsaSBjbGFzc05hbWU9ImZsZXggZmxleC13cmFwIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWJldHdlZW4gZ2FwLTIgcHktMiIga2V5PXtwYXltZW50LmlkfT4KICAgICAgICAgIDxkaXY+PHN0cm9uZz57bW9uZXkoTnVtYmVyKHBheW1lbnQudmFsb3IpKX0gwrcge3BheW1lbnRNZXRob2RMYWJlbChwYXltZW50KX08L3N0cm9uZz48cCBjbGFzc05hbWU9InRleHQtc20gdGV4dC1tdXRlZC1mb3JlZ3JvdW5kIj57ZGF0ZUxhYmVsKHBheW1lbnQucmVjZWJpZG9fZW0pfTwvcD48L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBnYXAtMiI+CiAgICAgICAgICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImJ0biBzZWNvbmRhcnkiIGRpc2FibGVkPXshIWRvd25sb2FkaW5nfSBvbkNsaWNrPXsoKT0+dm9pZCBwcmVwYXJlUmVjZWlwdChwYXltZW50KX0+PERvd25sb2FkIHNpemU9ezE2fSBhcmlhLWhpZGRlbi8+QmFpeGFyIFBERjwvYnV0dG9uPgogICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJidG4gIWJnLWdyZWVuLTIwMCAhdGV4dC1ncmVlbi05NTAiIGRpc2FibGVkPXshIWRvd25sb2FkaW5nfQogICAgICAgICAgICAgIG9uQ2xpY2s9eygpPT52b2lkIHByZXBhcmVSZWNlaXB0KHBheW1lbnQsdHJ1ZSl9PgogICAgICAgICAgICAgIDxNZXNzYWdlQ2lyY2xlIHNpemU9ezE2fSBhcmlhLWhpZGRlbi8+RW52aWFyIHZpYSBXaGF0c0FwcAogICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvbGk+KX08L3VsPn0KICAgIDwvc2VjdGlvbj4KICAgIHtyZWNlaXB0VG9TaGFyZSAmJiA8RGlhbG9nIG9wZW4gb25PcGVuQ2hhbmdlPXtvcGVuPT57aWYoIW9wZW4pIHNldFJlY2VpcHRUb1NoYXJlKHVuZGVmaW5lZCl9fT4KICAgICAgPERpYWxvZ0NvbnRlbnQgY2xhc3NOYW1lPSJ3LVtjYWxjKDEwMCUtMnJlbSldIG1heC13LW1kIHJvdW5kZWQtMnhsIj4KICAgICAgICA8RGlhbG9nVGl0bGU+RW52aWFyIGNvbXByb3ZhbnRlIHBlbG8gV2hhdHNBcHA8L0RpYWxvZ1RpdGxlPgogICAgICAgIDxEaWFsb2dEZXNjcmlwdGlvbj4KICAgICAgICAgIHtjYW5TaGFyZVJlY2VpcHQKICAgICAgICAgICAgPyBgQW8gY29tcGFydGlsaGFyIG8gUERGLCBlc2NvbGhhIFdoYXRzQXBwIGUgc2VsZWNpb25lICR7Ym9va2luZy5jbGllbnRlfSAoJHtib29raW5nLnRlbGVmb25lfSkuYAogICAgICAgICAgICA6ICdCYWl4ZSBvIFBERiBlIGFicmEgYSBjb252ZXJzYSBkbyBjbGllbnRlLiBObyBXaGF0c0FwcCwgdXNlIGEgb3DDp8OjbyBkZSBhbmV4YXIgdW0gZG9jdW1lbnRvIHBhcmEgZW52aWFyIG8gY29tcHJvdmFudGUuJ30KICAgICAgICA8L0RpYWxvZ0Rlc2NyaXB0aW9uPgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGZsZXgtd3JhcCBnYXAtMiI+CiAgICAgICAgICB7Y2FuU2hhcmVSZWNlaXB0ICYmIDxidXR0b24gdHlwZT0iYnV0dG9uIiBjbGFzc05hbWU9ImJ0biAhYmctZ3JlZW4tMjAwICF0ZXh0LWdyZWVuLTk1MCIgb25DbGljaz17KCk9PnZvaWQgc2hhcmVSZWNlaXB0KHJlY2VpcHRUb1NoYXJlKX0+Q29tcGFydGlsaGFyIFBERjwvYnV0dG9uPn0KICAgICAgICAgIDxhIGNsYXNzTmFtZT0iYnRuIHNlY29uZGFyeSIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIgbm9yZWZlcnJlciIgb25DbGljaz17KCk9PmRvd25sb2FkUmVjZWlwdChyZWNlaXB0VG9TaGFyZSl9CiAgICAgICAgICAgIGhyZWY9e3doYXRzYXBwKGJvb2tpbmcudGVsZWZvbmUsYE9sw6EsICR7Ym9va2luZy5jbGllbnRlfSEgU2VndWUgbyBjb21wcm92YW50ZSBkbyBzZXUgcGFnYW1lbnRvIG5hICR7YnVzaW5lc3NOYW1lfS4gT2JyaWdhZG8gcGVsYSBwcmVmZXLDqm5jaWEhYCl9PgogICAgICAgICAgICBCYWl4YXIgUERGIGUgYWJyaXIgY29udmVyc2EKICAgICAgICAgIDwvYT4KICAgICAgICA8L2Rpdj4KICAgICAgPC9EaWFsb2dDb250ZW50PgogICAgPC9EaWFsb2c+fQogIDwvZGl2Pgp9Cg==
+import { useRef, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Download, MessageCircle } from 'lucide-react'
+import { toast } from 'sonner'
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from '../components/ui/sheet'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
+import { MoneyInput } from '../components/MoneyInput'
+import { db, day, dateLabel, money, result, whatsapp } from '../data'
+import { chargeKey, creditInstallmentLimit, creditPaymentLabel, loadCharge, paymentMethodLabel, paymentMethods, paymentStatusLabels, type Charge, type Payment, type PaymentMethod } from '../payments'
+import { loadReceiptLogo } from '../receiptLogo'
+import { useSession } from '../session'
+import { Empty, Skeleton } from '../ui'
+
+export function PaymentDrawer({bookingId,businessName,logoUrl,close}:{bookingId:string;businessName:string;logoUrl?:string;close:()=>void}) {
+  const user=useSession()!.user.id
+  const query=useQuery({queryKey:chargeKey(user,bookingId),queryFn:()=>loadCharge(bookingId)})
+  return <Sheet open onOpenChange={open=>{if(!open) close()}}>
+    <SheetContent className="w-full overflow-y-auto sm:max-w-lg">
+      <SheetTitle>Recebimento</SheetTitle>
+      <SheetDescription className="mb-4">Confira a cobrança e registre o valor recebido.</SheetDescription>
+      {query.isPending?<Skeleton/>:query.isError?
+        <Empty title="Não foi possível abrir a cobrança" text="Confira a conexão e tente novamente."><button type="button" className="btn" onClick={()=>void query.refetch()}>Recarregar</button></Empty>:
+        query.data?<ChargeForm key={query.data.updated_at} charge={query.data} businessName={businessName} logoUrl={logoUrl}/>:
+        <Empty title="Cobrança indisponível" text="A cobrança aparece quando o pedido com valor é confirmado."/>}
+    </SheetContent>
+  </Sheet>
+}
+
+const cents=(value:number)=>Math.round(Number(value)*100)
+const display=(value:number)=>money(value/100)
+
+function downloadReceipt(file:File) {
+  const url=URL.createObjectURL(file)
+  const link=document.createElement('a')
+  link.href=url
+  link.download=file.name
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+
+function ChargeForm({charge,businessName,logoUrl}:{charge:Charge;businessName:string;logoUrl?:string}) {
+  const user=useSession()!.user.id
+  const cache=useQueryClient()
+  const booking=charge.agendamentos
+  const [fee,setFee]=useState(cents(charge.taxa))
+  const [discount,setDiscount]=useState(cents(charge.desconto))
+  const [amount,setAmount]=useState(cents(charge.saldo))
+  const [method,setMethod]=useState<PaymentMethod|''>('')
+  const [installments,setInstallments]=useState(1)
+  const [saving,setSaving]=useState(false)
+  const [downloading,setDownloading]=useState<string>()
+  const [receiptToShare,setReceiptToShare]=useState<File>()
+  const lastOperation=useRef<{key:string;id:string}>()
+  const items=useQuery({
+    queryKey:[user,'financeiro','recebimentos',charge.id],
+    queryFn:()=>result<Payment[]>(db.from('recebimentos').select('id,valor,forma,parcelas,saldo_apos,recebido_em')
+      .eq('cobranca_id',charge.id).order('recebido_em',{ascending:false})),
+  })
+  const base=cents(charge.valor_servico)
+  const paid=cents(charge.valor_pago)
+  const total=base+fee-discount
+  const balance=total-paid
+  const editable=['confirmado','concluido'].includes(booking.status)
+  const adjusted=fee!==cents(charge.taxa) || discount!==cents(charge.desconto)
+  const adjustmentsValid=balance>=0 && fee<=9999999999 && discount<=9999999999
+  const credit=method==='credito'
+  const limit=creditInstallmentLimit(amount)
+  const installmentsValid=!credit || (installments>=1 && installments<=limit)
+  const payable=editable && adjustmentsValid && amount>0 && amount<=balance && !!method && installmentsValid
+
+  function updateAmount(value:number) {
+    setAmount(value)
+    setInstallments(current=>Math.min(current,creditInstallmentLimit(value)))
+  }
+
+  async function save(registerPayment:boolean) {
+    if(saving || !editable || !adjustmentsValid || (registerPayment && !payable)) return
+    setSaving(true)
+    const key=JSON.stringify([fee,discount,amount,method,credit?installments:null])
+    if(registerPayment && lastOperation.current?.key!==key) lastOperation.current={key,id:crypto.randomUUID()}
+    try {
+      await result(db.rpc('atualizar_recebimento',{
+        p_cobranca:charge.id,p_versao:charge.updated_at,p_taxa:fee/100,p_desconto:discount/100,
+        p_valor:registerPayment?amount/100:null,p_forma:registerPayment?method:null,
+        p_operacao:registerPayment?lastOperation.current!.id:null,
+        p_parcelas:registerPayment && credit?installments:null,
+      }))
+      lastOperation.current=undefined
+      await Promise.all([cache.invalidateQueries({queryKey:[user,'financeiro']}),cache.invalidateQueries({queryKey:[user,'agenda']})])
+      toast.success(registerPayment?'Recebimento registrado.':'Ajustes da cobrança salvos.')
+    } catch(error) {
+      if((error as {code?:string}).code==='40001') {
+        await cache.invalidateQueries({queryKey:[user,'financeiro']})
+        toast.error('A cobrança foi atualizada em outra tela. Revise os valores antes de continuar.')
+      } else toast.error('Não foi possível salvar. Confira os valores ou tente novamente.')
+    } finally {setSaving(false)}
+  }
+
+  async function prepareReceipt(payment:Payment,forWhatsApp=false) {
+    setDownloading(payment.id)
+    try {
+      const {createPaymentReceipt}=await import('../paymentReceipt')
+      const bytes=await createPaymentReceipt(businessName,charge,payment,await loadReceiptLogo(logoUrl))
+      const date=day(new Date(payment.recebido_em)).split('-').reverse().join('-')
+      const firstName=booking.cliente.trim().split(/\s+/)[0].replace(/[^\p{L}\p{M}\p{N}'-]/gu,'').slice(0,80)
+      const file=new File([new Uint8Array(bytes)],`pagamento-${date}-${firstName || 'cliente'}.pdf`,{type:'application/pdf'})
+      if(forWhatsApp) setReceiptToShare(file)
+      else downloadReceipt(file)
+    } catch {
+      toast.error('Não foi possível gerar o comprovante de pagamento.')
+    } finally {setDownloading(undefined)}
+  }
+
+  const canShareReceipt=receiptToShare && typeof navigator.share==='function' && navigator.canShare?.({files:[receiptToShare]})
+
+  async function shareReceipt(file:File) {
+    try {
+      await navigator.share({files:[file]})
+      setReceiptToShare(undefined)
+    } catch(error) {
+      if(!(error instanceof DOMException && error.name==='AbortError')) {
+        toast.error('Use Baixar PDF e abrir conversa para anexar o comprovante no WhatsApp.')
+      }
+    }
+  }
+
+  return <div className="space-y-5">
+    <section className="space-y-2 rounded-xl bg-muted p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2"><h3>{booking.cliente}</h3><strong className={`text-sm ${charge.status==='pendente'?'text-destructive':''}`}>{paymentStatusLabels[charge.status]}</strong></div>
+      <p className="text-sm">{booking.plano_id?'Mensalidade · ':''}{booking.servicos.nome}</p>
+      <p className="text-sm text-muted-foreground">{dateLabel(booking.inicio)}{booking.placa_veiculo?` · ${booking.placa_veiculo}`:''}</p>
+      {!editable && <p className="text-sm text-muted-foreground">Este pedido foi cancelado. Os recebimentos já registrados continuam disponíveis.</p>}
+    </section>
+    <section className="space-y-3">
+      <h3>Valor da cobrança</h3>
+      {editable && <div className="grid gap-3 sm:grid-cols-2">
+        {booking.retirada_devolucao && <MoneyInput label="Taxa de retirada e devolução" value={fee} onChange={setFee} disabled={saving}/>}
+        <MoneyInput label="Desconto" value={discount} onChange={setDiscount} disabled={saving}/>
+      </div>}
+      <dl className="grid grid-cols-[1fr_auto] gap-2 text-sm">
+        <dt>{booking.plano_id?'Valor da mensalidade':'Valor do serviço'}</dt><dd>{display(base)}</dd>
+        {!!fee && <><dt>Taxa de retirada e devolução</dt><dd>{display(fee)}</dd></>}
+        {!!discount && <><dt>Desconto</dt><dd>− {display(discount)}</dd></>}
+        <dt>Total</dt><dd className="font-semibold">{display(total)}</dd>
+        <dt>Já recebido</dt><dd>{display(paid)}</dd>
+        <dt className="font-semibold">Saldo a receber</dt><dd className="font-bold">{display(balance)}</dd>
+      </dl>
+      {!adjustmentsValid && <p role="alert" className="text-sm text-destructive">Confira os ajustes. O total deve cobrir o valor já recebido.</p>}
+      {editable && adjusted && <button type="button" className="btn secondary" disabled={saving || !adjustmentsValid} onClick={()=>void save(false)}>Salvar ajustes</button>}
+    </section>
+    {editable && balance>0 && <form className="space-y-3 border-t border-border pt-4" onSubmit={event=>{event.preventDefault();void save(true)}}>
+      <h3>Registrar pagamento</h3>
+      <MoneyInput label="Valor recebido" value={amount} onChange={updateAmount} disabled={saving}/>
+      <button type="button" className="btn secondary" disabled={saving || amount===balance} onClick={()=>updateAmount(balance)}>Usar saldo total</button>
+      <label className="label">Forma de pagamento
+        <select aria-label="Forma de pagamento" className="field" value={method} required disabled={saving} onChange={event=>setMethod(event.target.value as PaymentMethod|'')}>
+          <option value="">Selecione</option>
+          {Object.entries(paymentMethods).filter(([key])=>key!=='cartao').map(([key,label])=><option value={key} key={key}>{label}</option>)}
+        </select>
+      </label>
+      {credit && <div className="space-y-2">
+        <label className="label">Número de parcelas
+          <select aria-label="Número de parcelas" className="field" value={installments}
+            onChange={event=>setInstallments(Number(event.target.value))} disabled={saving || amount<=0}>
+            {Array.from({length:limit},(_,index)=>index+1).map(count=><option key={count} value={count}>{count===1?'1x à vista':`${count}x`}</option>)}
+          </select>
+        </label>
+        {amount>0 && <p className="rounded-xl bg-muted p-3 text-sm" aria-live="polite">
+          <strong>Forma de pagamento</strong> {creditPaymentLabel(amount,installments)}
+        </p>}
+      </div>}
+      {amount>balance && <p role="alert" className="text-sm text-destructive">O valor recebido não pode ultrapassar o saldo.</p>}
+      <div className="flex flex-wrap gap-2">
+        <button type="submit" className="btn" disabled={saving || !payable}>Confirmar recebimento</button>
+        {adjusted ? <p className="text-sm text-muted-foreground">Salve os ajustes antes de solicitar pagamento.</p> :
+          <a className="btn secondary" target="_blank" rel="noopener noreferrer"
+            href={whatsapp(booking.telefone,`Olá, ${booking.cliente}! O saldo a pagar de ${booking.plano_id?'sua mensalidade':'seu atendimento'} é ${money(Number(charge.saldo))}. Podemos combinar o pagamento por aqui?`)}>Solicitar pagamento pelo WhatsApp</a>}
+      </div>
+    </form>}
+    <section className="space-y-3 border-t border-border pt-4">
+      <h3>Comprovantes de pagamento</h3>
+      {items.isPending?<Skeleton/>:items.isError?<button type="button" className="btn secondary" onClick={()=>void items.refetch()}>Recarregar comprovantes</button>:
+        !items.data.length?<p className="text-sm text-muted-foreground">Nenhum pagamento registrado.</p>:
+        <ul className="divide-y divide-border">{items.data.map(payment=><li className="flex flex-wrap items-center justify-between gap-2 py-2" key={payment.id}>
+          <div><strong>{money(Number(payment.valor))} · {paymentMethodLabel(payment)}</strong><p className="text-sm text-muted-foreground">{dateLabel(payment.recebido_em)}</p></div>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn secondary" disabled={!!downloading} onClick={()=>void prepareReceipt(payment)}><Download size={16} aria-hidden/>Baixar PDF</button>
+            <button type="button" className="btn !bg-green-200 !text-green-950" disabled={!!downloading}
+              onClick={()=>void prepareReceipt(payment,true)}>
+              <MessageCircle size={16} aria-hidden/>Enviar via WhatsApp
+            </button>
+          </div>
+        </li>)}</ul>}
+    </section>
+    {receiptToShare && <Dialog open onOpenChange={open=>{if(!open) setReceiptToShare(undefined)}}>
+      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl">
+        <DialogTitle>Enviar comprovante pelo WhatsApp</DialogTitle>
+        <DialogDescription>
+          {canShareReceipt
+            ? `Ao compartilhar o PDF, escolha WhatsApp e selecione ${booking.cliente} (${booking.telefone}).`
+            : 'Baixe o PDF e abra a conversa do cliente. No WhatsApp, use a opção de anexar um documento para enviar o comprovante.'}
+        </DialogDescription>
+        <div className="flex flex-wrap gap-2">
+          {canShareReceipt && <button type="button" className="btn !bg-green-200 !text-green-950" onClick={()=>void shareReceipt(receiptToShare)}>Compartilhar PDF</button>}
+          <a className="btn secondary" target="_blank" rel="noopener noreferrer" onClick={()=>downloadReceipt(receiptToShare)}
+            href={whatsapp(booking.telefone,`Olá, ${booking.cliente}! Segue o comprovante do seu pagamento na ${businessName}. Obrigado pela preferência!`)}>
+            Baixar PDF e abrir conversa
+          </a>
+        </div>
+      </DialogContent>
+    </Dialog>}
+  </div>
+}

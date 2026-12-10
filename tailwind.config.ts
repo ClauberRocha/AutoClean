@@ -1,1 +1,14 @@
-aW1wb3J0IHR5cGUgeyBDb25maWcgfSBmcm9tICd0YWlsd2luZGNzcycKCmNvbnN0IHRva2VucyA9IFsnYmFja2dyb3VuZCcsICdmb3JlZ3JvdW5kJywgJ2NhcmQnLCAnY2FyZC1mb3JlZ3JvdW5kJywgJ211dGVkJywgJ211dGVkLWZvcmVncm91bmQnLCAnYWNjZW50JywgJ2FjY2VudC1mb3JlZ3JvdW5kJywgJ2JvcmRlcicsICdyaW5nJywgJ2Rlc3RydWN0aXZlJywgJ2Rlc3RydWN0aXZlLWZvcmVncm91bmQnLCAncHJpbWFyeScsICdwcmltYXJ5LWZvcmVncm91bmQnLCAnaW5wdXQnLCAnc2Vjb25kYXJ5JywgJ3NlY29uZGFyeS1mb3JlZ3JvdW5kJywgJ3BvcG92ZXInLCAncG9wb3Zlci1mb3JlZ3JvdW5kJ10KCmV4cG9ydCBkZWZhdWx0IHsKICBkYXJrTW9kZTogJ2NsYXNzJywKICBjb250ZW50OiBbJy4vaW5kZXguaHRtbCcsICcuL3NyYy8qKi8qLnt0cyx0c3h9J10sCiAgdGhlbWU6IHsKICAgIGV4dGVuZDogewogICAgICBjb2xvcnM6IE9iamVjdC5mcm9tRW50cmllcyh0b2tlbnMubWFwKHRva2VuID0+IFt0b2tlbiwgYGhzbCh2YXIoLS0ke3Rva2VufSkgLyA8YWxwaGEtdmFsdWU+KWBdKSksCiAgICAgIGZvbnRGYW1pbHk6IHsgc2FuczogWydJbnRlcicsICdzeXN0ZW0tdWknLCAnc2Fucy1zZXJpZiddIH0sCiAgICB9LAogIH0sCn0gc2F0aXNmaWVzIENvbmZpZwo=
+import type { Config } from 'tailwindcss'
+
+const tokens = ['background', 'foreground', 'card', 'card-foreground', 'muted', 'muted-foreground', 'accent', 'accent-foreground', 'border', 'ring', 'destructive', 'destructive-foreground', 'primary', 'primary-foreground', 'input', 'secondary', 'secondary-foreground', 'popover', 'popover-foreground']
+
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: Object.fromEntries(tokens.map(token => [token, `hsl(var(--${token}) / <alpha-value>)`])),
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+    },
+  },
+} satisfies Config

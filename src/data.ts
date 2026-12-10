@@ -1,1 +1,54 @@
-aW1wb3J0IHsgY3JlYXRlQ2xpZW50IH0gZnJvbSAnQHN1cGFiYXNlL3N1cGFiYXNlLWpzJwoKZXhwb3J0IGNvbnN0IGRiID0gY3JlYXRlQ2xpZW50KGltcG9ydC5tZXRhLmVudi5WSVRFX1NVUEFCQVNFX1VSTCwgaW1wb3J0Lm1ldGEuZW52LlZJVEVfU1VQQUJBU0VfUFVCTElTSEFCTEVfS0VZKQpleHBvcnQgY29uc3QgZGlnaXRzID0gKHZhbHVlOiBzdHJpbmcpID0+IHZhbHVlLnJlcGxhY2UoL1xEL2csICcnKQpleHBvcnQgZnVuY3Rpb24gZm9ybWF0QnJhemlsaWFuUGhvbmUodmFsdWU6c3RyaW5nKSB7CiAgY29uc3QgbnVtYmVycz1kaWdpdHModmFsdWUpCiAgY29uc3QgaGFzQ291bnRyeUNvZGU9dmFsdWUudHJpbVN0YXJ0KCkuc3RhcnRzV2l0aCgnKzU1JykgfHwKICAgICghdmFsdWUudHJpbVN0YXJ0KCkuc3RhcnRzV2l0aCgnKCcpICYmIC9eNTVcZHsxMCwxMX0kLy50ZXN0KG51bWJlcnMpKQogIGNvbnN0IHBob25lPShoYXNDb3VudHJ5Q29kZSA/IG51bWJlcnMuc2xpY2UoMikgOiBudW1iZXJzKS5zbGljZSgwLDExKQogIGlmICghcGhvbmUpIHJldHVybiAnJwogIGlmIChwaG9uZS5sZW5ndGg8PTIpIHJldHVybiBgKCR7cGhvbmV9YAogIGNvbnN0IGFyZWE9cGhvbmUuc2xpY2UoMCwyKQogIGNvbnN0IG51bWJlcj1waG9uZS5zbGljZSgyKQogIGNvbnN0IHNwbGl0PXBob25lLmxlbmd0aD09PTExID8gNSA6IDQKICByZXR1cm4gYCgke2FyZWF9KSAke251bWJlci5zbGljZSgwLHNwbGl0KX0ke251bWJlci5sZW5ndGg+c3BsaXQgPyBgLSR7bnVtYmVyLnNsaWNlKHNwbGl0KX1gIDogJyd9YAp9CmV4cG9ydCBjb25zdCBtb25leSA9ICh2YWx1ZTogbnVtYmVyKSA9PiBuZXcgSW50bC5OdW1iZXJGb3JtYXQoJ3B0LUJSJywgeyBzdHlsZTogJ2N1cnJlbmN5JywgY3VycmVuY3k6ICdCUkwnIH0pLmZvcm1hdCh2YWx1ZSkKY29uc3QgaG91ck51bWJlciA9IG5ldyBJbnRsLk51bWJlckZvcm1hdCgncHQtQlInLCB7IG1heGltdW1GcmFjdGlvbkRpZ2l0czogMyB9KQpleHBvcnQgY29uc3QgaG91cnMgPSAobWludXRlczogbnVtYmVyKSA9PiBob3VyTnVtYmVyLmZvcm1hdChtaW51dGVzIC8gNjApCmV4cG9ydCBjb25zdCBtYXhTZXJ2aWNlSG91cnMgPSA0NApleHBvcnQgY29uc3QgZGF0ZUxhYmVsID0gKHZhbHVlOiBzdHJpbmcpID0+IG5ldyBJbnRsLkRhdGVUaW1lRm9ybWF0KCdwdC1CUicsIHsgdGltZVpvbmU6ICdBbWVyaWNhL0ZvcnRhbGV6YScsIGRhdGVTdHlsZTogJ3Nob3J0JywgdGltZVN0eWxlOiAnc2hvcnQnIH0pLmZvcm1hdChuZXcgRGF0ZSh2YWx1ZSkpCmV4cG9ydCBjb25zdCBkYXkgPSAodmFsdWUgPSBuZXcgRGF0ZSgpKSA9PiBuZXcgSW50bC5EYXRlVGltZUZvcm1hdCgnc3YtU0UnLCB7IHRpbWVab25lOiAnQW1lcmljYS9Gb3J0YWxlemEnIH0pLmZvcm1hdCh2YWx1ZSkKZXhwb3J0IGNvbnN0IGJvb2tpbmdUaW1lID0gKHZhbHVlOiBzdHJpbmcpID0+IG5ldyBJbnRsLkRhdGVUaW1lRm9ybWF0KCdwdC1CUicsIHsgdGltZVpvbmU6J0FtZXJpY2EvRm9ydGFsZXphJywgaG91cjonMi1kaWdpdCcsIG1pbnV0ZTonMi1kaWdpdCcgfSkuZm9ybWF0KG5ldyBEYXRlKHZhbHVlKSkKZXhwb3J0IGNvbnN0IHNsdWdpZnkgPSAodmFsdWU6IHN0cmluZykgPT4gdmFsdWUubm9ybWFsaXplKCdORkQnKS5yZXBsYWNlKC9bXHUwMzAwLVx1MDM2Zl0vZywgJycpLnRvTG93ZXJDYXNlKCkucmVwbGFjZSgvW15hLXowLTldKy9nLCAnLScpLnJlcGxhY2UoL14tfC0kL2csICcnKS5zbGljZSgwLCA1MCkKCmV4cG9ydCBmdW5jdGlvbiB3aGF0c2FwcChudW1iZXI6IHN0cmluZywgbWVzc2FnZTogc3RyaW5nKSB7CiAgY29uc3QgcGhvbmUgPSBkaWdpdHMobnVtYmVyKQogIHJldHVybiBgaHR0cHM6Ly93YS5tZS8ke3Bob25lLmxlbmd0aCA8PSAxMSA/ICc1NScgKyBwaG9uZSA6IHBob25lfT90ZXh0PSR7ZW5jb2RlVVJJQ29tcG9uZW50KG1lc3NhZ2UpfWAKfQoKZXhwb3J0IGNvbnN0IGJvb2tpbmdTdGF0dXNMYWJlbHM6UmVjb3JkPHN0cmluZyxzdHJpbmc+PXtwZW5kZW50ZTonUGVuZGVudGUnLGNvbmZpcm1hZG86J0NvbmZpcm1hZG8nLGNvbmNsdWlkbzonQ29uY2x1w61kbycsY2FuY2VsYWRvOidDYW5jZWxhZG8nfQoKZXhwb3J0IGZ1bmN0aW9uIGNvbmZpcm1hdGlvbkxpbmsocm93OkJvb2tpbmcsYnVzaW5lc3NOYW1lPzpzdHJpbmcpIHsKICBjb25zdCBsb2dpc3RpY3M9cm93LnJldGlyYWRhX2Rldm9sdWNhbyA/IGAgQSByZXRpcmFkYSBlc3TDoSBwcmV2aXN0YSBwYXJhICR7ZGF0ZUxhYmVsKHJvdy5yZXNlcnZhX2luaWNpbyl9IGUgYSBkZXZvbHXDp8OjbyBhdMOpICR7ZGF0ZUxhYmVsKHJvdy5yZXNlcnZhX2ZpbSl9LmAgOiAnJwogIHJldHVybiB3aGF0c2FwcChyb3cudGVsZWZvbmUsYE9sw6EsICR7cm93LmNsaWVudGV9ISBUdWRvIGJlbT8gU2V1IGFnZW5kYW1lbnRvIGNvbSAke2J1c2luZXNzTmFtZSA/PyAnbm9zc28gbGF2YS1qYXRvJ30gZXN0w6EgY29uZmlybWFkbyBwYXJhICR7ZGF0ZUxhYmVsKHJvdy5pbmljaW8pfSAoaG9yw6FyaW8gZGUgU8OjbyBMdcOtcykuJHtsb2dpc3RpY3N9IEZpY2Ftb3MgZmVsaXplcyBlbSBhdGVuZGVyIHZvY8OqISBTZSBwcmVjaXNhciBhanVzdGFyIG8gaG9yw6FyaW8sIMOpIHPDsyByZXNwb25kZXIgcG9yIGFxdWkuYCkKfQoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIHJlc3VsdDxUPihyZXF1ZXN0OiBQcm9taXNlTGlrZTx7IGRhdGE6IHVua25vd247IGVycm9yOiB1bmtub3duIH0+KSB7CiAgY29uc3QgeyBkYXRhLCBlcnJvciB9ID0gYXdhaXQgcmVxdWVzdAogIGlmIChlcnJvcikgdGhyb3cgZXJyb3IKICByZXR1cm4gZGF0YSBhcyBUCn0KCmV4cG9ydCB0eXBlIFNlcnZpY2UgPSB7IGlkOiBzdHJpbmc7IG5vbWU6IHN0cmluZzsgZGVzY3JpY2FvOiBzdHJpbmc7IHByZWNvOiBudW1iZXI7IG1pbnV0b3M6IG51bWJlcjsgYXRpdm86IGJvb2xlYW4gfQpleHBvcnQgdHlwZSBBcmVhID0geyBpZDogc3RyaW5nOyBub21lOiBzdHJpbmc7IGF0aXZvOiBib29sZWFuIH0KZXhwb3J0IHR5cGUgUGxhbiA9IHsgaWQ6IHN0cmluZzsgbm9tZTogc3RyaW5nOyBwcmVjbzogbnVtYmVyOyBsYXZhZ2VuczogbnVtYmVyOyBzZXJ2aWNvX2lkOiBzdHJpbmc7IGF0aXZvOiBib29sZWFuIH0KZXhwb3J0IHR5cGUgQnVzaW5lc3MgPSB7IG5vbWU6IHN0cmluZzsgdGVsZWZvbmU6IHN0cmluZzsgc2x1Zzogc3RyaW5nOyBjb3I6IHN0cmluZzsgbG9nb191cmw/OiBzdHJpbmcgfQp0eXBlIEJvb2tpbmdQYXltZW50ID0ge3N0YXR1czoncGVuZGVudGUnfCdwYXJjaWFsJ3wncGFnbyd9CmV4cG9ydCB0eXBlIEJvb2tpbmcgPSB7IGlkOiBzdHJpbmc7IGNsaWVudGU6IHN0cmluZzsgY2xpZW50ZV9kb2N1bWVudG86c3RyaW5nfG51bGw7IHBsYWNhX3ZlaWN1bG86IHN0cmluZ3xudWxsOyBtb2RlbG9fdmVpY3Vsbzogc3RyaW5nfG51bGw7IHRlbGVmb25lOiBzdHJpbmc7IGVuZGVyZWNvOiBzdHJpbmc7IGluaWNpbzogc3RyaW5nOyBmaW06IHN0cmluZzsgcmVzZXJ2YV9pbmljaW86IHN0cmluZzsgcmVzZXJ2YV9maW06IHN0cmluZzsgcmV0aXJhZGFfZGV2b2x1Y2FvOiBib29sZWFuOyBlbmRlcmVjb19kZXZvbHVjYW86IHN0cmluZ3xudWxsOyBzdGF0dXM6IHN0cmluZzsgdmFsb3I6IG51bWJlcjsgc2Vydmljb19pZDogc3RyaW5nOyBiYWlycm9faWQ6IHN0cmluZzsgcGxhbm9faWQ/OiBzdHJpbmc7IGFjZWl0YV9jb25maXJtYWNhb193aGF0c2FwcDogYm9vbGVhbjsgYWNlaXRhX2NvbmNsdXNhb193aGF0c2FwcDpib29sZWFuOyBjb25jbHVzYW9fd2hhdHNhcHBfZW52aWFkYV9lbTpzdHJpbmd8bnVsbDsgZW50cmFkYV9yZWFsOnN0cmluZ3xudWxsOyBjb25jbHVzYW9fcmVhbDpzdHJpbmd8bnVsbDsgYmFpcnJvczogeyBub21lOiBzdHJpbmcgfTsgc2Vydmljb3M6IHsgbm9tZTogc3RyaW5nOyBtaW51dG9zOiBudW1iZXIgfTsgY29icmFuY2FzPzpCb29raW5nUGF5bWVudHxCb29raW5nUGF5bWVudFtdfG51bGwgfQpleHBvcnQgdHlwZSBDYXRhbG9nID0gUGljazxCdXNpbmVzcywgJ25vbWUnfCdjb3InfCdsb2dvX3VybCc+ICYgeyBzZXJ2aWNvczogU2VydmljZVtdOyBiYWlycm9zOiBBcmVhW107IHBsYW5vczogUGxhbltdIH0KCmV4cG9ydCBmdW5jdGlvbiBhdmFpbGFibGVCb29raW5nVGltZXMoc2x1ZzpzdHJpbmcsc2VydmljZUlkOnN0cmluZyxkYXRlOnN0cmluZyxkYXlzPTEsdHJhbnNwb3J0PWZhbHNlKSB7CiAgcmV0dXJuIHJlc3VsdDx7aW5pY2lvOnN0cmluZ31bXT4oZGIucnBjKCdob3Jhcmlvc19kaXNwb25pdmVpcycse3Bfc2x1ZzpzbHVnLHBfc2VydmljbzpzZXJ2aWNlSWQscF9kYXRhOmRhdGUscF9kaWFzOmRheXMscF90cmFuc3BvcnRlOnRyYW5zcG9ydH0pKQp9Cg==
+import { createClient } from '@supabase/supabase-js'
+
+export const db = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY)
+export const digits = (value: string) => value.replace(/\D/g, '')
+export function formatBrazilianPhone(value:string) {
+  const numbers=digits(value)
+  const hasCountryCode=value.trimStart().startsWith('+55') ||
+    (!value.trimStart().startsWith('(') && /^55\d{10,11}$/.test(numbers))
+  const phone=(hasCountryCode ? numbers.slice(2) : numbers).slice(0,11)
+  if (!phone) return ''
+  if (phone.length<=2) return `(${phone}`
+  const area=phone.slice(0,2)
+  const number=phone.slice(2)
+  const split=phone.length===11 ? 5 : 4
+  return `(${area}) ${number.slice(0,split)}${number.length>split ? `-${number.slice(split)}` : ''}`
+}
+export const money = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
+const hourNumber = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
+export const hours = (minutes: number) => hourNumber.format(minutes / 60)
+export const maxServiceHours = 44
+export const dateLabel = (value: string) => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Fortaleza', dateStyle: 'short', timeStyle: 'short' }).format(new Date(value))
+export const day = (value = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Fortaleza' }).format(value)
+export const bookingTime = (value: string) => new Intl.DateTimeFormat('pt-BR', { timeZone:'America/Fortaleza', hour:'2-digit', minute:'2-digit' }).format(new Date(value))
+export const slugify = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50)
+
+export function whatsapp(number: string, message: string) {
+  const phone = digits(number)
+  return `https://wa.me/${phone.length <= 11 ? '55' + phone : phone}?text=${encodeURIComponent(message)}`
+}
+
+export const bookingStatusLabels:Record<string,string>={pendente:'Pendente',confirmado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado'}
+
+export function confirmationLink(row:Booking,businessName?:string) {
+  const logistics=row.retirada_devolucao ? ` A retirada está prevista para ${dateLabel(row.reserva_inicio)} e a devolução até ${dateLabel(row.reserva_fim)}.` : ''
+  return whatsapp(row.telefone,`Olá, ${row.cliente}! Tudo bem? Seu agendamento com ${businessName ?? 'nosso lava-jato'} está confirmado para ${dateLabel(row.inicio)} (horário de São Luís).${logistics} Ficamos felizes em atender você! Se precisar ajustar o horário, é só responder por aqui.`)
+}
+
+export async function result<T>(request: PromiseLike<{ data: unknown; error: unknown }>) {
+  const { data, error } = await request
+  if (error) throw error
+  return data as T
+}
+
+export type Service = { id: string; nome: string; descricao: string; preco: number; minutos: number; ativo: boolean }
+export type Area = { id: string; nome: string; ativo: boolean }
+export type Plan = { id: string; nome: string; preco: number; lavagens: number; servico_id: string; ativo: boolean }
+export type Business = { nome: string; telefone: string; slug: string; cor: string; logo_url?: string }
+type BookingPayment = {status:'pendente'|'parcial'|'pago'}
+export type Booking = { id: string; cliente: string; cliente_documento:string|null; placa_veiculo: string|null; modelo_veiculo: string|null; telefone: string; endereco: string; inicio: string; fim: string; reserva_inicio: string; reserva_fim: string; retirada_devolucao: boolean; endereco_devolucao: string|null; status: string; valor: number; servico_id: string; bairro_id: string; plano_id?: string; aceita_confirmacao_whatsapp: boolean; aceita_conclusao_whatsapp:boolean; conclusao_whatsapp_enviada_em:string|null; entrada_real:string|null; conclusao_real:string|null; bairros: { nome: string }; servicos: { nome: string; minutos: number }; cobrancas?:BookingPayment|BookingPayment[]|null }
+export type Catalog = Pick<Business, 'nome'|'cor'|'logo_url'> & { servicos: Service[]; bairros: Area[]; planos: Plan[] }
+
+export function availableBookingTimes(slug:string,serviceId:string,date:string,days=1,transport=false) {
+  return result<{inicio:string}[]>(db.rpc('horarios_disponiveis',{p_slug:slug,p_servico:serviceId,p_data:date,p_dias:days,p_transporte:transport}))
+}

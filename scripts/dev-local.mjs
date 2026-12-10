@@ -1,1 +1,86 @@
-aW1wb3J0IHsgc3Bhd24gfSBmcm9tICdub2RlOmNoaWxkX3Byb2Nlc3MnCmltcG9ydCB7IGZpbGVVUkxUb1BhdGggfSBmcm9tICdub2RlOnVybCcKaW1wb3J0IHsgc2V0VGltZW91dCBhcyBkZWxheSB9IGZyb20gJ25vZGU6dGltZXJzL3Byb21pc2VzJwoKY29uc3Qgcm9vdCA9IGZpbGVVUkxUb1BhdGgobmV3IFVSTCgnLi4vJyxpbXBvcnQubWV0YS51cmwpKQpjb25zdCB2aXRlID0gZmlsZVVSTFRvUGF0aChuZXcgVVJMKCcuLi9ub2RlX21vZHVsZXMvdml0ZS9iaW4vdml0ZS5qcycsaW1wb3J0Lm1ldGEudXJsKSkKY29uc3QgdXJsID0gJ2h0dHA6Ly8xMjcuMC4wLjE6NTE3My8nCmxldCBzdG9wcGluZyA9IGZhbHNlCmxldCBjaGlsZAoKYXN5bmMgZnVuY3Rpb24gc2VydmVyU3RhdHVzKCkgewogIHRyeSB7CiAgICBjb25zdCByZXNwb25zZT1hd2FpdCBmZXRjaCh1cmwse3NpZ25hbDpBYm9ydFNpZ25hbC50aW1lb3V0KDIwMDApfSkKICAgIGNvbnN0IGlzQXV0b0NsZWFuPXJlc3BvbnNlLm9rICYmIHJlc3BvbnNlLmhlYWRlcnMuZ2V0KCd4LWF1dG9jbGVhbi1kZXYnKT09PScxJwogICAgYXdhaXQgcmVzcG9uc2UuYm9keT8uY2FuY2VsKCkKICAgIHJldHVybiBpc0F1dG9DbGVhbiA/ICdhdXRvY2xlYW4nIDogJ29jY3VwaWVkJwogIH0gY2F0Y2ggewogICAgcmV0dXJuICd1bnJlYWNoYWJsZScKICB9Cn0KCmZ1bmN0aW9uIHN0b3AoKSB7CiAgc3RvcHBpbmc9dHJ1ZQogIGNoaWxkPy5raWxsKCkKfQpwcm9jZXNzLm9uKCdTSUdJTlQnLHN0b3ApCnByb2Nlc3Mub24oJ1NJR1RFUk0nLHN0b3ApCgphc3luYyBmdW5jdGlvbiBydW5WaXRlKCkgewogIGNvbnN0IHJ1bm5pbmc9c3Bhd24ocHJvY2Vzcy5leGVjUGF0aCxbdml0ZV0se2N3ZDpyb290LHN0ZGlvOidpbmhlcml0Jyx3aW5kb3dzSGlkZTp0cnVlfSkKICBjaGlsZD1ydW5uaW5nCiAgY29uc3Qgc3RhcnRlZD1EYXRlLm5vdygpCiAgbGV0IGZhaWx1cmVzPTAKICBsZXQgY2hlY2tpbmc9ZmFsc2UKICBjb25zdCBjaGVjaz1zZXRJbnRlcnZhbChhc3luYygpPT57CiAgICBpZihzdG9wcGluZyB8fCBjaGVja2luZyB8fCBEYXRlLm5vdygpLXN0YXJ0ZWQ8MzAwMDApIHJldHVybgogICAgY2hlY2tpbmc9dHJ1ZQogICAgdHJ5IHsKICAgICAgZmFpbHVyZXM9YXdhaXQgc2VydmVyU3RhdHVzKCk9PT0nYXV0b2NsZWFuJyA/IDAgOiBmYWlsdXJlcysxCiAgICAgIGlmKGZhaWx1cmVzPj0zICYmICFzdG9wcGluZyAmJiBydW5uaW5nLmV4aXRDb2RlPT09bnVsbCAmJiBydW5uaW5nLnNpZ25hbENvZGU9PT1udWxsKSB7CiAgICAgICAgY29uc29sZS5lcnJvcignW0F1dG9DbGVhbl0gVml0ZSBwYXJvdSBkZSByZXNwb25kZXIuIFJlaW5pY2lhbmRvLicpCiAgICAgICAgcnVubmluZy5raWxsKCkKICAgICAgfQogICAgfSBmaW5hbGx5IHsgY2hlY2tpbmc9ZmFsc2UgfQogIH0sNTAwMCkKICB0cnkgewogICAgYXdhaXQgbmV3IFByb21pc2UoKHJlc29sdmUscmVqZWN0KT0+ewogICAgICBydW5uaW5nLm9uY2UoJ2V4aXQnLHJlc29sdmUpCiAgICAgIHJ1bm5pbmcub25jZSgnZXJyb3InLHJlamVjdCkKICAgIH0pCiAgICByZXR1cm4gRGF0ZS5ub3coKS1zdGFydGVkCiAgfSBmaW5hbGx5IHsKICAgIGNsZWFySW50ZXJ2YWwoY2hlY2spCiAgICBjaGlsZD11bmRlZmluZWQKICB9Cn0KCmxldCBmYWlsdXJlcz0wCndoaWxlKCFzdG9wcGluZykgewogIGNvbnN0IHN0YXR1cz1hd2FpdCBzZXJ2ZXJTdGF0dXMoKQogIGlmKHN0b3BwaW5nKSBicmVhawogIGlmKHN0YXR1cz09PSdhdXRvY2xlYW4nKSB7CiAgICBjb25zb2xlLmxvZygnW0F1dG9DbGVhbl0gTyBzZXJ2aWRvciBqw6EgZXN0w6EgZGlzcG9uw612ZWwgbmEgcG9ydGEgNTE3My4nKQogICAgYnJlYWsKICB9CiAgaWYoc3RhdHVzPT09J29jY3VwaWVkJykgewogICAgY29uc29sZS5lcnJvcignW0F1dG9DbGVhbl0gQSBwb3J0YSA1MTczIGVzdMOhIG9jdXBhZGEgcG9yIG91dHJvIHNlcnZpw6dvLicpCiAgICBwcm9jZXNzLmV4aXRDb2RlPTEKICAgIGJyZWFrCiAgfQogIHRyeSB7CiAgICBjb25zdCB1cHRpbWU9YXdhaXQgcnVuVml0ZSgpCiAgICBmYWlsdXJlcz11cHRpbWU+PTYwMDAwID8gMCA6IGZhaWx1cmVzKzEKICB9IGNhdGNoKGVycm9yKSB7CiAgICBjb25zb2xlLmVycm9yKCdbQXV0b0NsZWFuXSBGYWxoYSBhbyBpbmljaWFyIG8gVml0ZS4nLGVycm9yLm1lc3NhZ2UpCiAgICBmYWlsdXJlcysrCiAgfQogIGlmKHN0b3BwaW5nKSBicmVhawogIGlmKGZhaWx1cmVzPj00KSB7CiAgICBjb25zb2xlLmVycm9yKCdbQXV0b0NsZWFuXSBPIFZpdGUgaW50ZXJyb21wZXUgdsOhcmlhcyB2ZXplcy4gQ29uZmlyYSBvIGVycm8gYWNpbWEuJykKICAgIHByb2Nlc3MuZXhpdENvZGU9MQogICAgYnJlYWsKICB9CiAgY29uc29sZS5sb2coJ1tBdXRvQ2xlYW5dIFJlaW5pY2lhbmRvIG8gc2Vydmlkb3IgbG9jYWwuJykKICBhd2FpdCBkZWxheSgxMDAwKQp9Cg==
+import { spawn } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { setTimeout as delay } from 'node:timers/promises'
+
+const root = fileURLToPath(new URL('../',import.meta.url))
+const vite = fileURLToPath(new URL('../node_modules/vite/bin/vite.js',import.meta.url))
+const url = 'http://127.0.0.1:5173/'
+let stopping = false
+let child
+
+async function serverStatus() {
+  try {
+    const response=await fetch(url,{signal:AbortSignal.timeout(2000)})
+    const isAutoClean=response.ok && response.headers.get('x-autoclean-dev')==='1'
+    await response.body?.cancel()
+    return isAutoClean ? 'autoclean' : 'occupied'
+  } catch {
+    return 'unreachable'
+  }
+}
+
+function stop() {
+  stopping=true
+  child?.kill()
+}
+process.on('SIGINT',stop)
+process.on('SIGTERM',stop)
+
+async function runVite() {
+  const running=spawn(process.execPath,[vite],{cwd:root,stdio:'inherit',windowsHide:true})
+  child=running
+  const started=Date.now()
+  let failures=0
+  let checking=false
+  const check=setInterval(async()=>{
+    if(stopping || checking || Date.now()-started<30000) return
+    checking=true
+    try {
+      failures=await serverStatus()==='autoclean' ? 0 : failures+1
+      if(failures>=3 && !stopping && running.exitCode===null && running.signalCode===null) {
+        console.error('[AutoClean] Vite parou de responder. Reiniciando.')
+        running.kill()
+      }
+    } finally { checking=false }
+  },5000)
+  try {
+    await new Promise((resolve,reject)=>{
+      running.once('exit',resolve)
+      running.once('error',reject)
+    })
+    return Date.now()-started
+  } finally {
+    clearInterval(check)
+    child=undefined
+  }
+}
+
+let failures=0
+while(!stopping) {
+  const status=await serverStatus()
+  if(stopping) break
+  if(status==='autoclean') {
+    console.log('[AutoClean] O servidor já está disponível na porta 5173.')
+    break
+  }
+  if(status==='occupied') {
+    console.error('[AutoClean] A porta 5173 está ocupada por outro serviço.')
+    process.exitCode=1
+    break
+  }
+  try {
+    const uptime=await runVite()
+    failures=uptime>=60000 ? 0 : failures+1
+  } catch(error) {
+    console.error('[AutoClean] Falha ao iniciar o Vite.',error.message)
+    failures++
+  }
+  if(stopping) break
+  if(failures>=4) {
+    console.error('[AutoClean] O Vite interrompeu várias vezes. Confira o erro acima.')
+    process.exitCode=1
+    break
+  }
+  console.log('[AutoClean] Reiniciando o servidor local.')
+  await delay(1000)
+}

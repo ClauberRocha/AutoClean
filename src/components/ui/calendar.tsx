@@ -1,1 +1,211 @@
-aW1wb3J0ICogYXMgUmVhY3QgZnJvbSAicmVhY3QiCmltcG9ydCB7CiAgQ2hldnJvbkRvd25JY29uLAogIENoZXZyb25MZWZ0SWNvbiwKICBDaGV2cm9uUmlnaHRJY29uLAp9IGZyb20gImx1Y2lkZS1yZWFjdCIKaW1wb3J0IHsgRGF5QnV0dG9uLCBEYXlQaWNrZXIsIGdldERlZmF1bHRDbGFzc05hbWVzIH0gZnJvbSAicmVhY3QtZGF5LXBpY2tlciIKCmltcG9ydCB7IGNuIH0gZnJvbSAiQC9saWIvdXRpbHMiCmltcG9ydCB7IEJ1dHRvbiwgYnV0dG9uVmFyaWFudHMgfSBmcm9tICJAL2NvbXBvbmVudHMvdWkvYnV0dG9uIgoKZnVuY3Rpb24gQ2FsZW5kYXIoewogIGNsYXNzTmFtZSwKICBjbGFzc05hbWVzLAogIHNob3dPdXRzaWRlRGF5cyA9IHRydWUsCiAgY2FwdGlvbkxheW91dCA9ICJsYWJlbCIsCiAgYnV0dG9uVmFyaWFudCA9ICJnaG9zdCIsCiAgZm9ybWF0dGVycywKICBjb21wb25lbnRzLAogIC4uLnByb3BzCn06IFJlYWN0LkNvbXBvbmVudFByb3BzPHR5cGVvZiBEYXlQaWNrZXI+ICYgewogIGJ1dHRvblZhcmlhbnQ/OiBSZWFjdC5Db21wb25lbnRQcm9wczx0eXBlb2YgQnV0dG9uPlsidmFyaWFudCJdCn0pIHsKICBjb25zdCBkZWZhdWx0Q2xhc3NOYW1lcyA9IGdldERlZmF1bHRDbGFzc05hbWVzKCkKCiAgcmV0dXJuICgKICAgIDxEYXlQaWNrZXIKICAgICAgc2hvd091dHNpZGVEYXlzPXtzaG93T3V0c2lkZURheXN9CiAgICAgIGNsYXNzTmFtZT17Y24oCiAgICAgICAgImJnLWJhY2tncm91bmQgZ3JvdXAvY2FsZW5kYXIgcC0zIFstLWNlbGwtc2l6ZToycmVtXSBbW2RhdGEtc2xvdD1jYXJkLWNvbnRlbnRdXyZdOmJnLXRyYW5zcGFyZW50IFtbZGF0YS1zbG90PXBvcG92ZXItY29udGVudF1fJl06YmctdHJhbnNwYXJlbnQiLAogICAgICAgIFN0cmluZy5yYXdgcnRsOioqOlsucmRwLWJ1dHRvblxfbmV4dD5zdmddOnJvdGF0ZS0xODBgLAogICAgICAgIFN0cmluZy5yYXdgcnRsOioqOlsucmRwLWJ1dHRvblxfcHJldmlvdXM+c3ZnXTpyb3RhdGUtMTgwYCwKICAgICAgICBjbGFzc05hbWUKICAgICAgKX0KICAgICAgY2FwdGlvbkxheW91dD17Y2FwdGlvbkxheW91dH0KICAgICAgZm9ybWF0dGVycz17ewogICAgICAgIGZvcm1hdE1vbnRoRHJvcGRvd246IChkYXRlKSA9PgogICAgICAgICAgZGF0ZS50b0xvY2FsZVN0cmluZygiZGVmYXVsdCIsIHsgbW9udGg6ICJzaG9ydCIgfSksCiAgICAgICAgLi4uZm9ybWF0dGVycywKICAgICAgfX0KICAgICAgY2xhc3NOYW1lcz17ewogICAgICAgIHJvb3Q6IGNuKCJ3LWZpdCIsIGRlZmF1bHRDbGFzc05hbWVzLnJvb3QpLAogICAgICAgIG1vbnRoczogY24oCiAgICAgICAgICAicmVsYXRpdmUgZmxleCBmbGV4LWNvbCBnYXAtNCBtZDpmbGV4LXJvdyIsCiAgICAgICAgICBkZWZhdWx0Q2xhc3NOYW1lcy5tb250aHMKICAgICAgICApLAogICAgICAgIG1vbnRoOiBjbigiZmxleCB3LWZ1bGwgZmxleC1jb2wgZ2FwLTQiLCBkZWZhdWx0Q2xhc3NOYW1lcy5tb250aCksCiAgICAgICAgbmF2OiBjbigKICAgICAgICAgICJhYnNvbHV0ZSBpbnNldC14LTAgdG9wLTAgZmxleCB3LWZ1bGwgaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBnYXAtMSIsCiAgICAgICAgICBkZWZhdWx0Q2xhc3NOYW1lcy5uYXYKICAgICAgICApLAogICAgICAgIGJ1dHRvbl9wcmV2aW91czogY24oCiAgICAgICAgICBidXR0b25WYXJpYW50cyh7IHZhcmlhbnQ6IGJ1dHRvblZhcmlhbnQgfSksCiAgICAgICAgICAiaC1bLS1jZWxsLXNpemVdIHctWy0tY2VsbC1zaXplXSBzZWxlY3Qtbm9uZSBwLTAgYXJpYS1kaXNhYmxlZDpvcGFjaXR5LTUwIiwKICAgICAgICAgIGRlZmF1bHRDbGFzc05hbWVzLmJ1dHRvbl9wcmV2aW91cwogICAgICAgICksCiAgICAgICAgYnV0dG9uX25leHQ6IGNuKAogICAgICAgICAgYnV0dG9uVmFyaWFudHMoeyB2YXJpYW50OiBidXR0b25WYXJpYW50IH0pLAogICAgICAgICAgImgtWy0tY2VsbC1zaXplXSB3LVstLWNlbGwtc2l6ZV0gc2VsZWN0LW5vbmUgcC0wIGFyaWEtZGlzYWJsZWQ6b3BhY2l0eS01MCIsCiAgICAgICAgICBkZWZhdWx0Q2xhc3NOYW1lcy5idXR0b25fbmV4dAogICAgICAgICksCiAgICAgICAgbW9udGhfY2FwdGlvbjogY24oCiAgICAgICAgICAiZmxleCBoLVstLWNlbGwtc2l6ZV0gdy1mdWxsIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBweC1bLS1jZWxsLXNpemVdIiwKICAgICAgICAgIGRlZmF1bHRDbGFzc05hbWVzLm1vbnRoX2NhcHRpb24KICAgICAgICApLAogICAgICAgIGRyb3Bkb3duczogY24oCiAgICAgICAgICAiZmxleCBoLVstLWNlbGwtc2l6ZV0gdy1mdWxsIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBnYXAtMS41IHRleHQtc20gZm9udC1tZWRpdW0iLAogICAgICAgICAgZGVmYXVsdENsYXNzTmFtZXMuZHJvcGRvd25zCiAgICAgICAgKSwKICAgICAgICBkcm9wZG93bl9yb290OiBjbigKICAgICAgICAgICJoYXMtZm9jdXM6Ym9yZGVyLXJpbmcgYm9yZGVyLWlucHV0IHNoYWRvdy14cyBoYXMtZm9jdXM6cmluZy1yaW5nLzUwIGhhcy1mb2N1czpyaW5nLVszcHhdIHJlbGF0aXZlIHJvdW5kZWQtbWQgYm9yZGVyIiwKICAgICAgICAgIGRlZmF1bHRDbGFzc05hbWVzLmRyb3Bkb3duX3Jvb3QKICAgICAgICApLAogICAgICAgIGRyb3Bkb3duOiBjbigKICAgICAgICAgICJiZy1wb3BvdmVyIGFic29sdXRlIGluc2V0LTAgb3BhY2l0eS0wIiwKICAgICAgICAgIGRlZmF1bHRDbGFzc05hbWVzLmRyb3Bkb3duCiAgICAgICAgKSwKICAgICAgICBjYXB0aW9uX2xhYmVsOiBjbigKICAgICAgICAgICJzZWxlY3Qtbm9uZSBmb250LW1lZGl1bSIsCiAgICAgICAgICBjYXB0aW9uTGF5b3V0ID09PSAibGFiZWwiCiAgICAgICAgICAgID8gInRleHQtc20iCiAgICAgICAgICAgIDogIlsmPnN2Z106dGV4dC1tdXRlZC1mb3JlZ3JvdW5kIGZsZXggaC04IGl0ZW1zLWNlbnRlciBnYXAtMSByb3VuZGVkLW1kIHBsLTIgcHItMSB0ZXh0LXNtIFsmPnN2Z106c2l6ZS0zLjUiLAogICAgICAgICAgZGVmYXVsdENsYXNzTmFtZXMuY2FwdGlvbl9sYWJlbAogICAgICAgICksCiAgICAgICAgbW9udGhfZ3JpZDogY24oInctZnVsbCBib3JkZXItY29sbGFwc2UiLCBkZWZhdWx0Q2xhc3NOYW1lcy5tb250aF9ncmlkKSwKICAgICAgICB3ZWVrZGF5czogY24oImZsZXgiLCBkZWZhdWx0Q2xhc3NOYW1lcy53ZWVrZGF5cyksCiAgICAgICAgd2Vla2RheTogY24oCiAgICAgICAgICAidGV4dC1tdXRlZC1mb3JlZ3JvdW5kIGZsZXgtMSBzZWxlY3Qtbm9uZSByb3VuZGVkLW1kIHRleHQtWzAuOHJlbV0gZm9udC1ub3JtYWwiLAogICAgICAgICAgZGVmYXVsdENsYXNzTmFtZXMud2Vla2RheQogICAgICAgICksCiAgICAgICAgd2VlazogY24oIm10LTIgZmxleCB3LWZ1bGwiLCBkZWZhdWx0Q2xhc3NOYW1lcy53ZWVrKSwKICAgICAgICB3ZWVrX251bWJlcl9oZWFkZXI6IGNuKAogICAgICAgICAgInctWy0tY2VsbC1zaXplXSBzZWxlY3Qtbm9uZSIsCiAgICAgICAgICBkZWZhdWx0Q2xhc3NOYW1lcy53ZWVrX251bWJlcl9oZWFkZXIKICAgICAgICApLAogICAgICAgIHdlZWtfbnVtYmVyOiBjbigKICAgICAgICAgICJ0ZXh0LW11dGVkLWZvcmVncm91bmQgc2VsZWN0LW5vbmUgdGV4dC1bMC44cmVtXSIsCiAgICAgICAgICBkZWZhdWx0Q2xhc3NOYW1lcy53ZWVrX251bWJlcgogICAgICAgICksCiAgICAgICAgZGF5OiBjbigKICAgICAgICAgICJncm91cC9kYXkgcmVsYXRpdmUgYXNwZWN0LXNxdWFyZSBoLWZ1bGwgdy1mdWxsIHNlbGVjdC1ub25lIHAtMCB0ZXh0LWNlbnRlciBbJjpmaXJzdC1jaGlsZFtkYXRhLXNlbGVjdGVkPXRydWVdX2J1dHRvbl06cm91bmRlZC1sLW1kIFsmOmxhc3QtY2hpbGRbZGF0YS1zZWxlY3RlZD10cnVlXV9idXR0b25dOnJvdW5kZWQtci1tZCIsCiAgICAgICAgICBkZWZhdWx0Q2xhc3NOYW1lcy5kYXkKICAgICAgICApLAogICAgICAgIHJhbmdlX3N0YXJ0OiBjbigKICAgICAgICAgICJiZy1hY2NlbnQgcm91bmRlZC1sLW1kIiwKICAgICAgICAgIGRlZmF1bHRDbGFzc05hbWVzLnJhbmdlX3N0YXJ0CiAgICAgICAgKSwKICAgICAgICByYW5nZV9taWRkbGU6IGNuKCJyb3VuZGVkLW5vbmUiLCBkZWZhdWx0Q2xhc3NOYW1lcy5yYW5nZV9taWRkbGUpLAogICAgICAgIHJhbmdlX2VuZDogY24oImJnLWFjY2VudCByb3VuZGVkLXItbWQiLCBkZWZhdWx0Q2xhc3NOYW1lcy5yYW5nZV9lbmQpLAogICAgICAgIHRvZGF5OiBjbigKICAgICAgICAgICJiZy1hY2NlbnQgdGV4dC1hY2NlbnQtZm9yZWdyb3VuZCByb3VuZGVkLW1kIGRhdGEtW3NlbGVjdGVkPXRydWVdOnJvdW5kZWQtbm9uZSIsCiAgICAgICAgICBkZWZhdWx0Q2xhc3NOYW1lcy50b2RheQogICAgICAgICksCiAgICAgICAgb3V0c2lkZTogY24oCiAgICAgICAgICAidGV4dC1tdXRlZC1mb3JlZ3JvdW5kIGFyaWEtc2VsZWN0ZWQ6dGV4dC1tdXRlZC1mb3JlZ3JvdW5kIiwKICAgICAgICAgIGRlZmF1bHRDbGFzc05hbWVzLm91dHNpZGUKICAgICAgICApLAogICAgICAgIGRpc2FibGVkOiBjbigKICAgICAgICAgICJ0ZXh0LW11dGVkLWZvcmVncm91bmQgb3BhY2l0eS01MCIsCiAgICAgICAgICBkZWZhdWx0Q2xhc3NOYW1lcy5kaXNhYmxlZAogICAgICAgICksCiAgICAgICAgaGlkZGVuOiBjbigiaW52aXNpYmxlIiwgZGVmYXVsdENsYXNzTmFtZXMuaGlkZGVuKSwKICAgICAgICAuLi5jbGFzc05hbWVzLAogICAgICB9fQogICAgICBjb21wb25lbnRzPXt7CiAgICAgICAgUm9vdDogKHsgY2xhc3NOYW1lLCByb290UmVmLCAuLi5wcm9wcyB9KSA9PiB7CiAgICAgICAgICByZXR1cm4gKAogICAgICAgICAgICA8ZGl2CiAgICAgICAgICAgICAgZGF0YS1zbG90PSJjYWxlbmRhciIKICAgICAgICAgICAgICByZWY9e3Jvb3RSZWZ9CiAgICAgICAgICAgICAgY2xhc3NOYW1lPXtjbihjbGFzc05hbWUpfQogICAgICAgICAgICAgIHsuLi5wcm9wc30KICAgICAgICAgICAgLz4KICAgICAgICAgICkKICAgICAgICB9LAogICAgICAgIENoZXZyb246ICh7IGNsYXNzTmFtZSwgb3JpZW50YXRpb24sIC4uLnByb3BzIH0pID0+IHsKICAgICAgICAgIGlmIChvcmllbnRhdGlvbiA9PT0gImxlZnQiKSB7CiAgICAgICAgICAgIHJldHVybiAoCiAgICAgICAgICAgICAgPENoZXZyb25MZWZ0SWNvbiBjbGFzc05hbWU9e2NuKCJzaXplLTQiLCBjbGFzc05hbWUpfSB7Li4ucHJvcHN9IC8+CiAgICAgICAgICAgICkKICAgICAgICAgIH0KCiAgICAgICAgICBpZiAob3JpZW50YXRpb24gPT09ICJyaWdodCIpIHsKICAgICAgICAgICAgcmV0dXJuICgKICAgICAgICAgICAgICA8Q2hldnJvblJpZ2h0SWNvbgogICAgICAgICAgICAgICAgY2xhc3NOYW1lPXtjbigic2l6ZS00IiwgY2xhc3NOYW1lKX0KICAgICAgICAgICAgICAgIHsuLi5wcm9wc30KICAgICAgICAgICAgICAvPgogICAgICAgICAgICApCiAgICAgICAgICB9CgogICAgICAgICAgcmV0dXJuICgKICAgICAgICAgICAgPENoZXZyb25Eb3duSWNvbiBjbGFzc05hbWU9e2NuKCJzaXplLTQiLCBjbGFzc05hbWUpfSB7Li4ucHJvcHN9IC8+CiAgICAgICAgICApCiAgICAgICAgfSwKICAgICAgICBEYXlCdXR0b246IENhbGVuZGFyRGF5QnV0dG9uLAogICAgICAgIFdlZWtOdW1iZXI6ICh7IGNoaWxkcmVuLCAuLi5wcm9wcyB9KSA9PiB7CiAgICAgICAgICByZXR1cm4gKAogICAgICAgICAgICA8dGQgey4uLnByb3BzfT4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBzaXplLVstLWNlbGwtc2l6ZV0gaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIHRleHQtY2VudGVyIj4KICAgICAgICAgICAgICAgIHtjaGlsZHJlbn0KICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPC90ZD4KICAgICAgICAgICkKICAgICAgICB9LAogICAgICAgIC4uLmNvbXBvbmVudHMsCiAgICAgIH19CiAgICAgIHsuLi5wcm9wc30KICAgIC8+CiAgKQp9CgpmdW5jdGlvbiBDYWxlbmRhckRheUJ1dHRvbih7CiAgY2xhc3NOYW1lLAogIGRheSwKICBtb2RpZmllcnMsCiAgLi4ucHJvcHMKfTogUmVhY3QuQ29tcG9uZW50UHJvcHM8dHlwZW9mIERheUJ1dHRvbj4pIHsKICBjb25zdCBkZWZhdWx0Q2xhc3NOYW1lcyA9IGdldERlZmF1bHRDbGFzc05hbWVzKCkKCiAgY29uc3QgcmVmID0gUmVhY3QudXNlUmVmPEhUTUxCdXR0b25FbGVtZW50PihudWxsKQogIFJlYWN0LnVzZUVmZmVjdCgoKSA9PiB7CiAgICBpZiAobW9kaWZpZXJzLmZvY3VzZWQpIHJlZi5jdXJyZW50Py5mb2N1cygpCiAgfSwgW21vZGlmaWVycy5mb2N1c2VkXSkKCiAgcmV0dXJuICgKICAgIDxCdXR0b24KICAgICAgcmVmPXtyZWZ9CiAgICAgIHZhcmlhbnQ9Imdob3N0IgogICAgICBzaXplPSJpY29uIgogICAgICBkYXRhLWRheT17ZGF5LmRhdGUudG9Mb2NhbGVEYXRlU3RyaW5nKCl9CiAgICAgIGRhdGEtc2VsZWN0ZWQtc2luZ2xlPXsKICAgICAgICBtb2RpZmllcnMuc2VsZWN0ZWQgJiYKICAgICAgICAhbW9kaWZpZXJzLnJhbmdlX3N0YXJ0ICYmCiAgICAgICAgIW1vZGlmaWVycy5yYW5nZV9lbmQgJiYKICAgICAgICAhbW9kaWZpZXJzLnJhbmdlX21pZGRsZQogICAgICB9CiAgICAgIGRhdGEtcmFuZ2Utc3RhcnQ9e21vZGlmaWVycy5yYW5nZV9zdGFydH0KICAgICAgZGF0YS1yYW5nZS1lbmQ9e21vZGlmaWVycy5yYW5nZV9lbmR9CiAgICAgIGRhdGEtcmFuZ2UtbWlkZGxlPXttb2RpZmllcnMucmFuZ2VfbWlkZGxlfQogICAgICBjbGFzc05hbWU9e2NuKAogICAgICAgICJkYXRhLVtzZWxlY3RlZC1zaW5nbGU9dHJ1ZV06YmctcHJpbWFyeSBkYXRhLVtzZWxlY3RlZC1zaW5nbGU9dHJ1ZV06dGV4dC1wcmltYXJ5LWZvcmVncm91bmQgZGF0YS1bcmFuZ2UtbWlkZGxlPXRydWVdOmJnLWFjY2VudCBkYXRhLVtyYW5nZS1taWRkbGU9dHJ1ZV06dGV4dC1hY2NlbnQtZm9yZWdyb3VuZCBkYXRhLVtyYW5nZS1zdGFydD10cnVlXTpiZy1wcmltYXJ5IGRhdGEtW3JhbmdlLXN0YXJ0PXRydWVdOnRleHQtcHJpbWFyeS1mb3JlZ3JvdW5kIGRhdGEtW3JhbmdlLWVuZD10cnVlXTpiZy1wcmltYXJ5IGRhdGEtW3JhbmdlLWVuZD10cnVlXTp0ZXh0LXByaW1hcnktZm9yZWdyb3VuZCBncm91cC1kYXRhLVtmb2N1c2VkPXRydWVdL2RheTpib3JkZXItcmluZyBncm91cC1kYXRhLVtmb2N1c2VkPXRydWVdL2RheTpyaW5nLXJpbmcvNTAgZmxleCBhc3BlY3Qtc3F1YXJlIGgtYXV0byB3LWZ1bGwgbWluLXctWy0tY2VsbC1zaXplXSBmbGV4LWNvbCBnYXAtMSBmb250LW5vcm1hbCBsZWFkaW5nLW5vbmUgZGF0YS1bcmFuZ2UtZW5kPXRydWVdOnJvdW5kZWQtbWQgZGF0YS1bcmFuZ2UtbWlkZGxlPXRydWVdOnJvdW5kZWQtbm9uZSBkYXRhLVtyYW5nZS1zdGFydD10cnVlXTpyb3VuZGVkLW1kIGdyb3VwLWRhdGEtW2ZvY3VzZWQ9dHJ1ZV0vZGF5OnJlbGF0aXZlIGdyb3VwLWRhdGEtW2ZvY3VzZWQ9dHJ1ZV0vZGF5OnotMTAgZ3JvdXAtZGF0YS1bZm9jdXNlZD10cnVlXS9kYXk6cmluZy1bM3B4XSBbJj5zcGFuXTp0ZXh0LXhzIFsmPnNwYW5dOm9wYWNpdHktNzAiLAogICAgICAgIGRlZmF1bHRDbGFzc05hbWVzLmRheSwKICAgICAgICBjbGFzc05hbWUKICAgICAgKX0KICAgICAgey4uLnByb3BzfQogICAgLz4KICApCn0KCmV4cG9ydCB7IENhbGVuZGFyLCBDYWxlbmRhckRheUJ1dHRvbiB9Cg==
+import * as React from "react"
+import {
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+} from "lucide-react"
+import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker"
+
+import { cn } from "@/lib/utils"
+import { Button, buttonVariants } from "@/components/ui/button"
+
+function Calendar({
+  className,
+  classNames,
+  showOutsideDays = true,
+  captionLayout = "label",
+  buttonVariant = "ghost",
+  formatters,
+  components,
+  ...props
+}: React.ComponentProps<typeof DayPicker> & {
+  buttonVariant?: React.ComponentProps<typeof Button>["variant"]
+}) {
+  const defaultClassNames = getDefaultClassNames()
+
+  return (
+    <DayPicker
+      showOutsideDays={showOutsideDays}
+      className={cn(
+        "bg-background group/calendar p-3 [--cell-size:2rem] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent",
+        String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
+        String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
+        className
+      )}
+      captionLayout={captionLayout}
+      formatters={{
+        formatMonthDropdown: (date) =>
+          date.toLocaleString("default", { month: "short" }),
+        ...formatters,
+      }}
+      classNames={{
+        root: cn("w-fit", defaultClassNames.root),
+        months: cn(
+          "relative flex flex-col gap-4 md:flex-row",
+          defaultClassNames.months
+        ),
+        month: cn("flex w-full flex-col gap-4", defaultClassNames.month),
+        nav: cn(
+          "absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1",
+          defaultClassNames.nav
+        ),
+        button_previous: cn(
+          buttonVariants({ variant: buttonVariant }),
+          "h-[--cell-size] w-[--cell-size] select-none p-0 aria-disabled:opacity-50",
+          defaultClassNames.button_previous
+        ),
+        button_next: cn(
+          buttonVariants({ variant: buttonVariant }),
+          "h-[--cell-size] w-[--cell-size] select-none p-0 aria-disabled:opacity-50",
+          defaultClassNames.button_next
+        ),
+        month_caption: cn(
+          "flex h-[--cell-size] w-full items-center justify-center px-[--cell-size]",
+          defaultClassNames.month_caption
+        ),
+        dropdowns: cn(
+          "flex h-[--cell-size] w-full items-center justify-center gap-1.5 text-sm font-medium",
+          defaultClassNames.dropdowns
+        ),
+        dropdown_root: cn(
+          "has-focus:border-ring border-input shadow-xs has-focus:ring-ring/50 has-focus:ring-[3px] relative rounded-md border",
+          defaultClassNames.dropdown_root
+        ),
+        dropdown: cn(
+          "bg-popover absolute inset-0 opacity-0",
+          defaultClassNames.dropdown
+        ),
+        caption_label: cn(
+          "select-none font-medium",
+          captionLayout === "label"
+            ? "text-sm"
+            : "[&>svg]:text-muted-foreground flex h-8 items-center gap-1 rounded-md pl-2 pr-1 text-sm [&>svg]:size-3.5",
+          defaultClassNames.caption_label
+        ),
+        month_grid: cn("w-full border-collapse", defaultClassNames.month_grid),
+        weekdays: cn("flex", defaultClassNames.weekdays),
+        weekday: cn(
+          "text-muted-foreground flex-1 select-none rounded-md text-[0.8rem] font-normal",
+          defaultClassNames.weekday
+        ),
+        week: cn("mt-2 flex w-full", defaultClassNames.week),
+        week_number_header: cn(
+          "w-[--cell-size] select-none",
+          defaultClassNames.week_number_header
+        ),
+        week_number: cn(
+          "text-muted-foreground select-none text-[0.8rem]",
+          defaultClassNames.week_number
+        ),
+        day: cn(
+          "group/day relative aspect-square h-full w-full select-none p-0 text-center [&:first-child[data-selected=true]_button]:rounded-l-md [&:last-child[data-selected=true]_button]:rounded-r-md",
+          defaultClassNames.day
+        ),
+        range_start: cn(
+          "bg-accent rounded-l-md",
+          defaultClassNames.range_start
+        ),
+        range_middle: cn("rounded-none", defaultClassNames.range_middle),
+        range_end: cn("bg-accent rounded-r-md", defaultClassNames.range_end),
+        today: cn(
+          "bg-accent text-accent-foreground rounded-md data-[selected=true]:rounded-none",
+          defaultClassNames.today
+        ),
+        outside: cn(
+          "text-muted-foreground aria-selected:text-muted-foreground",
+          defaultClassNames.outside
+        ),
+        disabled: cn(
+          "text-muted-foreground opacity-50",
+          defaultClassNames.disabled
+        ),
+        hidden: cn("invisible", defaultClassNames.hidden),
+        ...classNames,
+      }}
+      components={{
+        Root: ({ className, rootRef, ...props }) => {
+          return (
+            <div
+              data-slot="calendar"
+              ref={rootRef}
+              className={cn(className)}
+              {...props}
+            />
+          )
+        },
+        Chevron: ({ className, orientation, ...props }) => {
+          if (orientation === "left") {
+            return (
+              <ChevronLeftIcon className={cn("size-4", className)} {...props} />
+            )
+          }
+
+          if (orientation === "right") {
+            return (
+              <ChevronRightIcon
+                className={cn("size-4", className)}
+                {...props}
+              />
+            )
+          }
+
+          return (
+            <ChevronDownIcon className={cn("size-4", className)} {...props} />
+          )
+        },
+        DayButton: CalendarDayButton,
+        WeekNumber: ({ children, ...props }) => {
+          return (
+            <td {...props}>
+              <div className="flex size-[--cell-size] items-center justify-center text-center">
+                {children}
+              </div>
+            </td>
+          )
+        },
+        ...components,
+      }}
+      {...props}
+    />
+  )
+}
+
+function CalendarDayButton({
+  className,
+  day,
+  modifiers,
+  ...props
+}: React.ComponentProps<typeof DayButton>) {
+  const defaultClassNames = getDefaultClassNames()
+
+  const ref = React.useRef<HTMLButtonElement>(null)
+  React.useEffect(() => {
+    if (modifiers.focused) ref.current?.focus()
+  }, [modifiers.focused])
+
+  return (
+    <Button
+      ref={ref}
+      variant="ghost"
+      size="icon"
+      data-day={day.date.toLocaleDateString()}
+      data-selected-single={
+        modifiers.selected &&
+        !modifiers.range_start &&
+        !modifiers.range_end &&
+        !modifiers.range_middle
+      }
+      data-range-start={modifiers.range_start}
+      data-range-end={modifiers.range_end}
+      data-range-middle={modifiers.range_middle}
+      className={cn(
+        "data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 flex aspect-square h-auto w-full min-w-[--cell-size] flex-col gap-1 font-normal leading-none data-[range-end=true]:rounded-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] [&>span]:text-xs [&>span]:opacity-70",
+        defaultClassNames.day,
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Calendar, CalendarDayButton }

@@ -1,1 +1,30 @@
-YWx0ZXIgdGFibGUgcHVibGljLnNlcnZpY29zCiAgZHJvcCBjb25zdHJhaW50IHNlcnZpY29zX21pbnV0b3NfY2hlY2ssCiAgYWRkIGNvbnN0cmFpbnQgc2Vydmljb3NfbWludXRvc19jaGVjayBjaGVjayAobWludXRvcyBiZXR3ZWVuIDUgYW5kIDI2NDApOwoKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmFnZW5kYV9ob3JhcmlvKCkgcmV0dXJucyB0cmlnZ2VyCmxhbmd1YWdlIHBscGdzcWwgc2V0IHNlYXJjaF9wYXRoPScnIGFzICQkCmRlY2xhcmUKICBkdXJhY2FvIGludDsKICBpbmljaW9fbG9jYWwgdGltZXN0YW1wOwogIGZpbV9sb2NhbCB0aW1lc3RhbXA7CmJlZ2luCiAgaWYgdGdfb3AgPSAnSU5TRVJUJyB0aGVuCiAgICBzZWxlY3QgbWludXRvcyBpbnRvIHN0cmljdCBkdXJhY2FvIGZyb20gcHVibGljLnNlcnZpY29zIHdoZXJlIHVzZXJfaWQ9bmV3LnVzZXJfaWQgYW5kIGlkPW5ldy5zZXJ2aWNvX2lkOwogICAgbmV3LmZpbSA6PSBuZXcuaW5pY2lvICsgbWFrZV9pbnRlcnZhbChtaW5zPT5kdXJhY2FvKTsKICBlbHNpZiBuZXcuaW5pY2lvIGlzIGRpc3RpbmN0IGZyb20gb2xkLmluaWNpbyBvciBuZXcuc2Vydmljb19pZCBpcyBkaXN0aW5jdCBmcm9tIG9sZC5zZXJ2aWNvX2lkIHRoZW4KICAgIHNlbGVjdCBtaW51dG9zIGludG8gc3RyaWN0IGR1cmFjYW8gZnJvbSBwdWJsaWMuc2Vydmljb3Mgd2hlcmUgdXNlcl9pZD1uZXcudXNlcl9pZCBhbmQgaWQ9bmV3LnNlcnZpY29faWQ7CiAgICBuZXcuZmltIDo9IG5ldy5pbmljaW8gKyBtYWtlX2ludGVydmFsKG1pbnM9PmR1cmFjYW8pOwogIGVsc2UKICAgIG5ldy5maW0gOj0gb2xkLmZpbTsKICBlbmQgaWY7CgogIGluaWNpb19sb2NhbCA6PSBuZXcuaW5pY2lvIGF0IHRpbWUgem9uZSAnQW1lcmljYS9Gb3J0YWxlemEnOwogIGZpbV9sb2NhbCA6PSBuZXcuZmltIGF0IHRpbWUgem9uZSAnQW1lcmljYS9Gb3J0YWxlemEnOwogIGlmIGluaWNpb19sb2NhbDo6dGltZSA8IHRpbWUgJzA4OjAwJyBvciBpbmljaW9fbG9jYWw6OnRpbWUgPj0gdGltZSAnMTg6MDAnCiAgICBvciAobmV3LmZpbSAtIG5ldy5pbmljaW8gPD0gaW50ZXJ2YWwgJzEwIGhvdXJzJwogICAgICAgIGFuZCAoZmltX2xvY2FsOjpkYXRlIDw+IGluaWNpb19sb2NhbDo6ZGF0ZSBvciBmaW1fbG9jYWw6OnRpbWUgPiB0aW1lICcxODowMCcpKQogIHRoZW4gcmFpc2UgZXhjZXB0aW9uICdBdGVuZGltZW50byBmb3JhIGRvIGV4cGVkaWVudGUuJyB1c2luZyBlcnJjb2RlPScyMjAyMyc7CiAgZW5kIGlmOwogIHJldHVybiBuZXc7CmVuZCAkJDsNCg==
+alter table public.servicos
+  drop constraint servicos_minutos_check,
+  add constraint servicos_minutos_check check (minutos between 5 and 2640);
+
+create or replace function public.agenda_horario() returns trigger
+language plpgsql set search_path='' as $$
+declare
+  duracao int;
+  inicio_local timestamp;
+  fim_local timestamp;
+begin
+  if tg_op = 'INSERT' then
+    select minutos into strict duracao from public.servicos where user_id=new.user_id and id=new.servico_id;
+    new.fim := new.inicio + make_interval(mins=>duracao);
+  elsif new.inicio is distinct from old.inicio or new.servico_id is distinct from old.servico_id then
+    select minutos into strict duracao from public.servicos where user_id=new.user_id and id=new.servico_id;
+    new.fim := new.inicio + make_interval(mins=>duracao);
+  else
+    new.fim := old.fim;
+  end if;
+
+  inicio_local := new.inicio at time zone 'America/Fortaleza';
+  fim_local := new.fim at time zone 'America/Fortaleza';
+  if inicio_local::time < time '08:00' or inicio_local::time >= time '18:00'
+    or (new.fim - new.inicio <= interval '10 hours'
+        and (fim_local::date <> inicio_local::date or fim_local::time > time '18:00'))
+  then raise exception 'Atendimento fora do expediente.' using errcode='22023';
+  end if;
+  return new;
+end $$;

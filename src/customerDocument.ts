@@ -1,1 +1,18 @@
-ZXhwb3J0IGNvbnN0IGRvY3VtZW50UGF0dGVybj0vXig/OlswLTldezExfXxbQS1aMC05XXsxMn1bMC05XXsyfSkkLwoKZXhwb3J0IGZ1bmN0aW9uIGRvY3VtZW50Q2hhcmFjdGVycyh2YWx1ZTpzdHJpbmcpIHsKICByZXR1cm4gdmFsdWUudG9VcHBlckNhc2UoKS5yZXBsYWNlKC9bXkEtWjAtOV0vZywnJykKfQoKZXhwb3J0IGZ1bmN0aW9uIGZvcm1hdEN1c3RvbWVyRG9jdW1lbnQodmFsdWU6c3RyaW5nKSB7CiAgY29uc3QgY2hhcnM9ZG9jdW1lbnRDaGFyYWN0ZXJzKHZhbHVlKS5zbGljZSgwLDE0KQogIGNvbnN0IGNucGo9Y2hhcnMubGVuZ3RoPjExIHx8IC9bQS1aXS8udGVzdChjaGFycykKICBjb25zdCBzaXplcz1jbnBqP1syLDMsMyw0LDJdOlszLDMsMywyXQogIGNvbnN0IHNlcGFyYXRvcnM9Y25waj9bJycsJy4nLCcuJywnLycsJy0nXTpbJycsJy4nLCcuJywnLSddCiAgbGV0IHN0YXJ0PTAKICByZXR1cm4gc2l6ZXMubWFwKChzaXplLGluZGV4KT0+ewogICAgY29uc3QgcGFydD1jaGFycy5zbGljZShzdGFydCxzdGFydCtzaXplKQogICAgc3RhcnQrPXNpemUKICAgIHJldHVybiBwYXJ0ID8gc2VwYXJhdG9yc1tpbmRleF0rcGFydCA6ICcnCiAgfSkuam9pbignJykKfQo=
+export const documentPattern=/^(?:[0-9]{11}|[A-Z0-9]{12}[0-9]{2})$/
+
+export function documentCharacters(value:string) {
+  return value.toUpperCase().replace(/[^A-Z0-9]/g,'')
+}
+
+export function formatCustomerDocument(value:string) {
+  const chars=documentCharacters(value).slice(0,14)
+  const cnpj=chars.length>11 || /[A-Z]/.test(chars)
+  const sizes=cnpj?[2,3,3,4,2]:[3,3,3,2]
+  const separators=cnpj?['','.','.','/','-']:['','.','.','-']
+  let start=0
+  return sizes.map((size,index)=>{
+    const part=chars.slice(start,start+size)
+    start+=size
+    return part ? separators[index]+part : ''
+  }).join('')
+}

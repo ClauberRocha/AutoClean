@@ -1,1 +1,53 @@
-Y3JlYXRlIGZ1bmN0aW9uIHB1YmxpYy5ibG9xdWVhcl9zb2xpY2l0YWNhb19lbV9ob3JhcmlvX2NvbmZpcm1hZG8oKSByZXR1cm5zIHRyaWdnZXIKbGFuZ3VhZ2UgcGxwZ3NxbCBzZXQgc2VhcmNoX3BhdGg9JycgYXMgJCQKYmVnaW4KICAtLSBhZ2VuZGFfaG9yYXJpbyBhbmQgYWdlbmRhX3ZhZ2EgcnVuIGZpcnN0IGFuZCBjYWxjdWxhdGUgdGhlIGludGVydmFsIHVuZGVyIHRoZSBhZ2VuZGEgbG9jay4KICBpZiBuZXcuc3RhdHVzPSdwZW5kZW50ZScgYW5kIGV4aXN0cyAoCiAgICBzZWxlY3QgMSBmcm9tIHB1YmxpYy5hZ2VuZGFtZW50b3MgYQogICAgd2hlcmUgYS51c2VyX2lkPW5ldy51c2VyX2lkIGFuZCBhLnN0YXR1cyBpbiAoJ2NvbmZpcm1hZG8nLCdjb25jbHVpZG8nKQogICAgICBhbmQgdHN0enJhbmdlKGEuaW5pY2lvLGEuZmltLCdbKScpICYmIHRzdHpyYW5nZShuZXcuaW5pY2lvLG5ldy5maW0sJ1spJykKICApIHRoZW4KICAgIHJhaXNlIGV4Y2x1c2lvbl92aW9sYXRpb24gdXNpbmcgbWVzc2FnZT0nSsOhIGV4aXN0ZSB1bSBhdGVuZGltZW50byBjb25maXJtYWRvIG5lc3RlIGhvcsOhcmlvLic7CiAgZW5kIGlmOwogIHJldHVybiBuZXc7CmVuZCAkJDsKCmNyZWF0ZSB0cmlnZ2VyIGFnZW5kYV92YWxpZGFyX2NvbmZpcm1hZG8gYmVmb3JlIGluc2VydCBvbiBwdWJsaWMuYWdlbmRhbWVudG9zCmZvciBlYWNoIHJvdyBleGVjdXRlIGZ1bmN0aW9uIHB1YmxpYy5ibG9xdWVhcl9zb2xpY2l0YWNhb19lbV9ob3JhcmlvX2NvbmZpcm1hZG8oKTsKCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5ob3Jhcmlvc19kaXNwb25pdmVpcyhwX3NsdWcgdGV4dCxwX3NlcnZpY28gdXVpZCxwX2RhdGEgZGF0ZSxwX2RpYXMgaW50ZWdlcikKcmV0dXJucyB0YWJsZShpbmljaW8gdGltZXN0YW1wdHopCmxhbmd1YWdlIHNxbCBzdGFibGUgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGg9JycgYXMgJCQKICB3aXRoIGNhbmRpZGF0b3MgYXMgKAogICAgc2VsZWN0IG4udXNlcl9pZCxzLm1pbnV0b3MsCiAgICAgIChwX2RhdGErZC5kaWErdGltZSAnMDg6MDAnK21ha2VfaW50ZXJ2YWwobWlucz0+aC5taW51dG9zKSkgYXQgdGltZSB6b25lICdBbWVyaWNhL0ZvcnRhbGV6YScgYXMgaW5pY2lvCiAgICBmcm9tIHB1YmxpYy5uZWdvY2lvcyBuCiAgICBqb2luIHB1YmxpYy5zZXJ2aWNvcyBzIG9uIHMudXNlcl9pZD1uLnVzZXJfaWQgYW5kIHMuaWQ9cF9zZXJ2aWNvIGFuZCBzLmF0aXZvCiAgICBjcm9zcyBqb2luIGdlbmVyYXRlX3NlcmllcygwLGxlYXN0KGdyZWF0ZXN0KGNvYWxlc2NlKHBfZGlhcywxKSwxKSwzMSktMSkgZChkaWEpCiAgICBjcm9zcyBqb2luIGdlbmVyYXRlX3NlcmllcygwLDU4NSwxNSkgaChtaW51dG9zKQogICAgd2hlcmUgbi5zbHVnPXBfc2x1ZyBhbmQgcF9kYXRhIGJldHdlZW4gKG5vdygpIGF0IHRpbWUgem9uZSAnQW1lcmljYS9Gb3J0YWxlemEnKTo6ZGF0ZQogICAgICBhbmQgKG5vdygpIGF0IHRpbWUgem9uZSAnQW1lcmljYS9Gb3J0YWxlemEnKTo6ZGF0ZSs5MAogICAgICBhbmQgKHMubWludXRvcz42MDAgb3IgaC5taW51dG9zK3MubWludXRvczw9NjAwKQogICkKICBzZWxlY3QgYy5pbmljaW8gZnJvbSBjYW5kaWRhdG9zIGMKICBjcm9zcyBqb2luIGxhdGVyYWwgKAogICAgc2VsZWN0IGNvYWxlc2NlKGJvb2xfb3IoYS5zdGF0dXMgaW4gKCdjb25maXJtYWRvJywnY29uY2x1aWRvJykpLGZhbHNlKSBhcyBjb25maXJtYWRvLAogICAgICBjb3VudChkaXN0aW5jdCBhLnZhZ2FfYWdlbmRhKSBhcyB2YWdhc19vY3VwYWRhcwogICAgZnJvbSBwdWJsaWMuYWdlbmRhbWVudG9zIGEKICAgIHdoZXJlIGEudXNlcl9pZD1jLnVzZXJfaWQgYW5kIGEuc3RhdHVzPD4nY2FuY2VsYWRvJwogICAgICBhbmQgdHN0enJhbmdlKGEuaW5pY2lvLGEuZmltLCdbKScpICYmIHRzdHpyYW5nZShjLmluaWNpbyxjLmluaWNpbyttYWtlX2ludGVydmFsKG1pbnM9PmMubWludXRvcyksJ1spJykKICApIG9jdXBhY2FvCiAgd2hlcmUgYy5pbmljaW8+bm93KCkgYW5kIGMuaW5pY2lvPD1ub3coKStpbnRlcnZhbCAnOTAgZGF5cycKICAgIGFuZCBub3Qgb2N1cGFjYW8uY29uZmlybWFkbyBhbmQgb2N1cGFjYW8udmFnYXNfb2N1cGFkYXM8MgogIG9yZGVyIGJ5IGMuaW5pY2lvCiQkOwoKY3JlYXRlIGZ1bmN0aW9uIHB1YmxpYy5kaWFzX2Rpc3Bvbml2ZWlzKHBfc2x1ZyB0ZXh0LHBfc2VydmljbyB1dWlkLHBfZGF0YSBkYXRlLHBfZGlhcyBpbnRlZ2VyKQpyZXR1cm5zIHRhYmxlKGRpYSBkYXRlKQpsYW5ndWFnZSBzcWwgc3RhYmxlIHNldCBzZWFyY2hfcGF0aD0nJyBhcyAkJAogIHNlbGVjdCBkaXN0aW5jdCAoaC5pbmljaW8gYXQgdGltZSB6b25lICdBbWVyaWNhL0ZvcnRhbGV6YScpOjpkYXRlCiAgZnJvbSBwdWJsaWMuaG9yYXJpb3NfZGlzcG9uaXZlaXMocF9zbHVnLHBfc2VydmljbyxwX2RhdGEscF9kaWFzKSBoCiQkOwoKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMuZGlhc19kaXNwb25pdmVpcyh0ZXh0LHV1aWQsZGF0ZSxpbnRlZ2VyKSBmcm9tIHB1YmxpYzsKZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMuZGlhc19kaXNwb25pdmVpcyh0ZXh0LHV1aWQsZGF0ZSxpbnRlZ2VyKSB0byBhbm9uLGF1dGhlbnRpY2F0ZWQ7DQo=
+create function public.bloquear_solicitacao_em_horario_confirmado() returns trigger
+language plpgsql set search_path='' as $$
+begin
+  -- agenda_horario and agenda_vaga run first and calculate the interval under the agenda lock.
+  if new.status='pendente' and exists (
+    select 1 from public.agendamentos a
+    where a.user_id=new.user_id and a.status in ('confirmado','concluido')
+      and tstzrange(a.inicio,a.fim,'[)') && tstzrange(new.inicio,new.fim,'[)')
+  ) then
+    raise exclusion_violation using message='Já existe um atendimento confirmado neste horário.';
+  end if;
+  return new;
+end $$;
+
+create trigger agenda_validar_confirmado before insert on public.agendamentos
+for each row execute function public.bloquear_solicitacao_em_horario_confirmado();
+
+create or replace function public.horarios_disponiveis(p_slug text,p_servico uuid,p_data date,p_dias integer)
+returns table(inicio timestamptz)
+language sql stable security definer set search_path='' as $$
+  with candidatos as (
+    select n.user_id,s.minutos,
+      (p_data+d.dia+time '08:00'+make_interval(mins=>h.minutos)) at time zone 'America/Fortaleza' as inicio
+    from public.negocios n
+    join public.servicos s on s.user_id=n.user_id and s.id=p_servico and s.ativo
+    cross join generate_series(0,least(greatest(coalesce(p_dias,1),1),31)-1) d(dia)
+    cross join generate_series(0,585,15) h(minutos)
+    where n.slug=p_slug and p_data between (now() at time zone 'America/Fortaleza')::date
+      and (now() at time zone 'America/Fortaleza')::date+90
+      and (s.minutos>600 or h.minutos+s.minutos<=600)
+  )
+  select c.inicio from candidatos c
+  cross join lateral (
+    select coalesce(bool_or(a.status in ('confirmado','concluido')),false) as confirmado,
+      count(distinct a.vaga_agenda) as vagas_ocupadas
+    from public.agendamentos a
+    where a.user_id=c.user_id and a.status<>'cancelado'
+      and tstzrange(a.inicio,a.fim,'[)') && tstzrange(c.inicio,c.inicio+make_interval(mins=>c.minutos),'[)')
+  ) ocupacao
+  where c.inicio>now() and c.inicio<=now()+interval '90 days'
+    and not ocupacao.confirmado and ocupacao.vagas_ocupadas<2
+  order by c.inicio
+$$;
+
+create function public.dias_disponiveis(p_slug text,p_servico uuid,p_data date,p_dias integer)
+returns table(dia date)
+language sql stable set search_path='' as $$
+  select distinct (h.inicio at time zone 'America/Fortaleza')::date
+  from public.horarios_disponiveis(p_slug,p_servico,p_data,p_dias) h
+$$;
+
+revoke all on function public.dias_disponiveis(text,uuid,date,integer) from public;
+grant execute on function public.dias_disponiveis(text,uuid,date,integer) to anon,authenticated;
