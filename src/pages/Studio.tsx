@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { Link, Navigate, NavLink, useLocation } from 'react-router-dom'
 import { CalendarDays, Gauge, LogOut, Map, Moon, QrCode, Settings, Store, Sun, Wallet } from 'lucide-react'
 import { useTheme } from 'next-themes'
+import { useQuery } from '@tanstack/react-query'
 import { toast } from 'sonner'
-import { brandThemeStyle, db } from '../data'
+import { brandThemeStyle, db, result } from '../data'
 import { useBusiness, useSession } from '../session'
 import { Brand, Empty, Skeleton } from '../ui'
 import { Onboarding, SettingsPage } from './Business'
@@ -20,6 +21,11 @@ const nav = [
 export default function Studio() {
   const session = useSession()
   const business = useBusiness()
+  const profile = useQuery({
+    queryKey:[session?.user.id,'perfil-trial'],
+    enabled:!!session?.user.id,
+    queryFn:()=>result<{plano:string;trial_ends_at:string}>(db.from('profiles').select('plano,trial_ends_at').eq('id',session!.user.id).single()),
+  })
   const { pathname } = useLocation()
   const [leaving,setLeaving] = useState(false)
   const {resolvedTheme,setTheme} = useTheme()
@@ -44,6 +50,10 @@ export default function Studio() {
   if (business.isError) return <main className="shell py-8"><Empty title="Falha ao abrir seu estabelecimento" text="Tente carregar os dados novamente."><button className="btn" onClick={() => void business.refetch()}>Tentar novamente</button></Empty></main>
   if (!business.data) return pathname === '/onboarding' ? <Onboarding/> : <Navigate to="/onboarding" replace/>
   if (pathname === '/onboarding') return <Navigate to="/app" replace/>
+  const trialEnds=profile.data?.plano==='trial' ? new Date(profile.data.trial_ends_at) : undefined
+  const trialDays=trialEnds ? Math.max(0,Math.ceil((trialEnds.getTime()-Date.now())/86400000)) : undefined
+  if (profile.isError) return <main className="shell py-8"><Empty title="Não foi possível verificar seu plano" text="Recarregue a página para consultar o período de teste."><button className="btn" onClick={()=>void profile.refetch()}>Tentar novamente</button></Empty></main>
+  if (trialEnds && trialEnds.getTime()<=Date.now()) return <main className="shell grid min-h-screen place-items-center py-8"><section className="card max-w-lg space-y-4 text-center"><h1 className="heading">Seu período de teste expirou</h1><p className="text-muted-foreground">Os 7 dias gratuitos foram encerrados. Para continuar usando agenda, catálogo, financeiro e planos mensais, escolha um plano para sua conta.</p><div className="flex justify-center gap-2"><a className="btn" href="mailto:suporte@consulti.slz.br?subject=Ativar%20plano%20AutoClean">Solicitar ativação</a><button className="btn secondary" onClick={logout}>Sair</button></div></section></main>
   const publicUrl=`${location.origin}/${business.data.slug}/agendar`
   const qrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=420x420&format=png&data=${encodeURIComponent(publicUrl)}`
   return <div style={brandThemeStyle(business.data.cor)}>
@@ -63,6 +73,7 @@ export default function Studio() {
       </nav>
     </header>
     <main className="shell space-y-5 py-6 sm:py-9">
+      {trialDays!==undefined && <section role="status" className="card border-amber-300 bg-amber-50 text-amber-950"><strong>{trialDays===1?'Resta 1 dia do seu teste grátis':`Restam ${trialDays} dias do seu teste grátis`}</strong><p className="mt-1 text-sm">Aproveite para configurar seu catálogo e testar os agendamentos. Após o término, será necessário ativar um plano.</p></section>}
       {pathname === '/app' && <section className="card flex flex-wrap items-center gap-5">
         <img src={qrUrl} alt="QR Code do catálogo público" className="size-40 rounded-xl border border-border bg-white p-2"/>
         <div className="min-w-0 flex-1 space-y-2">
