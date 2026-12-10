@@ -60,6 +60,7 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
   const choice=watch('escolha')
   const date=watch('data')
   const transport=watch('modalidade')==='retirada'
+  const selectedPlan=catalog.planos.find(plan=>plan.id===choice)
   const sameAddress=watch('mesmoEndereco')
   const selectedService=catalog.servicos.find(s=>s.id===(catalog.planos.find(p=>p.id===choice)?.servico_id ?? choice))
   const availability=useQuery({
@@ -143,6 +144,11 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
     {prefill && <p className="text-sm text-muted-foreground sm:col-span-2">Preenchemos os dados do pedido anterior. Revise-os e escolha um novo horário.</p>}
     {prefillUnavailable && <p role="status" className="text-sm text-muted-foreground sm:col-span-2">O link de reagendamento está indisponível ou expirou. Você pode preencher os dados para solicitar outro horário.</p>}
     <label className="label sm:col-span-2"><span id="public-escolha">Lavagem ou plano</span><select aria-labelledby="public-escolha" className="field" required {...register('escolha',{onChange:()=>setValue('hora','')})}><option value="">Selecione</option><optgroup label="Lavagens avulsas">{catalog.servicos.map(s=><option key={s.id} value={s.id}>{s.nome} · {money(s.preco)} · {hours(s.minutos)} h</option>)}</optgroup><optgroup label="Planos mensais">{catalog.planos.map(p=><option key={p.id} value={p.id}>{p.nome} · {money(p.preco)}/mês · {p.lavagens} lavagens</option>)}</optgroup></select></label>
+    {selectedPlan && <aside className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm sm:col-span-2">
+      <strong className="block text-base">{selectedPlan.nome} · {money(selectedPlan.preco)}/mês</strong>
+      <p className="mt-1 text-muted-foreground">{selectedPlan.lavagens} lavagens de {catalog.servicos.find(service=>service.id===selectedPlan.servico_id)?.nome ?? 'serviço selecionado'} por ciclo.</p>
+      <p className="mt-2">Ao solicitar, o horário escolhido será a primeira lavagem do plano. Após a confirmação pelo estabelecimento, as demais lavagens serão organizadas na assinatura mensal.</p>
+    </aside>}
     {selectedService?.descricao && <p className="whitespace-pre-wrap break-words rounded-xl bg-muted p-3 text-sm sm:col-span-2">{selectedService.descricao}</p>}
     {selectedService && selectedService.minutos>600 && <p className="text-sm text-muted-foreground sm:col-span-2">Este serviço dura {hours(selectedService.minutos)} h corridas e pode terminar em outro dia.</p>}
     <fieldset className="grid min-w-0 gap-2 sm:col-span-2">
