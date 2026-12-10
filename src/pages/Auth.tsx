@@ -17,13 +17,14 @@ export default function Auth() {
   const signup = useLocation().pathname === '/signup'
   const session = useSession()
   const [showPassword,setShowPassword] = useState(false)
-  const {register,handleSubmit,formState:{errors,isSubmitting}} = useForm<Values>({resolver:zodResolver(schema)})
+  const {register,handleSubmit,reset,formState:{errors,isSubmitting}} = useForm<Values>({resolver:zodResolver(schema)})
   if (session) return <Navigate to="/app" replace/>
   const title = signup ? 'Comece seu teste grátis' : 'Entre na sua conta'
   async function submit(values:Values) {
     try {
       const {error} = signup ? await db.auth.signUp({...values, options:{emailRedirectTo:location.origin+'/onboarding'}}) : await db.auth.signInWithPassword(values)
       if (error) throw error
+      if(signup) reset()
       toast.success(signup ? 'Confira seu e-mail para confirmar a conta.' : 'Acesso realizado.')
     } catch {
       toast.error(signup ? 'Não foi possível criar sua conta. Confira os dados e tente novamente.' : 'Não foi possível entrar. Confira o e-mail, a senha e a confirmação do cadastro.')
