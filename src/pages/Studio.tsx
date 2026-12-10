@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, NavLink, useLocation } from 'react-router-dom'
-import { CalendarDays, Gauge, LogOut, Map, Moon, Settings, Store, Sun, Wallet } from 'lucide-react'
+import { CalendarDays, Gauge, LogOut, Map, Moon, QrCode, Settings, Store, Sun, Wallet } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { toast } from 'sonner'
 import { db } from '../data'
@@ -44,6 +44,8 @@ export default function Studio() {
   if (business.isError) return <main className="shell py-8"><Empty title="Falha ao abrir seu estabelecimento" text="Tente carregar os dados novamente."><button className="btn" onClick={() => void business.refetch()}>Tentar novamente</button></Empty></main>
   if (!business.data) return pathname === '/onboarding' ? <Onboarding/> : <Navigate to="/onboarding" replace/>
   if (pathname === '/onboarding') return <Navigate to="/app" replace/>
+  const publicUrl=`${location.origin}/${business.data.slug}/agendar`
+  const qrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=420x420&format=png&data=${encodeURIComponent(publicUrl)}`
   return <>
     <header className="border-b border-border bg-card">
       <div className="shell flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
@@ -61,6 +63,18 @@ export default function Studio() {
       </nav>
     </header>
     <main className="shell space-y-5 py-6 sm:py-9">
+      {pathname === '/app' && <section className="card flex flex-wrap items-center gap-5">
+        <img src={qrUrl} alt="QR Code do catálogo público" className="size-40 rounded-xl border border-border bg-white p-2"/>
+        <div className="min-w-0 flex-1 space-y-2">
+          <div className="flex items-center gap-2"><QrCode className="text-primary" aria-hidden/><h2 className="text-xl">QR Code do catálogo</h2></div>
+          <p className="text-sm text-muted-foreground">Deixe este código no balcão para o cliente abrir o catálogo e solicitar uma lavagem ou plano mensal.</p>
+          <p className="break-all text-sm font-medium">{publicUrl}</p>
+          <div className="flex flex-wrap gap-2">
+            <a className="btn secondary" href={qrUrl} download="qrcode-autoclean.png">Baixar QR Code</a>
+            <button type="button" className="btn secondary" onClick={()=>{void navigator.clipboard?.writeText(publicUrl);toast.success('Link do catálogo copiado.')}}>Copiar link</button>
+          </div>
+        </div>
+      </section>}
       {pathname === '/app' ? <Dashboard business={business.data}/> :
         pathname === '/app/catalogo' ? <CatalogPage/> :
         pathname === '/app/agenda' ? <Agenda key="agenda" businessName={business.data.nome} businessSlug={business.data.slug} logoUrl={business.data.logo_url}/> :
