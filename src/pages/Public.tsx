@@ -5,7 +5,7 @@ import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { db, result, money, hours, digits, day, bookingTime, availableBookingTimes, formatBrazilianPhone, type Catalog } from '../data'
+import { brandThemeStyle, db, result, money, hours, digits, day, bookingTime, availableBookingTimes, formatBrazilianPhone, type Catalog } from '../data'
 import { Brand, Empty, Page, Skeleton } from '../ui'
 import { documentCharacters, documentPattern, formatCustomerDocument } from '../customerDocument'
 import { PublicBookingDate } from '../components/PublicBookingDate'
@@ -126,7 +126,7 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
     } catch { toast.error('Não foi possível gerar o comprovante. Tente novamente.') }
     finally { setDownloading(false) }
   }
-  return <Page title={`Agendar em ${catalog.nome}`}><main className="shell max-w-3xl space-y-5 py-8"><Brand/><section className="card space-y-3 border-t-4" style={{borderTopColor:catalog.cor}}>
+  return <Page title={`Agendar em ${catalog.nome}`}><main style={brandThemeStyle(catalog.cor)} className="shell max-w-3xl space-y-5 py-8"><Brand/><section className="card space-y-3 border-t-4" style={{borderTopColor:catalog.cor}}>
     {catalog.logo_url && <img src={catalog.logo_url} alt="" loading="lazy" className="size-16 rounded-xl object-cover"/>}
     <h1 className="heading">{catalog.nome}</h1><p className="text-muted-foreground">São Luís, MA · 08h às 18h</p>
   </section>

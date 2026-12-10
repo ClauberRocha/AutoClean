@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import type { CSSProperties } from 'react'
 
 export const db = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY)
 export const digits = (value: string) => value.replace(/\D/g, '')
@@ -15,6 +16,20 @@ export function formatBrazilianPhone(value:string) {
   return `(${area}) ${number.slice(0,split)}${number.length>split ? `-${number.slice(split)}` : ''}`
 }
 export const money = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
+export function brandThemeStyle(hex:string):CSSProperties {
+  const value=hex.replace('#','')
+  const red=parseInt(value.slice(0,2),16)/255
+  const green=parseInt(value.slice(2,4),16)/255
+  const blue=parseInt(value.slice(4,6),16)/255
+  const max=Math.max(red,green,blue),min=Math.min(red,green,blue),lightness=(max+min)/2,delta=max-min
+  const saturation=delta===0?0:delta/(1-Math.abs(2*lightness-1))
+  let hue=0
+  if(delta) hue=max===red?60*(((green-blue)/delta)%6):max===green?60*((blue-red)/delta+2):60*((red-green)/delta+4)
+  if(hue<0) hue+=360
+  const primary=`${Math.round(hue)} ${Math.round(saturation*100)}% ${Math.max(25,Math.min(48,Math.round(lightness*100-8)))}%`
+  const foreground=lightness>0.62?'218 45% 13%':'0 0% 100%'
+  return {'--primary':primary,'--ring':primary,'--accent':`${Math.round(hue)} ${Math.round(saturation*70)}% 91%`,'--accent-foreground':`${Math.round(hue)} ${Math.round(saturation*90)}% 23%`,'--primary-foreground':foreground} as CSSProperties
+}
 const hourNumber = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 })
 export const hours = (minutes: number) => hourNumber.format(minutes / 60)
 export const maxServiceHours = 44

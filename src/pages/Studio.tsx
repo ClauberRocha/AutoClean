@@ -3,7 +3,7 @@ import { Link, Navigate, NavLink, useLocation } from 'react-router-dom'
 import { CalendarDays, Gauge, LogOut, Map, Moon, QrCode, Settings, Store, Sun, Wallet } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { toast } from 'sonner'
-import { db } from '../data'
+import { brandThemeStyle, db } from '../data'
 import { useBusiness, useSession } from '../session'
 import { Brand, Empty, Skeleton } from '../ui'
 import { Onboarding, SettingsPage } from './Business'
@@ -46,7 +46,7 @@ export default function Studio() {
   if (pathname === '/onboarding') return <Navigate to="/app" replace/>
   const publicUrl=`${location.origin}/${business.data.slug}/agendar`
   const qrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=420x420&format=png&data=${encodeURIComponent(publicUrl)}`
-  return <>
+  return <div style={brandThemeStyle(business.data.cor)}>
     <header className="border-b border-border bg-card">
       <div className="shell flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
         <Brand onLogout={logout} disabled={leaving}/>
@@ -83,5 +83,5 @@ export default function Studio() {
         pathname === '/configuracoes' ? <SettingsPage business={business.data}/> :
         <Empty title="Página indisponível" text="Volte à visão geral para continuar."><Link className="btn" to="/app">Visão geral</Link></Empty>}
     </main>
-  </>
+  </div>
 }
