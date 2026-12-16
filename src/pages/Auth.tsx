@@ -51,8 +51,10 @@ export default function Auth() {
       </div>}
       <Button className="btn" disabled={isSubmitting}>{forgot?'Enviar link de recuperação':signup?'Criar conta':'Entrar'}</Button>
     </form>
-    {!signup && !forgot && <button type="button" className="text-left font-semibold text-primary underline" onClick={()=>setForgot(true)}>Esqueci minha senha</button>}
-    {forgot ? <button type="button" className="font-semibold text-primary underline" onClick={()=>setForgot(false)}>Voltar para o login</button> : <Link className="font-semibold text-primary" to={signup?'/login':'/signup'}>{signup?'Já tenho conta':'Criar uma conta'}</Link>}
-    <a className="text-sm underline" href="https://consultisoftware.vercel.app/">Voltar para o site</a>
+    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-2 text-sm">
+      {!signup && !forgot && <button type="button" className="font-semibold text-primary underline" onClick={()=>setForgot(true)}>Esqueci minha senha</button>}
+      {forgot ? <button type="button" className="font-semibold text-primary underline" onClick={()=>setForgot(false)}>Voltar para o login</button> : <Link className="font-semibold text-primary underline" to={signup?'/login':'/signup'}>{signup?'Já tenho conta':'Criar uma conta'}</Link>}
+      <a className="underline" href="https://consultisoftware.vercel.app/">Voltar para o site</a>
+    </div>
   </section></main></Page>
 }

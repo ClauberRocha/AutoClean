@@ -28,25 +28,79 @@ declare
   pedido public.agendamentos;
   comprovante jsonb;
 begin
-  select a.* into pedido from public.agendamentos a
-  join public.negocios n on n.user_id=a.user_id
-  where a.id=p_id and n.slug=p_slug and a.aceita_comprovante_whatsapp
-    and a.status='pendente' and a.created_at > now()-interval '15 minutes'
-    and a.comprovante_whatsapp_tentado_em is null;
-  if not found then return null; end if;
-  perform pg_advisory_xact_lock(hashtextextended(pedido.user_id::text || ':' || pedido.telefone,0));
-  if exists(select 1 from public.agendamentos where user_id=pedido.user_id and telefone=pedido.telefone
-    and comprovante_whatsapp_tentado_em > now()-interval '1 minute') then return null; end if;
-  update public.agendamentos set comprovante_whatsapp_tentado_em=now()
-  where id=pedido.id and comprovante_whatsapp_tentado_em is null and status='pendente' and aceita_comprovante_whatsapp;
-  if not found then return null; end if;
-  select jsonb_build_object('id',pedido.id,'estabelecimento',n.nome,'servico',coalesce(p.nome,s.nome),
-    'inicio',pedido.inicio,'valor',pedido.valor,'mensal',pedido.plano_id is not null,'telefone',pedido.telefone,
-    'retirada_devolucao',pedido.retirada_devolucao)
-    into strict comprovante
-  from public.negocios n
-  join public.servicos s on s.user_id=n.user_id and s.id=pedido.servico_id
-  left join public.planos p on p.user_id=n.user_id and p.id=pedido.plano_id
-  where n.user_id=pedido.user_id;
-  return comprovante;
-end $$;
+  select a.* into pedido from public.agendamentos a…8182 tokens truncated…nconst reply=(status:string)=>Response.json({status},{headers:cors})
+
+async function loadLogo(baseUrl:string,logoUrl?:string) {
+  if(!logoUrl) return
+  try {
+    const {pathname}=new URL(logoUrl)
+    if(!/^\/storage\/v1\/object\/public\/logos\/[a-f0-9-]{36}\/[a-f0-9-]{36}\.(png|jpeg|webp)$/i.test(pathname)) return
+    const response=await fetch(new URL(pathname,baseUrl),{redirect:'error',signal:AbortSignal.timeout(3000)})
+    if(!response.ok) return
+    const bytes=new Uint8Array(await response.arrayBuffer())
+    if(bytes.length>2097152) return
+    if(!pathname.endsWith('.webp')) return bytes
+
+    const {decode,getWebpInfo}=await import('npm:@stacksjs/ts-webp@0.1.7')
+    const info=getWebpInfo(bytes)
+    if(!info || info.hasAnimation || info.width*info.height>1048576) return
+    const {width,height,data}=decode(bytes)
+    const {default:{PNG}}=await import('npm:pngjs@7.0.0')
+    const png=new PNG({width,height})
+    png.data.set(data)
+    return PNG.sync.write(png)
+  } catch {
+    return undefined
+  }
+}
+
+Deno.serve(async request=>{
+  if(request.method==='OPTIONS') return new Response(null,{headers:cors})
+  if(request.method!=='POST') return new Response(null,{status:405,headers:cors})
+  const body=await request.json().catch(()=>null)
+  if(typeof body?.id!=='string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(body.id)) return reply('unavailable')
+  const token=Deno.env.get('WHATSAPP_ACCESS_TOKEN')
+  const phoneId=Deno.env.get('WHATSAPP_PHONE_NUMBER_ID')
+  const template=Deno.env.get('WHATSAPP_RECEIPT_TEMPLATE')
+  const slug=Deno.env.get('WHATSAPP_BOOKING_SLUG')
+  const version=Deno.env.get('WHATSAPP_GRAPH_VERSION')
+  if(!token || !phoneId || !/^\d+$/.test(phoneId) || !template || !slug || !version || !/^v\d+\.\d+$/.test(version)) return reply('unavailable')
+
+  const baseUrl=Deno.env.get('SUPABASE_URL')!
+  const db=createClient(baseUrl,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{
+    auth:{persistSession:false,autoRefreshToken:false},
+  })
+  try {
+    const {data,error}=await db.rpc('reservar_envio_comprovante',{p_id:body.id,p_slug:slug})
+    if(error || !data) return reply('unavailable')
+    const receipt=data as BookingReceipt & {telefone:string}
+    const {data:business}=await db.from('negocios').select('logo_url').eq('slug',slug).maybeSingle()
+    const bytes=await createBookingReceipt(receipt,await loadLogo(baseUrl,business?.logo_url))
+    const filename=`comprovante-${receipt.id.slice(0,8)}.pdf`
+    const file=new Blob([new Uint8Array(bytes)],{type:'application/pdf'})
+    const media=new FormData()
+    media.set('messaging_product','whatsapp')
+    media.set('type','application/pdf')
+    media.set('file',file,filename)
+    const url=`https://graph.facebook.com/${version}/${phoneId}`
+    const headers={Authorization:`Bearer ${token}`}
+    const uploaded=await fetch(`${url}/media`,{method:'POST',headers,body:media,signal:AbortSignal.timeout(7000)})
+    if(!uploaded.ok) return reply('unavailable')
+    const {id:mediaId}=await uploaded.json()
+    if(!mediaId) return reply('unavailable')
+    const sent=await fetch(`${url}/messages`,{
+      method:'POST',headers:{...headers,'Content-Type':'application/json'},signal:AbortSignal.timeout(7000),
+      body:JSON.stringify({
+        messaging_product:'whatsapp',to:receipt.telefone,type:'template',
+        template:{name:template,language:{code:'pt_BR'},components:[
+          {type:'header',parameters:[{type:'document',document:{id:mediaId,filename}}]},
+        ]},
+      }),
+    })
+    if(!sent.ok || !(await sent.json()).messages?.[0]?.id) return reply('unavailable')
+    await db.from('agendamentos').update({comprovante_whatsapp_enviado_em:new Date().toISOString()}).eq('id',receipt.id)
+    return reply('submitted')
+  } catch {
+    return reply('unavailable')
+  }
+})
