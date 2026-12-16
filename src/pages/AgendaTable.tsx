@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { CalendarClock, Check, ChevronDown, ChevronRight, X } from 'lucide-react'
 import { BookingStatus } from '../components/BookingStatus'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table'
@@ -9,6 +9,15 @@ import { Empty, Skeleton } from '../ui'
 
 const sizes=[5,10,20,50]
 const normalize=(text:string)=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim()
+
+function Elapsed({start,end}:{start:string|null;end:string|null}) {
+  const [now,setNow]=useState(()=>Date.now())
+  useEffect(()=>{if(!start || end) return; const timer=window.setInterval(()=>setNow(Date.now()),1000); return ()=>window.clearInterval(timer)},[start,end])
+  if(!start) return <span className="text-muted-foreground">—</span>
+  const total=Math.max(0,Math.floor(((end?new Date(end).getTime():now)-new Date(start).getTime())/1000))
+  const h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=total%60
+  return <span className={end?'':'font-mono font-semibold text-primary'}>{h?`${h}h ${String(m).padStart(2,'0')}min`:`${m}min ${String(s).padStart(2,'0')}s`}</span>
+}
 
 export function AgendaTable({bookings,loading,failed,reload,period,periodControl,busy,confirm,cancel,suggest,details}:{
   bookings:Booking[];loading:boolean;failed:boolean;reload:()=>void;period:string;busy:boolean
@@ -59,7 +68,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
         <Table aria-label="Agendamentos do período">
           <TableHeader><TableRow>
             <TableHead scope="col">Detalhes</TableHead><TableHead scope="col">Cliente</TableHead>
-            <TableHead scope="col">Atendimento</TableHead><TableHead scope="col">Status e ações</TableHead>
+            <TableHead scope="col">Atendimento</TableHead><TableHead scope="col">Tempo</TableHead><TableHead scope="col">Status e ações</TableHead>
           </TableRow></TableHeader>
           <TableBody>{visible.map(row=>{
             const open=expanded===row.id
@@ -71,7 +80,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
                   {open?<ChevronDown size={18} aria-hidden/>:<ChevronRight size={18} aria-hidden/>}
                 </button></TableCell>
                 <TableCell>{row.cliente}{row.placa_veiculo && <span className="block text-xs text-muted-foreground">{row.placa_veiculo}</span>}</TableCell>
-                <TableCell><span className="whitespace-nowrap">{dateLabel(row.inicio)}</span><span className="block text-xs text-muted-foreground">{row.servicos.nome} · {row.bairros.nome}</span></TableCell>
+                <TableCell><span className="whitespace-nowrap">{dateLabel(row.inicio)}</span><span className="block text-xs text-muted-foreground">{row.servicos.nome} · {row.bairros.nome}</span></TableCell><TableCell><Elapsed start={row.entrada_real} end={row.conclusao_real}/></TableCell>
                 <TableCell><div className="flex min-w-36 flex-wrap items-center gap-1.5">
                   <div><BookingStatus status={row.status}/>
                     {payment && <p className={`mt-1 text-xs ${payment.status==='pendente'?'font-semibold text-destructive':'text-muted-foreground'}`}>{row.plano_id?'Mensalidade':'Pagamento'} · {paymentStatusLabels[payment.status]}</p>}
@@ -84,7 +93,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
                   </div>
                 </div></TableCell>
               </TableRow>
-              {open && <TableRow><TableCell colSpan={4} className="whitespace-normal bg-muted/30 p-4">{details(row)}</TableCell></TableRow>}
+              {open && <TableRow><TableCell colSpan={5} className="whitespace-normal bg-muted/30 p-4">{details(row)}</TableCell></TableRow>}
             </Fragment>
           })}</TableBody>
         </Table>
