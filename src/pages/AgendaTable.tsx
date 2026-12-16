@@ -26,7 +26,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
 }) {
   const [plate,setPlate]=useState('')
   const [customer,setCustomer]=useState('')
-  const [status,setStatus]=useState('confirmado')
+  const [status,setStatus]=useState('')
   const [size,setSize]=useState(10)
   const [pagination,setPagination]=useState({period,page:1})
   const [expanded,setExpanded]=useState<string>()
@@ -62,7 +62,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
     {loading ? <Skeleton/> : failed ?
       <Empty title="Falha ao carregar a agenda" text="Confira a conexão e tente novamente."><button type="button" className="btn" onClick={reload}>Recarregar</button></Empty> :
       !visible.length ? <Empty title="Nenhum agendamento encontrado" text="Escolha outro período ou mude os filtros.">
-      {(plate || customer || status!=='confirmado') && <button type="button" className="btn secondary" onClick={()=>{setPlate('');setCustomer('');setStatus('confirmado');goTo(1)}}>Limpar filtros</button>}
+      {(plate || customer || status) && <button type="button" className="btn secondary" onClick={()=>{setPlate('');setCustomer('');setStatus('');goTo(1)}}>Limpar filtros</button>}
       </Empty> : <>
       <div className="card !p-0">
         <Table aria-label="Agendamentos do período">
@@ -108,3 +108,4 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
       </>}
   </>
 }
+
