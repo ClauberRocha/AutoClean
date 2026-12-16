@@ -2589,140 +2589,30 @@ snapshots:
       '@rollup/rollup-linux-riscv64-gnu': 4.70.1
       '@rollup/rollup-linux-riscv64-musl': 4.70.1
       '@rollup/rollup-linux-s390x-gnu': 4.70.1
-      '@rollup/rollup-linux-x64-gnu': 4.70.1
-      '@rollup/rollup-linux-x64-musl': 4.70.1
-      '@rollup/rollup-openbsd-x64': 4.70.1
-      '@rollup/rollup-openharmony-arm64': 4.70.1
-      '@rollup/rollup-win32-arm64-msvc': 4.70.1
-      '@rollup/rollup-win32-ia32-msvc': 4.70.1
-      '@rollup/rollup-win32-x64-gnu': 4.70.1
-      '@rollup/rollup-win32-x64-msvc': 4.70.1
-      fsevents: 2.3.3
-
-  run-parallel@1.2.0:
-    dependencies:
-      queue-microtask: 1.2.3
-
-  scheduler@0.23.2:
-    dependencies:
-      loose-envify: 1.4.0
-
-  semver@6.3.2: {}
-
-  sonner@2.0.7(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
-    dependencies:
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-
-  source-map-js@1.3.0: {}
-
-  sucrase@3.35.1:
-    dependencies:
-      '@jridgewell/gen-mapping': 0.3.13
-      commander: 4.1.1
-      lines-and-columns: 1.2.4
-      mz: 2.7.0
-      pirates: 4.0.7
-      tinyglobby: 0.2.17
-      ts-interface-checker: 0.1.13
-
-  supports-preserve-symlinks-flag@1.0.0: {}
-
-  tailwind-merge@2.6.0: {}
-
-  tailwindcss@3.4.19:
-    dependencies:
-      '@alloc/quick-lru': 5.3.0
-      arg: 5.0.2
-      chokidar: 3.6.0
-      didyoumean: 1.2.2
-      dlv: 1.1.3
-      fast-glob: 3.3.3
-      glob-parent: 6.0.2
-      is-glob: 4.0.3
-      jiti: 1.21.7
-      lilconfig: 3.1.5
-      micromatch: 4.0.8
-      normalize-path: 3.0.0
-      object-hash: 3.0.0
-      picocolors: 1.1.1
-      postcss: 8.5.6
-      postcss-import: 15.1.0(postcss@8.5.6)
-      postcss-js: 4.1.0(postcss@8.5.6)
-      postcss-load-config: 6.0.1(jiti@1.21.7)(postcss@8.5.6)
-      postcss-nested: 6.2.0(postcss@8.5.6)
-      postcss-selector-parser: 6.1.6
-      resolve: 1.22.14
-      sucrase: 3.35.1
-    transitivePeerDependencies:
-      - tsx
-      - yaml
-
-  thenify-all@1.6.0:
-    dependencies:
-      thenify: 3.3.1
-
-  thenify@3.3.1:
-    dependencies:
-      any-promise: 1.3.0
-
-  tinyglobby@0.2.17:
-    dependencies:
-      fdir: 6.5.0(picomatch@4.0.7)
-      picomatch: 4.0.7
-
-  to-regex-range@5.0.1:
-    dependencies:
-      is-number: 7.0.0
-
-  ts-interface-checker@0.1.13: {}
-
-  tslib@1.14.1: {}
-
-  tslib@2.8.1: {}
-
-  typescript@5.9.3: {}
-
-  undici-types@8.9.0: {}
-
-  update-browserslist-db@1.4.0(browserslist@4.29.6):
-    dependencies:
-      browserslist: 4.29.6
-      escalade: 3.2.0
-      picocolors: 1.1.1
-
-  use-callback-ref@1.3.3(@types/react@18.3.27)(react@18.3.1):
-    dependencies:
-      react: 18.3.1
-      tslib: 2.8.1
-    optionalDependencies:
-      '@types/react': 18.3.27
-
-  use-sidecar@1.1.3(@types/react@18.3.27)(react@18.3.1):
-    dependencies:
-      detect-node-es: 1.1.0
-      react: 18.3.1
-      tslib: 2.8.1
-    optionalDependencies:
-      '@types/react': 18.3.27
-
-  util-deprecate@1.0.2: {}
-
-  vite@6.4.1(@types/node@26.6.11)(jiti@1.21.7):
-    dependencies:
-      esbuild: 0.25.12
-      fdir: 6.5.0(picomatch@4.0.7)
-      picomatch: 4.0.7
-      postcss: 8.5.6
-      rollup: 4.70.1
-      tinyglobby: 0.2.17
-    optionalDependencies:
-      '@types/node': 26.6.11
-      fsevents: 2.3.3
-      jiti: 1.21.7
-
-  ws@8.23.1: {}
-
-  yallist@3.1.1: {}
-
-  zod@3.25.76: {}
+      '@rollup/r…8154 tokens truncated…confirmacao',{p_id:id,p_dono:user.id,p_slug:slug})
+    if(error || !data) return reply('unavailable')
+    const booking=data as {telefone:string;inicio:string;estabelecimento:string}
+    const start=new Date(booking.inicio)
+    const values=[
+      booking.estabelecimento.replace(/\s+/g,' ').trim(),
+      new Intl.DateTimeFormat('pt-BR',{timeZone,dateStyle:'short'}).format(start),
+      new Intl.DateTimeFormat('pt-BR',{timeZone,timeStyle:'short'}).format(start),
+    ]
+    const response=await fetch(`https://graph.facebook.com/${version}/${phoneId}/messages`,{
+      method:'POST',
+      headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},
+      signal:AbortSignal.timeout(7000),
+      body:JSON.stringify({
+        messaging_product:'whatsapp',to:booking.telefone,type:'template',
+        template:{name:template,language:{code:'pt_BR'},components:[
+          {type:'body',parameters:values.map(text=>({type:'text',text}))},
+        ]},
+      }),
+    })
+    if(!response.ok || !(await response.json()).messages?.[0]?.id) return reply('unavailable')
+    await db.from('agendamentos').update({confirmacao_whatsapp_enviada_em:new Date().toISOString()}).eq('id',id).eq('user_id',user.id)
+    return reply('submitted')
+  } catch {
+    return reply('unavailable')
+  }
+})
