@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react'
+import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
@@ -39,9 +39,19 @@ export function SettingsPage({business}:{business:Business}) {
       <div className="flex flex-wrap gap-2"><button className="btn" onClick={copy}>Copiar link</button>
         <a className="btn secondary" target="_blank" rel="noopener noreferrer" href={whatsapp(business.telefone,`Agende sua lavagem em ${publicUrl}`)}>Abrir WhatsApp</a></div>
     </section>
+    <Washers/>
     <section className="card space-y-3"><h2>Conta e plano</h2><p className="break-all">{session!.user.email}</p>
       {profile.isPending ? <Skeleton/> : profile.isError ? <button className="btn secondary" onClick={()=>void profile.refetch()}>Recarregar plano</button> : <p>{profile.data.plano==='trial' ? `Teste grátis até ${dateLabel(profile.data.trial_ends_at)}` : `Plano ${profile.data.plano}`} · R$ 99 a R$ 179/mês</p>}
     </section></Page>
+}
+
+function Washers() {
+  const id=useSession()!.user.id
+  const cache=useQueryClient()
+  const [name,setName]=useState(''),[phone,setPhone]=useState(''),[commission,setCommission]=useState('')
+  const query=useQuery({queryKey:[id,'lavadores'],queryFn:()=>result<{id:string;nome:string;telefone:string;comissao:number}[]>(db.from('lavadores').select('id,nome,telefone,comissao').eq('user_id',id).eq('ativo',true).order('nome'))})
+  async function add(event:FormEvent){event.preventDefault();try{await result(db.from('lavadores').insert({user_id:id,nome:name.trim(),telefone:digits(phone),comissao:Number(commission)||0}));setName('');setPhone('');setCommission('');await cache.invalidateQueries({queryKey:[id,'lavadores']});toast.success('Lavador cadastrado.')}catch{toast.error('Não foi possível cadastrar o lavador.')}}
+  return <section className="card space-y-4"><h2>Lavadores</h2><form className="grid gap-3 sm:grid-cols-3" onSubmit={add}><label className="label">Nome<input className="field" required value={name} onChange={e=>setName(e.target.value)}/></label><label className="label">Telefone<input className="field" required value={phone} onChange={e=>setPhone(e.target.value)}/></label><label className="label">Comissão (%)<input className="field" type="number" min="0" max="100" step="0.01" required value={commission} onChange={e=>setCommission(e.target.value)}/></label><button className="btn sm:col-span-3">Cadastrar lavador</button></form>{query.data?.map(item=><p key={item.id} className="text-sm">{item.nome} · {item.telefone} · Comissão {item.comissao}%</p>)}</section>
 }
 
 function BusinessEditor({business}:{business?:Business}) {

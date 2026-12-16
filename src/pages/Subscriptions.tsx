@@ -18,7 +18,7 @@ export function Subscriptions({openPayment}:{openPayment:(bookingId:string)=>voi
     const charges=await Promise.all(bookings.map(async booking=>({booking,charge:await loadCharge(booking.id)})))
     return subscriptions.map(item=>({
       ...item,
-      paymentStatus:charges.find(({booking})=>booking.assinatura_id===item.id && booking.inicio===item.inicio_ciclo)?.charge?.status
+      paymentStatus:charges.find(({booking})=>booking.assinatura_id===item.id)?.charge?.status
     }))
   }})
   async function openMonthlyPayment(item:Subscription) {

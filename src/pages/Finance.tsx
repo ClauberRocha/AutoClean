@@ -51,6 +51,10 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
       }
     },
   })
+  const completedQuery=useQuery({
+    queryKey:[id,'financeiro','atendimentos-realizados',start,end],
+    queryFn:()=>result<{id:string}[]>(db.from('agendamentos').select('id').eq('status','concluido').gte('inicio',`${start}T00:00:00-03:00`).lt('inicio',`${format(addDays(parseISO(end),1),'yyyy-MM-dd')}T00:00:00-03:00`)),
+  })
   const rows=query.data ?? []
   const filtered=status?rows.filter(row=>row.status===status):rows
   const pages=Math.max(1,Math.ceil(filtered.length/size))
@@ -61,7 +65,7 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
     received:totals.received+Number(row.valor_pago),
     due:totals.due+(row.agendamentos.status==='cancelado'?0:Number(row.saldo)),
   }),{received:0,due:0})
-  const completedCount=rows.filter(row=>row.agendamentos.status==='concluido').length
+  const completedCount=completedQuery.data?.length ?? 0
 
   return <Page title="Financeiro">
     <h1 className="heading">Financeiro</h1>
