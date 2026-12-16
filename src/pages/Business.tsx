@@ -46,7 +46,7 @@ export function SettingsPage({business}:{business:Business}) {
     </section></Page>
 }
 
-function Washers() {
+export function Washers() {
   const id=useSession()!.user.id
   const cache=useQueryClient()
   const [name,setName]=useState(''),[phone,setPhone]=useState(''),[commission,setCommission]=useState(''),[commissionType,setCommissionType]=useState<'percentual'|'fixa'>('percentual'),[editing,setEditing]=useState<string>(),[password,setPassword]=useState('')
