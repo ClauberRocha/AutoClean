@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, NavLink, useLocation } from 'react-router-dom'
 import { CalendarDays, Gauge, LogOut, Map, Moon, QrCode, Settings, Store, Sun, Wallet, ClipboardList } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { brandThemeStyle, db, result } from '../data'
 import { useBusiness, useSession } from '../session'
@@ -22,6 +22,7 @@ const nav = [
 export default function Studio() {
   const session = useSession()
   const business = useBusiness()
+  const cache = useQueryClient()
   const profile = useQuery({
     queryKey:[session?.user.id,'perfil-trial'],
     enabled:!!session?.user.id,
@@ -37,7 +38,9 @@ export default function Studio() {
     try {
       const {error} = await db.auth.signOut({scope:'global'})
       if (error) throw error
+      cache.clear()
       toast.success('Sessões encerradas em todos os dispositivos.')
+      window.location.replace('/login')
     } catch {
       toast.error('Não foi possível encerrar a sessão. Tente novamente.')
     } finally {
