@@ -20,6 +20,7 @@ import { ServiceCompletion } from './ServiceCompletion'
 import { BookingDetails } from './BookingDetails'
 import { AgendaTable } from './AgendaTable'
 import { PaymentDrawer } from './PaymentDrawer'
+import { ManualBooking } from './ManualBooking'
 import { chargeKey, loadCharge } from '../payments'
 
 const columns='id,cliente,cliente_documento,placa_veiculo,modelo_veiculo,telefone,endereco,inicio,fim,reserva_inicio,reserva_fim,retirada_devolucao,endereco_devolucao,status,valor,servico_id,bairro_id,plano_id,aceita_confirmacao_whatsapp,aceita_conclusao_whatsapp,conclusao_whatsapp_enviada_em,entrada_real,conclusao_real,servicos!inner(nome,minutos),bairros!inner(nome),cobrancas(status)'
@@ -124,6 +125,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
   const [settlement,setSettlement]=useState<Booking>()
   const [paymentBookingId,setPaymentBookingId]=useState<string>()
   const [confirmationPrompt,setConfirmationPrompt]=useState<Booking>()
+  const [manualBooking,setManualBooking]=useState(false)
   const [advice,setAdvice]=useState<RouteAdvice>()
   const [analysisDay,setAnalysisDay]=useState<string>()
   const query=useBookings(date,days)
@@ -208,6 +210,8 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
     setAdvice(undefined)
   }}/>
   return <Page title={title}><h1 className="heading">{title}</h1>
+    {!route && <button type="button" className="btn" onClick={()=>setManualBooking(true)}>Novo atendimento manual</button>}
+    {!route && <ManualBooking open={manualBooking} close={()=>setManualBooking(false)}/>} 
     {alternative && businessSlug && <BookingAlternatives booking={alternative} slug={businessSlug} close={()=>setAlternative(undefined)}/>}
     {completion && <ServiceCompletion booking={completion} busy={busy} close={()=>setCompletion(undefined)}
       confirm={entry=>void update(completion,'concluido',entry)}/>}
