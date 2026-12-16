@@ -125,6 +125,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
   const [settlement,setSettlement]=useState<Booking>()
   const [paymentBookingId,setPaymentBookingId]=useState<string>()
   const [confirmationPrompt,setConfirmationPrompt]=useState<Booking>()
+  const [cancelPrompt,setCancelPrompt]=useState<Booking>()
   const [manualBooking,setManualBooking]=useState(false)
   const [advice,setAdvice]=useState<RouteAdvice>()
   const [analysisDay,setAnalysisDay]=useState<string>()
@@ -237,6 +238,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
         </div>
       </DialogContent>
     </Dialog>}
+    {cancelPrompt && <Dialog open onOpenChange={open=>{if(!open) setCancelPrompt(undefined)}}><DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl"><DialogTitle>Cancelar atendimento?</DialogTitle><DialogDescription>O atendimento de {cancelPrompt.cliente} será cancelado e o horário ficará disponível novamente.</DialogDescription><div className="flex justify-end gap-2"><button type="button" className="btn secondary" onClick={()=>setCancelPrompt(undefined)}>Voltar</button><button type="button" className="btn bg-destructive text-destructive-foreground" disabled={busy} onClick={()=>{void update(cancelPrompt,'cancelado');setCancelPrompt(undefined)}}>Confirmar cancelamento</button></div></DialogContent></Dialog>}
     {route ? <>
       {period}
       <div className="flex flex-wrap items-end gap-3">
@@ -260,7 +262,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
     </> : <>
       <section className="space-y-4">
         <AgendaTable bookings={rows} loading={query.isPending} failed={query.isError} reload={()=>void query.refetch()}
-          period={date+end} periodControl={period} busy={busy} confirm={row=>void update(row,'confirmado')} cancel={row=>void update(row,'cancelado')}
+          period={date+end} periodControl={period} busy={busy} confirm={row=>void update(row,'confirmado')} cancel={row=>setCancelPrompt(row)}
           suggest={row=>{if(businessSlug) setAlternative(row)}}
           details={row=><BookingDetails booking={row} businessName={businessName}
             actions={{busy,recordEntry:()=>void recordEntry(row),complete:()=>setCompletion(row),openPayment:()=>setPaymentBookingId(row.id)}}/>}/>
