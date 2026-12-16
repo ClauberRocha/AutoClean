@@ -25,7 +25,7 @@ export function BookingDetails({booking:row,businessName,actions}:{booking:Booki
     {actions && <div className="flex flex-wrap gap-2">
       {row.status==='confirmado' && !row.entrada_real && <button type="button" className="btn secondary" disabled={actions.busy} onClick={actions.recordEntry}>Registrar entrada</button>}
       {row.status==='confirmado' && <button type="button" className="btn" disabled={actions.busy} onClick={actions.complete}>Concluir</button>}
-      {row.status==='concluido' && row.conclusao_real && !row.conclusao_whatsapp_enviada_em && <a className="btn secondary" target="_blank" rel="noopener noreferrer"
+      {row.status==='concluido' && row.conclusao_real && <a className="btn secondary" target="_blank" rel="noopener noreferrer"
         href={whatsapp(row.telefone,`Olá, ${row.cliente}! Tudo bem? O serviço do seu veículo foi concluído.${row.retirada_devolucao?'':' Seu veículo está pronto e aguardando você no estabelecimento.'} Obrigado pela preferência!`)}>Avisar cliente no WhatsApp</a>}
       {row.status==='confirmado' && <a className="btn secondary" target="_blank" rel="noopener noreferrer" href={confirmationLink(row,businessName)}>Enviar confirmação</a>}
       <a className="btn secondary" target="_blank" rel="noopener noreferrer" href={whatsapp(row.telefone,row.status==='concluido'? `Olá, ${row.cliente}! Como foi sua experiência com a lavagem?`:`Olá, ${row.cliente}! Aqui é do lava-jato. Podemos falar sobre sua lavagem prevista para ${dateLabel(row.inicio)}?`)}>{row.status==='concluido'?'Pedir avaliação':'Enviar lembrete'}</a>
@@ -34,3 +34,4 @@ export function BookingDetails({booking:row,businessName,actions}:{booking:Booki
       <BookingPaymentAction bookingId={row.id} monthly={!!row.plano_id} open={actions.openPayment}/>}
   </div>
 }
+
