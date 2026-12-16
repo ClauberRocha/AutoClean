@@ -61,6 +61,7 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
     received:totals.received+Number(row.valor_pago),
     due:totals.due+(row.agendamentos.status==='cancelado'?0:Number(row.saldo)),
   }),{received:0,due:0})
+  const completedCount=rows.filter(row=>row.agendamentos.status==='concluido').length
 
   return <Page title="Financeiro">
     <h1 className="heading">Financeiro</h1>
@@ -84,7 +85,8 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
     {query.isPending?<Skeleton/>:query.isError?
       <Empty title="Não foi possível carregar o financeiro" text="Confira a conexão e tente novamente."><button type="button" className="btn" onClick={()=>void query.refetch()}>Recarregar</button></Empty>:
       <>
-        <section aria-label="Resumo do período" className="grid gap-3 sm:grid-cols-2">
+        <section aria-label="Resumo do período" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <Card className="card"><h2 className="text-sm text-muted-foreground">Atendimentos realizados</h2><p className="text-2xl font-bold">{completedCount}</p></Card>
           <Card className="card"><h2 className="text-sm text-muted-foreground">Recebido</h2><p className="text-2xl font-bold">{money(amounts.received)}</p></Card>
           <Card className="card"><h2 className="text-sm text-muted-foreground">A receber</h2><p className="text-2xl font-bold">{money(amounts.due)}</p></Card>
         </section>
