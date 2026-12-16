@@ -40,18 +40,6 @@ begin
     and a.comprovante_whatsapp_tentado_em is null;
   if not found then return null; end if;
   perform pg_advisory_xact_lock(hashtextextended(pedido.user_id::text || ':' || pedido.telefone,0));
-  if exists(select 1 from public.agenda…7689 tokens truncated…rch_path='' as $$
-declare
-  pedido public.agendamentos;
-  comprovante jsonb;
-begin
-  select a.* into pedido from public.agendamentos a
-  join public.negocios n on n.user_id=a.user_id
-  where a.id=p_id and n.slug=p_slug and a.aceita_comprovante_whatsapp
-    and a.status='pendente' and a.created_at > now()-interval '15 minutes'
-    and a.comprovante_whatsapp_tentado_em is null;
-  if not found then return null; end if;
-  perform pg_advisory_xact_lock(hashtextextended(pedido.user_id::text || ':' || pedido.telefone,0));
   if exists(select 1 from public.agendamentos where user_id=pedido.user_id and telefone=pedido.telefone
     and comprovante_whatsapp_tentado_em > now()-interval '1 minute') then return null; end if;
   update public.agendamentos set comprovante_whatsapp_tentado_em=now()
@@ -60,7 +48,7 @@ begin
   select jsonb_build_object('id',pedido.id,'estabelecimento',n.nome,'servico',coalesce(p.nome,s.nome),
     'inicio',pedido.inicio,'valor',pedido.valor,'mensal',pedido.plano_id is not null,'telefone',pedido.telefone,
     'retirada_devolucao',pedido.retirada_devolucao,
-    'placa_veiculo',pedido.placa_veiculo,'modelo_veiculo',pedido.modelo_veiculo)
+    'placa_veiculo',pedido.placa_veiculo,'modelo_veiculo',pedido.modelo_veiculo,'cliente',pedido.cliente)
     into strict comprovante
   from public.negocios n
   join public.servicos s on s.user_id=n.user_id and s.id=pedido.servico_id

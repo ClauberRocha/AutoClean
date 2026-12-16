@@ -11,18 +11,22 @@ import { db } from '../data'
 import { useSession } from '../session'
 import { Brand, Page } from '../ui'
 
-const schema = z.object({email:z.string().email('Informe um e-mail válido.'),password:z.string().min(8,'A senha precisa ter pelo menos 8 caracteres.')})
+const schema = z.object({email:z.string().email('Informe um e-mail válido.'),password:z.string().optional()})
 type Values = z.infer<typeof schema>
 export default function Auth() {
   const signup = useLocation().pathname === '/signup'
   const session = useSession()
   const [showPassword,setShowPassword] = useState(false)
+  const [forgot,setForgot] = useState(false)
   const {register,handleSubmit,reset,formState:{errors,isSubmitting}} = useForm<Values>({resolver:zodResolver(schema)})
   if (session) return <Navigate to="/app" replace/>
-  const title = signup ? 'Comece seu teste grátis' : 'Entre na sua conta'
+  const title = forgot ? 'Recupere sua senha' : signup ? 'Comece seu teste grátis' : 'Entre na sua conta'
   async function submit(values:Values) {
     try {
-      const {error} = signup ? await db.auth.signUp({...values, options:{emailRedirectTo:location.origin+'/onboarding'}}) : await db.auth.signInWithPassword(values)
+      if(forgot) { const {error}=await db.auth.resetPasswordForEmail(values.email,{redirectTo:location.origin+'/login'}); if(error) throw error; toast.success('Enviamos as instruções para seu e-mail.'); return }
+      if(!values.password || values.password.length<8) { toast.error('A senha precisa ter pelo menos 8 caracteres.'); return }
+      const password=values.password
+      const {error} = signup ? await db.auth.signUp({email:values.email,password, options:{emailRedirectTo:location.origin+'/onboarding'}}) : await db.auth.signInWithPassword({email:values.email,password})
       if (error) throw error
       if(signup) reset()
       toast.success(signup ? 'Confira seu e-mail para confirmar a conta.' : 'Acesso realizado.')
@@ -34,7 +38,7 @@ export default function Auth() {
     <Brand/><h1 className="heading">{title}</h1>
     <form className="grid gap-3" onSubmit={handleSubmit(submit)} noValidate>
       <label className="label">E-mail<Input className="field" type="email" autoComplete="email" {...register('email')}/><span className="text-destructive">{errors.email?.message}</span></label>
-      <div className="label">
+      {!forgot && <div className="label">
         <label htmlFor="auth-password">Senha</label>
         <div className="relative">
           <Input id="auth-password" className="field pr-12" type={showPassword?'text':'password'} autoComplete={signup?'new-password':'current-password'} {...register('password')}/>
@@ -44,9 +48,11 @@ export default function Auth() {
           </button>
         </div>
         <span className="text-destructive">{errors.password?.message}</span>
-      </div>
-      <Button className="btn" disabled={isSubmitting}>{signup?'Criar conta':'Entrar'}</Button>
+      </div>}
+      <Button className="btn" disabled={isSubmitting}>{forgot?'Enviar link de recuperação':signup?'Criar conta':'Entrar'}</Button>
     </form>
-    <Link className="font-semibold text-primary" to={signup?'/login':'/signup'}>{signup?'Já tenho conta':'Criar uma conta'}</Link>
+    {!signup && !forgot && <button type="button" className="text-left font-semibold text-primary underline" onClick={()=>setForgot(true)}>Esqueci minha senha</button>}
+    {forgot ? <button type="button" className="font-semibold text-primary underline" onClick={()=>setForgot(false)}>Voltar para o login</button> : <Link className="font-semibold text-primary" to={signup?'/login':'/signup'}>{signup?'Já tenho conta':'Criar uma conta'}</Link>}
+    <a className="text-sm underline" href="https://consultisoftware.vercel.app/">Voltar para o site</a>
   </section></main></Page>
 }
