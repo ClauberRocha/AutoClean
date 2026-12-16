@@ -1,26 +1,3 @@
-
-> autoclean@0.1.0 build
-> tsc --noEmit && vite build
-
-vite v6.4.1 building for production...
-transforming...
-✓ 3045 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                           0.72 kB │ gzip:   0.40 kB
-dist/assets/index-D6ES6rXR.css           39.83 kB │ gzip:   7.22 kB
-dist/assets/eye-Cwa9WJMB.js               0.98 kB │ gzip:   0.46 kB
-dist/assets/paymentReceipt-Bu0FsOvI.js    1.62 kB │ gzip:   0.97 kB
-dist/assets/Info-DFDp7gIp.js              1.64 kB │ gzip:   0.84 kB
-dist/assets/Auth-z6u5mb6M.js              3.91 kB │ gzip:   1.77 kB
-dist/assets/Home-B_m7bxE1.js              5.78 kB │ gzip:   2.09 kB
-dist/assets/Public-Ccs7wvfO.js           17.75 kB │ gzip:   6.06 kB
-dist/assets/types-D4Qh9Bij.js           108.30 kB │ gzip:  31.34 kB
-dist/assets/receiptLogo-C0kcXeLO.js     128.09 kB │ gzip:  39.27 kB
-dist/assets/Studio-DlOtmh4Z.js          163.79 kB │ gzip:  50.09 kB
-dist/assets/index-BSmLuBwy.js           427.26 kB │ gzip: 125.68 kB
-dist/assets/receipt-Czc0ZLkK.js         433.48 kB │ gzip: 179.54 kB
-✓ built in 9.43s
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
