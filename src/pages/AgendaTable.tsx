@@ -19,10 +19,11 @@ function Elapsed({start,end}:{start:string|null;end:string|null}) {
   return <span className={end?'':'font-mono font-semibold text-primary'}>{h?`${h}h ${String(m).padStart(2,'0')}min`:`${m}min ${String(s).padStart(2,'0')}s`}</span>
 }
 
-export function AgendaTable({bookings,loading,failed,reload,period,periodControl,busy,confirm,cancel,suggest,details}:{
+export function AgendaTable({bookings,loading,failed,reload,period,periodControl,busy,confirm,cancel,suggest,details,washers,assignWasher}:{
   bookings:Booking[];loading:boolean;failed:boolean;reload:()=>void;period:string;busy:boolean
   periodControl:ReactNode
   confirm:(row:Booking)=>void;cancel:(row:Booking)=>void;suggest:(row:Booking)=>void;details:(row:Booking)=>ReactNode
+  washers:Array<{id:string;nome:string}>;assignWasher:(row:Booking,value:string)=>void
 }) {
   const [plate,setPlate]=useState('')
   const [customer,setCustomer]=useState('')
@@ -83,6 +84,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
                 <TableCell><span className="whitespace-nowrap">{dateLabel(row.inicio)}</span><span className="block text-xs text-muted-foreground">{row.servicos.nome} · {row.bairros.nome}</span></TableCell><TableCell><Elapsed start={row.entrada_real} end={row.conclusao_real}/></TableCell>
                 <TableCell><div className="flex min-w-36 flex-wrap items-center gap-1.5">
                   <div><BookingStatus status={row.status}/>
+                    {row.status!=='cancelado' && <select className="field mt-1 h-8 min-w-32 py-1 text-xs" aria-label={`Lavador de ${row.cliente}`} value={row.lavador_id ?? ''} onChange={event=>assignWasher(row,event.target.value)}><option value="">Selecionar lavador</option>{washers.map(washer=><option key={washer.id} value={washer.id}>{washer.nome}</option>)}</select>}
                     {row.status==='cancelado' ? <p className="mt-1 text-xs font-semibold text-muted-foreground">Cancelado · sem cobrança ativa</p> : payment && <p className={`mt-1 text-xs ${payment.status==='pendente'?'font-semibold text-destructive':'text-muted-foreground'}`}>{row.plano_id?'Mensalidade':'Pagamento'} · {paymentStatusLabels[payment.status]}</p>}
                     {row.plano_id && Number(row.valor)===0 && <p className="mt-1 text-xs text-muted-foreground">Incluída no plano</p>}
                   </div>
@@ -108,4 +110,3 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
       </>}
   </>
 }
-
