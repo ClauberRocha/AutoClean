@@ -36,6 +36,7 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
   const [requestedPage,setPage]=useState(1)
   const [selected,setSelected]=useState<string>()
   const [showAmounts,setShowAmounts]=useState(false)
+  const clearFilters=()=>{setStart(format(startOfMonth(today),'yyyy-MM-dd'));setEnd(format(endOfMonth(today),'yyyy-MM-dd'));setStatus([]);setPage(1)}
   const query=useQuery({
     queryKey:[id,'financeiro','periodo',start,end],
     queryFn:async({signal})=>{
@@ -83,6 +84,7 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
           {pageSizes.map(value=><option key={value} value={value}>{value}</option>)}
         </select>
       </label>
+      <button type="button" className="btn secondary" onClick={clearFilters}>Limpar filtros</button>
     </div>
     {query.isPending?<Skeleton/>:query.isError?
       <Empty title="Não foi possível carregar o financeiro" text="Confira a conexão e tente novamente."><button type="button" className="btn" onClick={()=>void query.refetch()}>Recarregar</button></Empty>:
