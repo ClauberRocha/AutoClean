@@ -20,7 +20,7 @@ export function PaymentDrawer({bookingId,businessName,logoUrl,close}:{bookingId:
       <SheetDescription className="mb-4">Confira a cobrança e registre o valor recebido.</SheetDescription>
       {query.isPending?<Skeleton/>:query.isError?
         <Empty title="Não foi possível abrir a cobrança" text="Confira a conexão e tente novamente."><button type="button" className="btn" onClick={()=>void query.refetch()}>Recarregar</button></Empty>:
-        query.data?<ChargeForm key={query.data.updated_at} charge={query.data} businessName={businessName} logoUrl={logoUrl}/>:
+      query.data?<ChargeForm key={query.data.updated_at} charge={query.data} businessName={businessName} logoUrl={logoUrl} close={close}/>:
         <Empty title="Cobrança indisponível" text="A cobrança aparece quando o pedido com valor é confirmado."/>}
     </SheetContent>
   </Sheet>
@@ -38,7 +38,7 @@ function downloadReceipt(file:File) {
   setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 
-function ChargeForm({charge,businessName,logoUrl}:{charge:Charge;businessName:string;logoUrl?:string}) {
+function ChargeForm({charge,businessName,logoUrl,close}:{charge:Charge;businessName:string;logoUrl?:string;close:()=>void}) {
   const user=useSession()!.user.id
   const cache=useQueryClient()
   const booking=charge.agendamentos
@@ -215,5 +215,6 @@ function ChargeForm({charge,businessName,logoUrl}:{charge:Charge;businessName:st
         </div>
       </DialogContent>
     </Dialog>}
+    <div className="border-t border-border pt-4"><button type="button" className="btn secondary w-full" onClick={close}>Voltar para a agenda</button></div>
   </div>
 }
