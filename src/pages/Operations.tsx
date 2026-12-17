@@ -14,7 +14,6 @@ import { toast } from 'sonner'
 import { confirmationLink, db, day, dateLabel, result, type Booking, type Business } from '../data'
 import { useSession } from '../session'
 import { Empty, Page, Skeleton } from '../ui'
-import { Subscriptions } from './Subscriptions'
 import { BookingAlternatives } from './BookingAlternatives'
 import { ServiceCompletion } from './ServiceCompletion'
 import { BookingDetails } from './BookingDetails'
@@ -126,6 +125,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
   const [paymentBookingId,setPaymentBookingId]=useState<string>()
   const [confirmationPrompt,setConfirmationPrompt]=useState<Booking>()
   const [cancelPrompt,setCancelPrompt]=useState<Booking>()
+  const [cancelPassword,setCancelPassword]=useState('')
   const [manualBooking,setManualBooking]=useState(false)
   const [advice,setAdvice]=useState<RouteAdvice>()
   const [analysisDay,setAnalysisDay]=useState<string>()
@@ -238,7 +238,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
         </div>
       </DialogContent>
     </Dialog>}
-    {cancelPrompt && <Dialog open onOpenChange={open=>{if(!open) setCancelPrompt(undefined)}}><DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl"><DialogTitle>Cancelar atendimento?</DialogTitle><DialogDescription>O atendimento de {cancelPrompt.cliente} será cancelado e o horário ficará disponível novamente.</DialogDescription><div className="flex justify-end gap-2"><button type="button" className="btn secondary" onClick={()=>setCancelPrompt(undefined)}>Voltar</button><button type="button" className="btn bg-destructive text-destructive-foreground" disabled={busy} onClick={()=>{void update(cancelPrompt,'cancelado');setCancelPrompt(undefined)}}>Confirmar cancelamento</button></div></DialogContent></Dialog>}
+    {cancelPrompt && <Dialog open onOpenChange={open=>{if(!open){setCancelPrompt(undefined);setCancelPassword('')}}}><DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl"><DialogTitle>Cancelar atendimento?</DialogTitle><DialogDescription>O atendimento de {cancelPrompt.cliente} será cancelado e o horário ficará disponível novamente. Confirme com sua senha de login.</DialogDescription><form className="space-y-3" onSubmit={async event=>{event.preventDefault();const user=(await db.auth.getUser()).data.user;const check=user?.email?await db.auth.signInWithPassword({email:user.email,password:cancelPassword}):{error:new Error('sessão')};if(check.error){toast.error('Senha incorreta. O atendimento não foi cancelado.');return}await update(cancelPrompt,'cancelado');setCancelPrompt(undefined);setCancelPassword('')}}><input className="field" type="password" required autoFocus placeholder="Senha de login" value={cancelPassword} onChange={event=>setCancelPassword(event.target.value)}/><div className="flex justify-end gap-2"><button type="button" className="btn secondary" onClick={()=>setCancelPrompt(undefined)}>Voltar</button><button type="submit" className="btn bg-destructive text-destructive-foreground" disabled={busy}>Confirmar cancelamento</button></div></form></DialogContent></Dialog>}
     {route ? <>
       {period}
       <div className="flex flex-wrap items-end gap-3">
@@ -275,7 +275,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
             <Link className="btn secondary" to={`/app/agenda?data=${day(new Date(row.inicio))}`}>Ver na agenda</Link>
           </li>)}</ul> : <p className="text-sm text-muted-foreground">Nenhum pedido pendente.</p>}
       </details>
-      <Subscriptions openPayment={setPaymentBookingId}/>
     </>}
   </Page>
 }
+
