@@ -27,7 +27,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
 }) {
   const [plate,setPlate]=useState('')
   const [customer,setCustomer]=useState('')
-  const [status,setStatus]=useState('')
+  const [status,setStatus]=useState<string[]>([])
   const [size,setSize]=useState(10)
   const [pagination,setPagination]=useState({period,page:1})
   const [expanded,setExpanded]=useState<string>()
@@ -35,7 +35,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
   const document=documentCharacters(customer)
   const queryPlate=documentCharacters(plate)
   const filtered=bookings.filter(row=>
-    (!status || row.status===status)
+    (!status.length || status.includes(row.status))
     && (!queryPlate || row.placa_veiculo?.includes(queryPlate))
     && (!customerText || normalize(row.cliente).includes(customerText) || (!!document && row.cliente_documento?.includes(document)))
   )
@@ -51,8 +51,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
     <div className="flex flex-wrap items-end gap-3" role="group" aria-label="Filtros da agenda">
       <label className="label">Placa<input className="field w-36" value={plate} placeholder="ABC1D23" onChange={event=>{setPlate(event.target.value.toUpperCase());goTo(1)}}/></label>
       <label className="label min-w-0">Cliente / CPF ou CNPJ<input className="field min-w-0" value={customer} placeholder="Nome ou documento" onChange={event=>{setCustomer(event.target.value);goTo(1)}}/></label>
-      <label className="label">Status<select className="field" aria-label="Status" value={status} onChange={event=>{setStatus(event.target.value);goTo(1)}}>
-        <option value="">Todos</option>
+      <label className="label">Status<select className="field min-h-10" aria-label="Status" multiple value={status} onChange={event=>{setStatus(Array.from(event.target.selectedOptions,option=>option.value));goTo(1)}}>
         {Object.entries(bookingStatusLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}
       </select></label>
       <label className="label">Por página<select className="field" aria-label="Por página" value={size} onChange={event=>{setSize(Number(event.target.value));goTo(1)}}>
@@ -63,7 +62,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
     {loading ? <Skeleton/> : failed ?
       <Empty title="Falha ao carregar a agenda" text="Confira a conexão e tente novamente."><button type="button" className="btn" onClick={reload}>Recarregar</button></Empty> :
       !visible.length ? <Empty title="Nenhum agendamento encontrado" text="Escolha outro período ou mude os filtros.">
-      {(plate || customer || status) && <button type="button" className="btn secondary" onClick={()=>{setPlate('');setCustomer('');setStatus('');goTo(1)}}>Limpar filtros</button>}
+      {(plate || customer || status.length) && <button type="button" className="btn secondary" onClick={()=>{setPlate('');setCustomer('');setStatus([]);goTo(1)}}>Limpar filtros</button>}
       </Empty> : <>
       <div className="card !p-0">
         <Table aria-label="Agendamentos do período">
