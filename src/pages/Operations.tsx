@@ -65,7 +65,7 @@ function RecentActivities({date,days}:{date:string;days:number}) {
           </TableRow></TableHeader>
           <TableBody>{rows.map(row=><TableRow key={row.id}>
             <TableCell>{row.cliente}</TableCell>
-            <TableCell><Link className="font-medium text-primary underline" to={`/app/agenda?data=${day(new Date(row.inicio))}`}>{dateLabel(row.inicio)}</Link> · {row.bairros.nome}</TableCell>
+            <TableCell><Link className="font-medium text-primary underline" to={`/app/agenda?data=${day(new Date(row.inicio))}&agendamento=${row.id}`}>{dateLabel(row.inicio)}</Link> · {row.bairros.nome}</TableCell>
             <TableCell><BookingStatus status={row.status}/></TableCell>
           </TableRow>)}</TableBody>
         </Table>
@@ -115,6 +115,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
   const id=useSession()!.user.id
   const cache=useQueryClient()
   const [params,setParams]=useSearchParams()
+  const selectedBooking=params.get('agendamento') ?? undefined
   const date=validDay(params.get('data')) ?? day()
   const requestedEnd=validDay(params.get('ate'))
   const end=requestedEnd && requestedEnd>=date ? requestedEnd : date
@@ -273,7 +274,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
           period={date+end} periodControl={period} busy={busy} confirm={row=>void update(row,'confirmado')} cancel={row=>setCancelPrompt(row)}
           suggest={row=>{if(businessSlug) setAlternative(row)}}
           washers={washers.data ?? []} assignWasher={(row,value)=>void assignWasher(row,value)}
-          details={row=><BookingDetails booking={row} businessName={businessName}
+          selectedBooking={selectedBooking} details={row=><BookingDetails booking={row} businessName={businessName}
             actions={{busy,recordEntry:()=>void recordEntry(row),complete:()=>setCompletion(row),openPayment:()=>setPaymentBookingId(row.id)}}/>}/>
       </section>
       <details className="card space-y-3">
