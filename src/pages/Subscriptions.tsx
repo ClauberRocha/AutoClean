@@ -50,7 +50,8 @@ export function Subscriptions({openPayment}:{openPayment:(bookingId:string)=>voi
         <p className="text-sm">Último ciclo agendado em {dateLabel(item.inicio_ciclo)}</p>
         {item.paymentStatus==='pago' ? <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700">Mensalidade já recebida</p> :
           <button type="button" className="btn secondary" disabled={busy} onClick={()=>void openMonthlyPayment(item)}>Receber mensalidade</button>}
-        {item.status==='ativa' && <div className="flex flex-wrap gap-2"><button className="btn" disabled={busy || new Date(item.inicio_ciclo)>new Date()} onClick={()=>void change(item,true)}>Agendar próximo ciclo</button><button className="btn secondary" disabled={busy} onClick={()=>void change(item,false)}>Encerrar assinatura</button></div>}
+        {item.status==='ativa' && <div className="flex flex-wrap gap-2"><button className="btn" disabled={busy} onClick={()=>void change(item,true)}>Agendar próximo ciclo</button><button className="btn secondary" disabled={busy} onClick={()=>void change(item,false)}>Encerrar assinatura</button></div>}
       </li>)}</ul>}
   </section>
 }
+
