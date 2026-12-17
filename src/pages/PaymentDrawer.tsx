@@ -100,7 +100,13 @@ function ChargeForm({charge,businessName,logoUrl}:{charge:Charge;businessName:st
     setDownloading(payment.id)
     try {
       const {createPaymentReceipt}=await import('../paymentReceipt')
-      const bytes=await createPaymentReceipt(businessName,charge,payment,await loadReceiptLogo(logoUrl))
+      let bytes:Uint8Array
+      try {
+        bytes=await createPaymentReceipt(businessName,charge,payment,await loadReceiptLogo(logoUrl))
+      } catch {
+        // A logo inválida ou inacessível não pode impedir a emissão do comprovante.
+        bytes=await createPaymentReceipt(businessName,charge,payment)
+      }
       const date=day(new Date(payment.recebido_em)).split('-').reverse().join('-')
       const firstName=booking.cliente.trim().split(/\s+/)[0].replace(/[^\p{L}\p{M}\p{N}'-]/gu,'').slice(0,80)
       const file=new File([new Uint8Array(bytes)],`pagamento-${date}-${firstName || 'cliente'}.pdf`,{type:'application/pdf'})
