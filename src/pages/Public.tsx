@@ -98,7 +98,7 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
       const booked=await result<BookingReceipt>(db.rpc('solicitar_lavagem_com_comprovante',{p_slug:slug,p_servico:service.id,p_bairro:value.bairro,p_plano:plan?.id??null,p_cliente:value.cliente,p_telefone:digits(value.telefone),p_endereco:value.endereco,p_inicio:time.toISOString(),p_whatsapp:true,p_confirmacao_whatsapp:true,
         p_transporte:pickup,p_endereco_devolucao:pickup && !value.mesmoEndereco?value.enderecoDevolucao:null,p_placa:value.placa,p_modelo_veiculo:value.modeloVeiculo,p_conclusao_whatsapp:true,p_documento:documentCharacters(value.documento)}))
       const fim=new Date(time.getTime()+service.minutos*60000)
-      const receipt={...booked,retirada_endereco:pickup?value.endereco:null,devolucao_endereco:pickup?(value.mesmoEndereco?value.endereco:value.enderecoDevolucao):null,retirada_horario:pickup?new Date(time.getTime()-30*60000).toISOString():null,execucao_fim:fim.toISOString(),devolucao_horario:pickup?new Date(fim.getTime()+30*60000).toISOString():null}
+      const receipt={...booked,documento:value.documento,telefone:formatBrazilianPhone(value.telefone),bairro:catalog.bairros.find(item=>item.id===value.bairro)?.nome,endereco:value.endereco,retirada_endereco:pickup?value.endereco:null,devolucao_endereco:pickup?(value.mesmoEndereco?value.endereco:value.enderecoDevolucao):null,retirada_horario:pickup?new Date(time.getTime()-30*60000).toISOString():null,execucao_fim:fim.toISOString(),devolucao_horario:pickup?new Date(fim.getTime()+30*60000).toISOString():null}
       reset()
       setReceipt(receipt)
       toast.success('Pedido enviado ao lava-jato.')
@@ -122,7 +122,10 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
       const url=URL.createObjectURL(new Blob([new Uint8Array(bytes)],{type:'application/pdf'}))
       const link=document.createElement('a')
       link.href=url
-      link.download=`comprovante-${booked.id.slice(0,8)}.pdf`
+      const safe=(value:string)=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+      const datePart=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date(booked.inicio))
+      const timePart=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(booked.inicio)).replace(':','')
+      link.download=`${safe(catalog.nome)}_agendamento_${datePart}_${timePart}_${booked.placa_veiculo||'sem-placa'}.pdf`
       link.click()
       setTimeout(()=>URL.revokeObjectURL(url),1000)
     } catch { toast.error('Não foi possível gerar o comprovante. Tente novamente.') }
