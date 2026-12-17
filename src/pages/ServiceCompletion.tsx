@@ -18,7 +18,8 @@ export function ServiceCompletion({booking,busy,close,confirm}:{
   booking:Booking;busy:boolean;close:()=>void;confirm:(entry:string|null)=>void
 }) {
   const [entry,setEntry]=useState('')
-  const saoLuisNow=new Date(Date.now()-3*3600000).toISOString().slice(0,16)
+  const now=new Date()
+  const saoLuisNow=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(now).replace(' ','T')
 
   return <Dialog open onOpenChange={open=>{if(!open && !busy) close()}}>
     <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl">
@@ -38,3 +39,4 @@ export function ServiceCompletion({booking,busy,close,confirm}:{
     </DialogContent>
   </Dialog>
 }
+
