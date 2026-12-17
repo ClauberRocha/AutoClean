@@ -6,7 +6,7 @@ const cors={
   'Access-Control-Allow-Methods':'POST, OPTIONS',
 }
 const reply=(status:string,code=200)=>Response.json({status},{status:code,headers:cors})
-const timeZone='America/Fortaleza'
+const timeZone='America/Sao_Paulo'
 
 Deno.serve(async request=>{
   if(request.method==='OPTIONS') return new Response(null,{headers:cors})
@@ -26,12 +26,13 @@ Deno.serve(async request=>{
   const token=Deno.env.get('WHATSAPP_ACCESS_TOKEN')
   const phoneId=Deno.env.get('WHATSAPP_PHONE_NUMBER_ID')
   const template=Deno.env.get('WHATSAPP_CONFIRMATION_TEMPLATE')
-  const slug=Deno.env.get('WHATSAPP_BOOKING_SLUG')
   const version=Deno.env.get('WHATSAPP_GRAPH_VERSION')
-  if(!token || !phoneId || !/^\d+$/.test(phoneId) || !template || !slug || !version || !/^v\d+\.\d+$/.test(version)) return reply('unavailable')
+  if(!token || !phoneId || !/^\d+$/.test(phoneId) || !template || !version || !/^v\d+\.\d+$/.test(version)) return reply('unavailable')
 
   try {
-    const {data,error}=await db.rpc('reservar_envio_confirmacao',{p_id:id,p_dono:user.id,p_slug:slug})
+    const {data:business,error:businessError}=await db.from('negocios').select('slug').eq('user_id',user.id).maybeSingle()
+    if(businessError || !business?.slug) return reply('unavailable')
+    const {data,error}=await db.rpc('reservar_envio_confirmacao',{p_id:id,p_dono:user.id,p_slug:business.slug})
     if(error || !data) return reply('unavailable')
     const booking=data as {telefone:string;inicio:string;estabelecimento:string}
     const start=new Date(booking.inicio)
@@ -58,3 +59,4 @@ Deno.serve(async request=>{
     return reply('unavailable')
   }
 })
+
