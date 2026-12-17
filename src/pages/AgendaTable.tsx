@@ -51,9 +51,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
     <div className="flex flex-wrap items-end gap-3" role="group" aria-label="Filtros da agenda">
       <label className="label">Placa<input className="field w-36" value={plate} placeholder="ABC1D23" onChange={event=>{setPlate(event.target.value.toUpperCase());goTo(1)}}/></label>
       <label className="label min-w-0">Cliente / CPF ou CNPJ<input className="field min-w-0" value={customer} placeholder="Nome ou documento" onChange={event=>{setCustomer(event.target.value);goTo(1)}}/></label>
-      <label className="label">Status<select className="field min-h-10" aria-label="Status" multiple value={status} onChange={event=>{setStatus(Array.from(event.target.selectedOptions,option=>option.value));goTo(1)}}>
-        {Object.entries(bookingStatusLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}
-      </select></label>
+      <div className="label relative"><span>Status</span><details className="relative"><summary className="field flex min-w-40 cursor-pointer list-none items-center justify-between">{status.length?`${status.length} selecionado(s)`:'Todos'}<span aria-hidden>⌄</span></summary><div className="absolute right-0 z-20 mt-1 min-w-48 rounded-lg border border-border bg-background p-2 shadow-lg">{Object.entries(bookingStatusLabels).map(([key,label])=><label key={key} className="flex cursor-pointer items-center gap-2 rounded px-2 py-2 text-sm hover:bg-muted"><input type="checkbox" checked={status.includes(key)} onChange={event=>{setStatus(current=>event.target.checked?[...current,key]:current.filter(value=>value!==key));goTo(1)}}/>{label}</label>)}</div></details></div>
       <label className="label">Por página<select className="field" aria-label="Por página" value={size} onChange={event=>{setSize(Number(event.target.value));goTo(1)}}>
         {sizes.map(value=><option value={value} key={value}>{value}</option>)}
       </select></label>
