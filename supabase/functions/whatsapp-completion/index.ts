@@ -26,12 +26,13 @@ Deno.serve(async request=>{
   const phoneId=Deno.env.get('WHATSAPP_PHONE_NUMBER_ID')
   const pickupTemplate=Deno.env.get('WHATSAPP_COMPLETION_PICKUP_TEMPLATE')
   const returnTemplate=Deno.env.get('WHATSAPP_COMPLETION_RETURN_TEMPLATE')
-  const slug=Deno.env.get('WHATSAPP_BOOKING_SLUG')
   const version=Deno.env.get('WHATSAPP_GRAPH_VERSION')
-  if(!token || !phoneId || !/^\d+$/.test(phoneId) || !pickupTemplate || !returnTemplate || !slug || !version || !/^v\d+\.\d+$/.test(version)) return reply('unavailable')
+  if(!token || !phoneId || !/^\d+$/.test(phoneId) || !pickupTemplate || !returnTemplate || !version || !/^v\d+\.\d+$/.test(version)) return reply('unavailable')
 
   try {
-    const {data,error}=await db.rpc('reservar_envio_conclusao',{p_id:id,p_dono:user.id,p_slug:slug})
+    const {data:business,error:businessError}=await db.from('negocios').select('slug').eq('user_id',user.id).maybeSingle()
+    if(businessError || !business?.slug) return reply('unavailable')
+    const {data,error}=await db.rpc('reservar_envio_conclusao',{p_id:id,p_dono:user.id,p_slug:business.slug})
     if(error || !data) return reply('unavailable')
     const booking=data as {telefone:string;retirada_devolucao:boolean}
     const phone=booking.telefone.length<=11?`55${booking.telefone}`:booking.telefone
@@ -51,3 +52,4 @@ Deno.serve(async request=>{
     return reply('unavailable')
   }
 })
+
