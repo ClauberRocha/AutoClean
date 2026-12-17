@@ -136,7 +136,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
   const washers=useQuery({queryKey:[id,'lavadores'],queryFn:()=>result<{id:string;nome:string}[]>(db.from('lavadores').select('id,nome').eq('user_id',id).eq('ativo',true).order('nome'))})
   async function assignWasher(row:Booking, lavador_id:string) {
     try { await result(db.from('agendamentos').update({lavador_id:lavador_id||null}).eq('id',row.id).eq('user_id',id)); await cache.invalidateQueries({queryKey:[id,'agenda']}); toast.success('Lavador atualizado.') }
-    catch { toast.error('Não foi possível atribuir o lavador.') }
+    catch (error) { toast.error((error as {code?:string}).code==='23P01'?'Este lavador já está escalado para outro atendimento neste horário.':'Não foi possível atribuir o lavador.') }
   }
   const pending=useQuery({queryKey:[id,'agenda','pendentes'],enabled:!route,refetchInterval:15000,
     queryFn:()=>result<Pick<Booking,'id'|'cliente'|'inicio'>[]>(db.from('agendamentos').select('id,cliente,inicio')
