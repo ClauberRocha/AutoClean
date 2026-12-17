@@ -1,4 +1,4 @@
-import { confirmationLink, dateLabel, money, whatsapp, type Booking } from '../data'
+import { confirmationLink, dateLabel, money, whatsapp, formatBrazilianPhone, type Booking } from '../data'
 import { formatCustomerDocument } from '../customerDocument'
 import { ServiceTimes } from './ServiceCompletion'
 import { BookingPaymentAction } from './BookingPaymentAction'
@@ -12,7 +12,7 @@ export function BookingDetails({booking:row,businessName,actions}:{booking:Booki
       {row.placa_veiculo && <div><dt className="text-muted-foreground">Placa do veículo</dt><dd className="font-mono font-semibold">{row.placa_veiculo}</dd></div>}
       {row.modelo_veiculo && <div><dt className="text-muted-foreground">Marca e modelo</dt><dd className="break-words font-semibold">{row.modelo_veiculo}</dd></div>}
       {actions && row.cliente_documento && <div><dt className="text-muted-foreground">CPF/CNPJ</dt><dd className="font-semibold">{formatCustomerDocument(row.cliente_documento)}</dd></div>}
-      {actions && <div><dt className="text-muted-foreground">WhatsApp</dt><dd className="font-semibold">{row.telefone}</dd></div>}
+      {actions && <div><dt className="text-muted-foreground">WhatsApp</dt><dd className="font-semibold">{formatBrazilianPhone(row.telefone)}</dd></div>}
     </dl>
     {actions && <ServiceTimes booking={row}/>}
     {row.retirada_devolucao && <ol aria-label="Etapas do pedido" className="grid gap-2 rounded-xl bg-muted p-3 text-sm">
