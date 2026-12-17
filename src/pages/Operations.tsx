@@ -182,7 +182,8 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
             })
             .catch(()=>toast.info(fallback))
         }
-      } else await result(db.from('agendamentos').update({status}).eq('id',row.id).eq('status',row.status).select('id').single())
+      } else if(status==='cancelado') await result(db.rpc('cancelar_agendamento',{p_id:row.id}))
+      else await result(db.from('agendamentos').update({status}).eq('id',row.id).eq('status',row.status).select('id').single())
       await cache.invalidateQueries({queryKey:[id,'agenda']})
       await cache.invalidateQueries({queryKey:[id,'assinaturas']})
       await cache.invalidateQueries({queryKey:[id,'financeiro']})
