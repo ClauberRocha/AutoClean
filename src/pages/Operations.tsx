@@ -42,13 +42,15 @@ function useBookings(date:string,days=1) {
 
 type Activity=Pick<Booking,'id'|'cliente'|'inicio'|'status'|'bairros'>
 
-function RecentActivities() {
+function RecentActivities({date,days}:{date:string;days:number}) {
   const id=useSession()!.user.id
+  const start=new Date(`${date}T00:00:00-03:00`)
+  const end=new Date(start.getTime()+days*86400000)
   const activity=useQuery({
     queryKey:[id,'agenda','atividade','confirmado'],
     refetchInterval:15000,
     queryFn:()=>result<Activity[]>(db.from('agendamentos').select('id,cliente,inicio,status,bairros!inner(nome)')
-      .eq('status','confirmado').order('inicio',{ascending:false}).order('id').limit(8)),
+      .eq('status','confirmado').gte('inicio',start.toISOString()).lt('inicio',end.toISOString()).order('inicio',{ascending:false}).order('id').limit(8)),
   })
   const rows=activity.data ?? []
   return <section className="space-y-3">
@@ -97,7 +99,7 @@ export function Dashboard({business}:{business:Business}) {
         </Card>)}
       </section>}
     <nav className="flex flex-wrap gap-2" aria-label="Ações rápidas"><Link className="btn" to="/app/agenda">Abrir agenda</Link><Link className="btn secondary" to="/app/catalogo">Gerenciar catálogo</Link><Link className="btn secondary" to="/app/rota">Montar roteiro</Link></nav>
-    <RecentActivities/>
+    <RecentActivities date={today} days={days}/>
   </Page>
 }
 
