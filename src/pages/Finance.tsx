@@ -29,7 +29,7 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
   const today=parseISO(day())
   const [start,setStart]=useState(()=>format(startOfMonth(today),'yyyy-MM-dd'))
   const [end,setEnd]=useState(()=>format(endOfMonth(today),'yyyy-MM-dd'))
-  const [status,setStatus]=useState<PaymentStatus|''>('')
+  const [status,setStatus]=useState<PaymentStatus[]>([])
   const [size,setSize]=useState(5)
   const [requestedPage,setPage]=useState(1)
   const [selected,setSelected]=useState<string>()
@@ -56,7 +56,7 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
     queryFn:()=>result<{id:string}[]>(db.from('agendamentos').select('id').in('status',['confirmado','concluido']).gte('inicio',`${start}T00:00:00-03:00`).lt('inicio',`${format(addDays(parseISO(end),1),'yyyy-MM-dd')}T00:00:00-03:00`)),
   })
   const rows=query.data ?? []
-  const filtered=status?rows.filter(row=>row.status===status):rows
+  const filtered=status.length?rows.filter(row=>status.includes(row.status)):rows
   const pages=Math.max(1,Math.ceil(filtered.length/size))
   const page=Math.min(requestedPage,pages)
   const offset=(page-1)*size
@@ -74,12 +74,7 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
         <p className="text-sm text-muted-foreground">Período pela data do atendimento ou início do ciclo</p>
         <BookingPeriod start={start} end={end} onChange={(from,to)=>{setStart(from);setEnd(to);setPage(1)}}/>
       </div>
-      <label className="label">Status do pagamento
-        <select className="field" aria-label="Status do pagamento" value={status} onChange={event=>{setStatus(event.target.value as PaymentStatus|'');setPage(1)}}>
-          <option value="">Todos</option>
-          {Object.entries(paymentStatusLabels).map(([key,label])=><option key={key} value={key}>{label}</option>)}
-        </select>
-      </label>
+      <div className="label relative"><span>Status do pagamento</span><details className="relative"><summary className="field flex min-w-40 cursor-pointer list-none items-center justify-between">{status.length?`${status.length} selecionado(s)`:'Todos'}<span aria-hidden>⌄</span></summary><div className="absolute right-0 z-20 mt-1 min-w-48 rounded-lg border border-border bg-background p-2 shadow-lg">{Object.entries(paymentStatusLabels).map(([key,label])=><label key={key} className="flex cursor-pointer items-center gap-2 rounded px-2 py-2 text-sm hover:bg-muted"><input type="checkbox" checked={status.includes(key as PaymentStatus)} onChange={event=>{setStatus(current=>event.target.checked?[...current,key as PaymentStatus]:current.filter(value=>value!==key));setPage(1)}}/>{label}</label>)}</div></details></div>
       <label className="label">Por página
         <select className="field" aria-label="Cobranças por página" value={size} onChange={event=>{setSize(Number(event.target.value));setPage(1)}}>
           {pageSizes.map(value=><option key={value} value={value}>{value}</option>)}
