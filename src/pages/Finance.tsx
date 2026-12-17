@@ -11,6 +11,7 @@ import { chargeColumns, paymentMethods, paymentStatusLabels, type Charge, type P
 import { useSession } from '../session'
 import { Empty, Page, Skeleton } from '../ui'
 import { PaymentDrawer } from './PaymentDrawer'
+import { Eye, EyeOff } from 'lucide-react'
 
 const colors:Record<PaymentStatus,string>={
   pendente:'bg-destructive text-destructive-foreground hover:bg-destructive',
@@ -33,6 +34,7 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
   const [size,setSize]=useState(5)
   const [requestedPage,setPage]=useState(1)
   const [selected,setSelected]=useState<string>()
+  const [showAmounts,setShowAmounts]=useState(false)
   const query=useQuery({
     queryKey:[id,'financeiro','periodo',start,end],
     queryFn:async({signal})=>{
@@ -86,8 +88,8 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
       <>
         <section aria-label="Resumo do período" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Card className="card"><h2 className="text-sm text-muted-foreground">Atendimentos realizados</h2><p className="text-2xl font-bold">{completedCount}</p></Card>
-          <Card className="card"><h2 className="text-sm text-muted-foreground">Recebido</h2><p className="text-2xl font-bold">{money(amounts.received)}</p></Card>
-          <Card className="card"><h2 className="text-sm text-muted-foreground">A receber</h2><p className="text-2xl font-bold">{money(amounts.due)}</p></Card>
+          <Card className="card"><div className="flex items-center justify-between"><h2 className="text-sm text-muted-foreground">Recebido</h2><button type="button" className="rounded-md p-1 text-muted-foreground hover:bg-muted" aria-label={showAmounts?'Ocultar valores':'Mostrar valores'} title={showAmounts?'Ocultar valores':'Mostrar valores'} onClick={()=>setShowAmounts(value=>!value)}>{showAmounts?<EyeOff size={18}/>:<Eye size={18}/>}</button></div><p className="text-2xl font-bold">{showAmounts?money(amounts.received):'****'}</p></Card>
+          <Card className="card"><div className="flex items-center justify-between"><h2 className="text-sm text-muted-foreground">A receber</h2><button type="button" className="rounded-md p-1 text-muted-foreground hover:bg-muted" aria-label={showAmounts?'Ocultar valores':'Mostrar valores'} title={showAmounts?'Ocultar valores':'Mostrar valores'} onClick={()=>setShowAmounts(value=>!value)}>{showAmounts?<EyeOff size={18}/>:<Eye size={18}/>}</button></div><p className="text-2xl font-bold">{showAmounts?money(amounts.due):'****'}</p></Card>
         </section>
         {!visible.length?<Empty title="Nenhuma cobrança encontrada" text="Altere o período ou o status para consultar outros pedidos."><Link className="btn secondary" to="/app/agenda">Abrir agenda</Link></Empty>:
           <><div className="card overflow-hidden !p-0">
