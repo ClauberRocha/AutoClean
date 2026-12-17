@@ -11,6 +11,7 @@ import { chargeColumns, paymentMethods, paymentStatusLabels, type Charge, type P
 import { useSession } from '../session'
 import { Empty, Page, Skeleton } from '../ui'
 import { PaymentDrawer } from './PaymentDrawer'
+import { Commissions } from './Commissions'
 import { Eye, EyeOff } from 'lucide-react'
 
 const colors:Record<PaymentStatus,string>={
@@ -96,13 +97,14 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
             <Table aria-label="Cobranças e recebimentos">
               <TableHeader><TableRow>
                 <TableHead scope="col">Cliente</TableHead><TableHead scope="col">Atendimento</TableHead><TableHead scope="col">Total</TableHead>
-                <TableHead scope="col">Recebido</TableHead><TableHead scope="col">Saldo</TableHead><TableHead scope="col">Status</TableHead><TableHead scope="col">Ação</TableHead>
+                <TableHead scope="col">Recebido</TableHead><TableHead scope="col">Lavador / comissão</TableHead><TableHead scope="col">Saldo</TableHead><TableHead scope="col">Status</TableHead><TableHead scope="col">Ação</TableHead>
               </TableRow></TableHeader>
               <TableBody>{visible.map(row=><TableRow key={row.id}>
                 <TableCell><strong>{row.agendamentos.cliente}</strong>{row.agendamentos.placa_veiculo && <p className="text-xs text-muted-foreground">{row.agendamentos.placa_veiculo}</p>}</TableCell>
                 <TableCell><span className="whitespace-nowrap">{dateLabel(row.agendamentos.inicio)}</span><p className="text-xs text-muted-foreground">{row.agendamentos.plano_id?'Mensalidade':row.agendamentos.servicos.nome}</p></TableCell>
                 <TableCell className="whitespace-nowrap">{money(Number(row.total))}</TableCell>
                 <TableCell className="whitespace-nowrap">{money(Number(row.valor_pago))}</TableCell>
+                <TableCell>{row.agendamentos.lavadores ? <><strong>{row.agendamentos.lavadores.nome}</strong><p className="text-xs text-muted-foreground">{money(row.agendamentos.lavadores.comissao_tipo==='fixa'?Number(row.agendamentos.lavadores.comissao):Number(row.valor_servico)*Number(row.agendamentos.lavadores.comissao)/100)}</p></> : <span className="text-muted-foreground">—</span>}</TableCell>
                 <TableCell className="whitespace-nowrap">{row.agendamentos.status==='cancelado'?'—':money(Number(row.saldo))}</TableCell>
                 <TableCell>
                   <div className="flex items-center gap-2">
@@ -124,6 +126,7 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
             </div>
           </nav></>}
       </>}
+    <Commissions start={start} end={end}/>
     {selected && <PaymentDrawer bookingId={selected} businessName={businessName} logoUrl={logoUrl} close={()=>setSelected(undefined)}/>}
   </Page>
 }
