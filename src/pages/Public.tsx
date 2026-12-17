@@ -107,11 +107,14 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
         .then(({data,error})=>setDelivery(!error && data?.status==='submitted'?'submitted':'unavailable'))
         .catch(()=>setDelivery('unavailable'))
     } catch (error) {
-      if ((error as {code?:string}).code==='23P01') {
+      const apiError=error as {code?:string;message?:string}
+      if (apiError.code==='23P01') {
         setValue('hora','')
         void availability.refetch()
         toast.error('Esse horário acabou de ficar indisponível. Escolha outro horário.')
-      } else toast.error('Não foi possível enviar o pedido. Confira os dados e tente novamente.')
+      } else if (apiError.code==='22023' || apiError.code==='23514') {
+        toast.error('Não foi possível enviar o pedido. Confira placa, CPF/CNPJ, telefone e horário.')
+      } else toast.error('Não foi possível enviar o pedido. Tente novamente ou escolha outro horário.')
     }
   }
   async function downloadReceipt(booked:BookingReceipt) {
@@ -221,4 +224,3 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 sm:col-span-2"><p className="text-sm">Não encontrou um agendamento satisfatório?</p><a className="btn bg-green-600 text-white" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`Olá, ${catalog.nome}! Preciso de ajuda com um agendamento.`)}`}>Fale conosco pelo WhatsApp</a></div><button className="btn sm:col-span-2" disabled={isSubmitting || !availableTimes.has(selectedTime) || availability.isError}>Solicitar agendamento</button>
   </form></>}</main></Page>
 }
-
