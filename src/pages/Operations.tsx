@@ -8,7 +8,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { CalendarDays, CircleCheck, Clock } from 'lucide-react'
-import { differenceInCalendarDays, format, parseISO } from 'date-fns'
+import { addDays, differenceInCalendarDays, format, parseISO } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 import { toast } from 'sonner'
 import { confirmationLink, db, day, dateLabel, result, type Booking, type Business } from '../data'
@@ -94,12 +94,12 @@ export function Dashboard({business}:{business:Business}) {
     </div>
     {query.isPending ? <Skeleton/> : query.isError ? <Retry reload={query.refetch}/> :
       <section aria-label="Indicadores do período" className="grid gap-3 sm:grid-cols-3">
-        {counts.map(({label,value,Icon})=><Card className="card space-y-2 transition-shadow hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-1" key={label}>
-          <Icon className="text-primary" aria-hidden/><h2 className="text-sm text-muted-foreground">{label}</h2><p className="break-words text-2xl font-bold">{value}</p>
+        {counts.map(({label,value,Icon})=><Card className={`card space-y-2 transition-shadow hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-1 ${label==='Aguardando confirmação' && value>0?'border-red-300':''}`} key={label}>
+          <Icon className={label==='Aguardando confirmação' && value>0?'text-red-600':'text-primary'} aria-hidden/><h2 className={`text-sm ${label==='Aguardando confirmação' && value>0?'font-semibold text-red-600':'text-muted-foreground'}`}>{label}</h2><p className={`break-words text-2xl font-bold ${label==='Aguardando confirmação' && value>0?'text-red-600':''}`}>{value}</p>
         </Card>)}
       </section>}
     <nav className="flex flex-wrap gap-2" aria-label="Ações rápidas"><Link className="btn" to="/app/agenda">Abrir agenda</Link><Link className="btn secondary" to="/app/catalogo">Gerenciar catálogo</Link><Link className="btn secondary" to="/app/rota">Montar roteiro</Link></nav>
-    <RecentActivities date={today} days={days}/>
+    <RecentActivities date={format(addDays(parseISO(today),-1),'yyyy-MM-dd')} days={2}/>
   </Page>
 }
 
