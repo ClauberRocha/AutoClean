@@ -74,7 +74,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
             const open=expanded===row.id
             const payment=Array.isArray(row.cobrancas)?row.cobrancas[0]:row.cobrancas
             return <Fragment key={row.id}>
-              <TableRow className={row.entrada_real && row.status==='confirmado' ? 'bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/30 dark:hover:bg-sky-950/50' : undefined}>
+              <TableRow className={row.entrada_real && row.status==='confirmado' ? 'bg-[#F6E4A6] hover:bg-[#F6E4A6]' : undefined}>
                 <TableCell><button type="button" className="btn secondary size-11 p-0" aria-expanded={open}
                   aria-label={`Detalhes do agendamento de ${row.cliente}`} onClick={()=>setExpanded(open?undefined:row.id)}>
                   {open?<ChevronDown size={18} aria-hidden/>:<ChevronRight size={18} aria-hidden/>}
