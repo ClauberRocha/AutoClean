@@ -10,7 +10,7 @@ export type Charge={
   valor_pago:number; total:number; saldo:number; status:PaymentStatus; updated_at:string
   agendamentos:{
     id:string; cliente:string; placa_veiculo:string|null; telefone:string; inicio:string; status:string
-    plano_id:string|null; retirada_devolucao:boolean; servicos:{nome:string}
+    plano_id:string|null; retirada_devolucao:boolean; servicos:{nome:string}; lavadores?:{nome:string;comissao:number;comissao_tipo:'percentual'|'fixa'}|null
   }
 }
 
@@ -33,7 +33,7 @@ export function creditPaymentLabel(amountInCents:number,count:number) {
   return `${paymentMethods.credito} - ${count}x de ${money(installmentInCents/100)}`
 }
 
-export const chargeColumns='id,agendamento_id,valor_servico,taxa,desconto,valor_pago,total,saldo,status,updated_at,agendamentos!inner(id,cliente,placa_veiculo,telefone,inicio,status,plano_id,retirada_devolucao,servicos!inner(nome))'
+export const chargeColumns='id,agendamento_id,valor_servico,taxa,desconto,valor_pago,total,saldo,status,updated_at,agendamentos!inner(id,cliente,placa_veiculo,telefone,inicio,status,plano_id,retirada_devolucao,servicos!inner(nome),lavadores(nome,comissao,comissao_tipo))'
 export const chargeKey=(userId:string,bookingId:string)=>[userId,'financeiro','cobranca',bookingId] as const
 export function loadCharge(bookingId:string) {
   return result<Charge|null>(db.from('cobrancas').select(chargeColumns).eq('agendamento_id',bookingId).maybeSingle())
