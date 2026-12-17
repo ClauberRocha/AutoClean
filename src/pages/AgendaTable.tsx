@@ -19,18 +19,20 @@ function Elapsed({start,end}:{start:string|null;end:string|null}) {
   return <span className={end?'':'font-mono font-semibold text-primary'}>{h?`${h}h ${String(m).padStart(2,'0')}min`:`${m}min ${String(s).padStart(2,'0')}s`}</span>
 }
 
-export function AgendaTable({bookings,loading,failed,reload,period,periodControl,busy,confirm,cancel,suggest,details,washers,assignWasher}:{
+export function AgendaTable({bookings,loading,failed,reload,period,periodControl,busy,confirm,cancel,suggest,details,washers,assignWasher,selectedBooking}:{
   bookings:Booking[];loading:boolean;failed:boolean;reload:()=>void;period:string;busy:boolean
   periodControl:ReactNode
   confirm:(row:Booking)=>void;cancel:(row:Booking)=>void;suggest:(row:Booking)=>void;details:(row:Booking)=>ReactNode
   washers:Array<{id:string;nome:string}>;assignWasher:(row:Booking,value:string)=>void
+  selectedBooking?:string
 }) {
   const [plate,setPlate]=useState('')
   const [customer,setCustomer]=useState('')
   const [status,setStatus]=useState<string[]>([])
   const [size,setSize]=useState(10)
   const [pagination,setPagination]=useState({period,page:1})
-  const [expanded,setExpanded]=useState<string>()
+  const [expanded,setExpanded]=useState<string|undefined>(selectedBooking)
+  useEffect(()=>{if(selectedBooking) setExpanded(selectedBooking)},[selectedBooking])
   const customerText=normalize(customer)
   const document=documentCharacters(customer)
   const queryPlate=documentCharacters(plate)
