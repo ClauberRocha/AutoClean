@@ -49,8 +49,7 @@ export function Subscriptions({openPayment}:{openPayment:(bookingId:string)=>voi
       <ul className="grid gap-3">{query.data.map(item=><li key={item.id} className="card space-y-3">
         <h3>{item.cliente}</h3><p className="text-sm text-muted-foreground">{item.status==='ativa'?'Ativa':'Encerrada'} · {item.lavagens} lavagens · {money(item.valor)}/mês</p>
         <p className="text-sm">Último ciclo agendado em {dateLabel(item.inicio_ciclo)}</p>
-        {item.bookingCount>=item.lavagens ? <button type="button" className="btn" disabled={busy} onClick={()=>void change(item,true)}>Renovar assinatura</button> : item.paymentStatus==='pago' ? <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700">Mensalidade já recebida</p> :
-          <button type="button" className="btn secondary" disabled={busy} onClick={()=>void openMonthlyPayment(item)}>Receber mensalidade</button>}
+        {item.paymentStatus!=='pago' ? <button type="button" className="btn secondary" disabled={busy} onClick={()=>void openMonthlyPayment(item)}>Receber mensalidade</button> : item.bookingCount>=item.lavagens ? <button type="button" className="btn" disabled={busy} onClick={()=>void change(item,true)}>Renovar assinatura</button> : <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700">Mensalidade já recebida</p>}
         {item.status==='ativa' && item.bookingCount<item.lavagens && <div className="flex flex-wrap gap-2"><button className="btn" disabled={busy} onClick={()=>void change(item,true)}>Agendar próximo ciclo</button><button className="btn secondary" disabled={busy} onClick={()=>void change(item,false)}>Encerrar assinatura</button></div>}
       </li>)}</ul>}
   </section>
