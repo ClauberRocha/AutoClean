@@ -23,7 +23,7 @@ export function BookingDetails({booking:row,businessName,actions}:{booking:Booki
     {new Date(row.fim).getTime()-new Date(row.inicio).getTime()>36000000 && <p className="text-sm text-muted-foreground">Término previsto em {dateLabel(row.fim)}</p>}
     <p className="text-sm">{row.plano_id?'Plano mensal':'Lavagem avulsa'} · {row.plano_id && Number(row.valor)===0?'Incluída no ciclo':money(row.valor)}</p>
     {actions && <div className="flex flex-wrap gap-2">
-      {row.status==='confirmado' && !row.entrada_real && <button type="button" className="btn secondary" disabled={actions.busy} onClick={actions.recordEntry}>Registrar entrada</button>}
+      {row.status==='confirmado' && !row.entrada_real && <button type="button" className="btn secondary" disabled={actions.busy || Date.now()<new Date(row.inicio).getTime()} title={Date.now()<new Date(row.inicio).getTime()?'Disponível a partir do horário agendado':'Registrar entrada'} onClick={actions.recordEntry}>Registrar entrada</button>}
       {row.status==='confirmado' && row.entrada_real && <button type="button" className="btn" disabled={actions.busy} onClick={actions.complete}>Concluir</button>}
       {row.status==='concluido' && row.conclusao_real && <a className="btn secondary" target="_blank" rel="noopener noreferrer"
         href={whatsapp(row.telefone,`Olá, ${row.cliente}! Tudo bem? O serviço do seu veículo foi concluído.${row.retirada_devolucao?'':' Seu veículo está pronto e aguardando você no estabelecimento.'} Obrigado pela preferência!`)}>Avisar cliente no WhatsApp</a>}
@@ -34,4 +34,3 @@ export function BookingDetails({booking:row,businessName,actions}:{booking:Booki
       <BookingPaymentAction bookingId={row.id} monthly={!!row.plano_id} open={actions.openPayment}/>}
   </div>
 }
-
