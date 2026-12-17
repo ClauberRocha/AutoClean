@@ -9,13 +9,14 @@ import { useBusiness, useSession } from '../session'
 import { Brand, Empty, Skeleton } from '../ui'
 import { Onboarding, SettingsPage } from './Business'
 import { CatalogPage } from './Catalog'
+import { Subscriptions } from './Subscriptions'
 import { Agenda, Dashboard } from './Operations'
 import Finance from './Finance'
 import Registration from './Registration'
 
 const nav = [
   ['/app', 'Visão geral', Gauge], ['/app/agenda', 'Agenda', CalendarDays],
-  ['/app/catalogo', 'Catálogo', Store], ['/app/cadastro', 'Cadastro', ClipboardList], ['/app/rota', 'Roteiro', Map], ['/app/financeiro', 'Financeiro', Wallet],
+  ['/app/catalogo', 'Catálogo', Store], ['/app/cadastro', 'Cadastro', ClipboardList], ['/app/rota', 'Roteiro', Map], ['/app/financeiro', 'Financeiro', Wallet], ['/app/assinaturas', 'Assinaturas', Wallet],
   ['/configuracoes', 'Configurações', Settings],
 ] as const
 
@@ -96,6 +97,7 @@ export default function Studio() {
         pathname === '/app/agenda' ? <Agenda key="agenda" businessName={business.data.nome} businessSlug={business.data.slug} logoUrl={business.data.logo_url}/> :
         pathname === '/app/rota' ? <Agenda key="rota" route/> :
         pathname === '/app/financeiro' ? <Finance businessName={business.data.nome} logoUrl={business.data.logo_url}/> :
+        pathname === '/app/assinaturas' ? <Subscriptions openPayment={()=>undefined}/> :
         pathname === '/configuracoes' ? <SettingsPage business={business.data}/> :
         <Empty title="Página indisponível" text="Volte à visão geral para continuar."><Link className="btn" to="/app">Visão geral</Link></Empty>}
     </main>
