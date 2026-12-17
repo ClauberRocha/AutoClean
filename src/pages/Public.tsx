@@ -132,7 +132,7 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
   </section>
   {receipt ? <Empty title="Pedido recebido" text="Seu pedido está aguardando aprovação do estabelecimento.">
     <p role="status" className="text-sm text-muted-foreground">
-      {delivery==='sending'?'Enviando o comprovante pelo WhatsApp…':delivery==='submitted'?'Comprovante encaminhado ao WhatsApp.':delivery==='unavailable'?'O envio pelo WhatsApp está indisponível. Você pode baixar o comprovante aqui.':''}
+      {delivery==='sending'?'Enviando o comprovante pelo WhatsApp…':delivery==='submitted'?'Comprovante encaminhado ao WhatsApp.':''}
     </p>
     <div className="flex flex-wrap justify-center gap-2">
       <button className="btn" disabled={downloading} onClick={()=>void downloadReceipt(receipt)}>Baixar comprovante em PDF</button>
@@ -140,7 +140,7 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
     </div>
   </Empty> :
   !catalog.servicos.length || !catalog.bairros.length ? <Empty title="Agenda indisponível" text="O lava-jato ainda está preparando o catálogo."><button className="btn" onClick={()=>void refresh()}>Atualizar catálogo</button></Empty> :
-  <form className="card grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit(submit)}>
+   <><div className="card flex flex-wrap items-center justify-between gap-3"><p className="text-sm">Não encontrou um agendamento satisfatório?</p><a className="btn bg-green-600 text-white" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`Olá, ${catalog.nome}! Preciso de ajuda com um agendamento.`)}`}>Fale conosco pelo WhatsApp</a></div><form className="card grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit(submit)}>
     {prefill && <p className="text-sm text-muted-foreground sm:col-span-2">Preenchemos os dados do pedido anterior. Revise-os e escolha um novo horário.</p>}
     {prefillUnavailable && <p role="status" className="text-sm text-muted-foreground sm:col-span-2">O link de reagendamento está indisponível ou expirou. Você pode preencher os dados para solicitar outro horário.</p>}
     <label className="label sm:col-span-2"><span id="public-escolha">Lavagem ou plano</span><select aria-labelledby="public-escolha" className="field" required {...register('escolha',{onChange:()=>setValue('hora','')})}><option value="">Selecione</option><optgroup label="Lavagens avulsas">{catalog.servicos.map(s=><option key={s.id} value={s.id}>{s.nome} · {money(s.preco)} · {hours(s.minutos)} h</option>)}</optgroup><optgroup label="Planos mensais">{catalog.planos.map(p=><option key={p.id} value={p.id}>{p.nome} · {money(p.preco)}/mês · {p.lavagens} lavagens</option>)}</optgroup></select></label>
@@ -214,5 +214,6 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
     <label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" className="mt-1 accent-primary" checked disabled/>Receber um aviso quando o serviço for concluído no WhatsApp informado.</label>
     <p className="text-sm text-muted-foreground sm:col-span-2">O pedido aguarda confirmação. Ao escolher um plano mensal, o horário informa a primeira lavagem do ciclo. Consulte a <Link className="underline" to="/privacidade">política de privacidade</Link>.</p>
     <button className="btn sm:col-span-2" disabled={isSubmitting || !availableTimes.has(selectedTime) || availability.isError}>Solicitar agendamento</button>
-  </form>}</main></Page>
+  </form></>}</main></Page>
 }
+
