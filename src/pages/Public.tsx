@@ -97,8 +97,10 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
       const pickup=value.modalidade==='retirada'
       const booked=await result<BookingReceipt>(db.rpc('solicitar_lavagem_com_comprovante',{p_slug:slug,p_servico:service.id,p_bairro:value.bairro,p_plano:plan?.id??null,p_cliente:value.cliente,p_telefone:digits(value.telefone),p_endereco:value.endereco,p_inicio:time.toISOString(),p_whatsapp:true,p_confirmacao_whatsapp:true,
         p_transporte:pickup,p_endereco_devolucao:pickup && !value.mesmoEndereco?value.enderecoDevolucao:null,p_placa:value.placa,p_modelo_veiculo:value.modeloVeiculo,p_conclusao_whatsapp:true,p_documento:documentCharacters(value.documento)}))
+      const fim=new Date(time.getTime()+service.minutos*60000)
+      const receipt={...booked,retirada_endereco:pickup?value.endereco:null,devolucao_endereco:pickup?(value.mesmoEndereco?value.endereco:value.enderecoDevolucao):null,retirada_horario:pickup?new Date(time.getTime()-30*60000).toISOString():null,execucao_fim:fim.toISOString(),devolucao_horario:pickup?new Date(fim.getTime()+30*60000).toISOString():null}
       reset()
-      setReceipt(booked)
+      setReceipt(receipt)
       toast.success('Pedido enviado ao lava-jato.')
       setDelivery('sending')
       void db.functions.invoke<{status:string}>('whatsapp-receipt',{body:{id:booked.id}})
