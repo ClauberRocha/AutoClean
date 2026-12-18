@@ -107,14 +107,22 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
         .then(({data,error})=>setDelivery(!error && data?.status==='submitted'?'submitted':'unavailable'))
         .catch(()=>setDelivery('unavailable'))
     } catch (error) {
-      const apiError=error as {code?:string;message?:string}
-      if (apiError.code==='23P01') {
+      const apiError=error as {code?:string;message?:string;hint?:string}
+      if (apiError.hint==='SEM_VAGA') {
         setValue('hora','')
         void availability.refetch()
         toast.error('Esse horário acabou de ficar indisponível. Escolha outro horário.')
+      } else if (apiError.hint==='PEDIDO_PENDENTE') {
+        toast.error('Você já possui um pedido aguardando confirmação neste estabelecimento.')
+      } else if (apiError.hint==='CLIENTE_JA_AGENDADO') {
+        toast.error('Você já possui um agendamento para este período neste estabelecimento.')
+      } else if (apiError.code==='23P01') {
+        setValue('hora','')
+        void availability.refetch()
+        toast.error('Esse horário não está disponível. Escolha outro horário.')
       } else if (apiError.code==='22023' || apiError.code==='23514') {
-        toast.error('Não foi possível enviar o pedido. Confira placa, CPF/CNPJ, telefone e horário.')
-      } else toast.error('Não foi possível enviar o pedido. Tente novamente ou escolha outro horário.')
+        toast.error('Não foi possível concluir o pedido. Verifique os dados informados e tente novamente.')
+      } else toast.error('Não foi possível concluir o pedido agora. Tente novamente em instantes.')
     }
   }
   async function downloadReceipt(booked:BookingReceipt) {
