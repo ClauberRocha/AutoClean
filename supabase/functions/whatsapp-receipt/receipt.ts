@@ -24,7 +24,7 @@ export type BookingReceipt = {
   id:string; estabelecimento:string; servico:string; inicio:string; valor:number; mensal:boolean; retirada_devolucao:boolean
   cliente?:string|null; placa_veiculo?:string|null; modelo_veiculo?:string|null
   retirada_endereco?:string|null; devolucao_endereco?:string|null; retirada_horario?:string|null; execucao_fim?:string|null; devolucao_horario?:string|null
-  documento?:string|null; telefone?:string|null; bairro?:string|null; endereco?:string|null
+  documento?:string|null; telefone?:string|null; bairro?:string|null; endereco?:string|null; confirmado?:boolean
 }
 
 const ink=rgb(0.09,0.16,0.25)
@@ -94,4 +94,3 @@ export async function createBookingReceipt(receipt:BookingReceipt,logoBytes?:Uin
   write(`Pedido ${receipt.id}`,y-10,9,regular,muted)
   return pdf.save()
 }
-
