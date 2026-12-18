@@ -14,19 +14,19 @@ export function Subscriptions({openPayment}:{openPayment:(bookingId:string)=>voi
   const [busy,setBusy]=useState(false)
   const query=useQuery({queryKey:[id,'assinaturas'],queryFn:async()=>{
     const subscriptions=await result<Subscription[]>(db.from('assinaturas').select('id,cliente,inicio_ciclo,lavagens,valor,status').order('inicio_ciclo',{ascending:false}))
-    const bookings=await result<{id:string;assinatura_id:string;inicio:string;valor:number;status:string}[]>(db.from('agendamentos').select('id,assinatura_id,inicio,valor,status').in('assinatura_id',subscriptions.map(item=>item.id)).neq('status','cancelado'))
+    const bookings=await result<{id:string;assinatura_id:string;ciclo_mensal:string|null;inicio:string;valor:number;status:string}[]>(db.from('agendamentos').select('id,assinatura_id,ciclo_mensal,inicio,valor,status').in('assinatura_id',subscriptions.map(item=>item.id)).neq('status','cancelado'))
     const charges=await Promise.all(bookings.filter(booking=>booking.valor>0).map(async booking=>({booking,charge:await loadCharge(booking.id)})))
     return subscriptions.map(item=>({
       ...item,
       bookingCount:bookings.filter(booking=>booking.assinatura_id===item.id).length,
-      paymentStatus:charges.find(({booking})=>booking.assinatura_id===item.id)?.charge?.status
+      paymentStatus:charges.find(({booking})=>booking.assinatura_id===item.id && Date.parse(booking.ciclo_mensal??booking.inicio)===Date.parse(item.inicio_ciclo))?.charge?.status
     }))
   }})
   async function openMonthlyPayment(item:Subscription) {
     setBusy(true)
     try {
       const booking=await result<{id:string}|null>(db.from('agendamentos').select('id').eq('assinatura_id',item.id)
-        .eq('inicio',item.inicio_ciclo).gt('valor',0).maybeSingle())
+        .or(`ciclo_mensal.eq.${item.inicio_ciclo},and(ciclo_mensal.is.null,inicio.eq.${item.inicio_ciclo})`).gt('valor',0).maybeSingle())
       if(booking) openPayment(booking.id)
       else toast.info('Ainda não há uma cobrança para este ciclo.')
     } catch { toast.error('Não foi possível abrir a mensalidade. Tente novamente.') }
@@ -38,7 +38,7 @@ export function Subscriptions({openPayment}:{openPayment:(bookingId:string)=>voi
       if(renew) await result(db.rpc('renovar_assinatura',{p_id:item.id}))
       else await result(db.from('assinaturas').update({status:'encerrada'}).eq('id',item.id).eq('status','ativa').select('id').single())
       await Promise.all([cache.invalidateQueries({queryKey:[id,'assinaturas']}),cache.invalidateQueries({queryKey:[id,'agenda']}),cache.invalidateQueries({queryKey:[id,'financeiro']})])
-      toast.success(renew?'Próximo ciclo agendado.':'Assinatura encerrada. As lavagens já agendadas seguem na agenda.')
+      toast.success(renew?'Ciclo renovado. Confira as lavagens e eventuais pendências na Agenda.':'Assinatura encerrada. As lavagens já agendadas seguem na agenda.')
     } catch(error) {
       toast.error((error as {code?:string}).code==='23P01'?'Há conflito de horário no próximo ciclo.':'Não foi possível atualizar a assinatura. Confira a data do ciclo.')
     } finally {setBusy(false)}

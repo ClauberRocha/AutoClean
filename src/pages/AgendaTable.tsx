@@ -7,6 +7,9 @@ import { documentCharacters } from '../customerDocument'
 import { paymentStatusLabels } from '../payments'
 import { Empty, Skeleton } from '../ui'
 
+const originalDate=new Intl.DateTimeFormat('pt-BR',{
+  weekday:'long',day:'2-digit',month:'2-digit',year:'numeric',timeZone:'America/Fortaleza'
+})
 const sizes=[5,10,20,50]
 const normalize=(text:string)=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim()
 
@@ -80,7 +83,10 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
                   {open?<ChevronDown size={18} aria-hidden/>:<ChevronRight size={18} aria-hidden/>}
                 </button></TableCell>
                 <TableCell>{row.cliente}{row.placa_veiculo && <span className="block text-xs text-muted-foreground">{row.placa_veiculo}</span>}</TableCell>
-                <TableCell><span className="whitespace-nowrap">{dateLabel(row.inicio)}</span><span className="block text-xs text-muted-foreground">{row.servicos.nome} · {row.bairros.nome}</span></TableCell>
+                <TableCell><span className="whitespace-nowrap">{dateLabel(row.inicio)}</span>
+                  {row.inicio_original && <span className="block text-xs font-medium text-primary">
+                    Remarcada automaticamente (era {originalDate.format(new Date(row.inicio_original))})
+                  </span>}<span className="block text-xs text-muted-foreground">{row.servicos.nome} · {row.bairros.nome}</span></TableCell>
                 <TableCell><div className="flex min-w-36 flex-wrap items-center gap-1.5">
                   <div><BookingStatus status={row.status}/>
                     {['confirmado','concluido'].includes(row.status) && row.confirmacao_origem && <p className="mt-1 text-xs text-muted-foreground">{row.confirmacao_origem==='automatica'?'Automático':row.confirmacao_origem==='manual'?'Manual':'Atendimento manual'}</p>}

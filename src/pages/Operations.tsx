@@ -22,7 +22,7 @@ import { PaymentDrawer } from './PaymentDrawer'
 import { ManualBooking } from './ManualBooking'
 import { chargeKey, loadCharge } from '../payments'
 
-const columns='id,cliente,cliente_documento,placa_veiculo,modelo_veiculo,telefone,endereco,inicio,fim,reserva_inicio,reserva_fim,retirada_devolucao,endereco_devolucao,status,valor,servico_id,bairro_id,plano_id,lavador_id,confirmacao_origem,confirmado_em,aceita_confirmacao_whatsapp,aceita_conclusao_whatsapp,conclusao_whatsapp_enviada_em,entrada_real,conclusao_real,servicos!inner(nome,minutos),bairros!inner(nome),cobrancas(status)'
+const columns='id,inicio_original,cliente,cliente_documento,placa_veiculo,modelo_veiculo,telefone,endereco,inicio,fim,reserva_inicio,reserva_fim,retirada_devolucao,endereco_devolucao,status,valor,servico_id,bairro_id,plano_id,lavador_id,confirmacao_origem,confirmado_em,aceita_confirmacao_whatsapp,aceita_conclusao_whatsapp,conclusao_whatsapp_enviada_em,entrada_real,conclusao_real,servicos!inner(nome,minutos),bairros!inner(nome),cobrancas(status)'
 function useBookings(date:string,days=1) {
   const id=useSession()!.user.id
   const start=new Date(`${date}T00:00:00-03:00`)
@@ -138,6 +138,13 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
     try { await result(db.from('agendamentos').update({lavador_id:lavador_id||null}).eq('id',row.id).eq('user_id',id)); await cache.invalidateQueries({queryKey:[id,'agenda']}); toast.success('Lavador atualizado.') }
     catch (error) { toast.error((error as {code?:string}).code==='23P01'?'Este lavador já está escalado para outro atendimento neste horário.':'Não foi possível atribuir o lavador.') }
   }
+  const monthlyPending=useQuery({
+    queryKey:[id,'agenda','mensais-pendentes'],enabled:!route,refetchInterval:15000,
+    queryFn:()=>result<{id:string;inicio_original:string;motivo:string;assinaturas:{cliente:string;planos:{nome:string}}}[]>(
+      db.from('pendencias_assinatura')
+        .select('id,inicio_original,motivo,assinaturas!inner(cliente,planos(nome))')
+        .eq('assinaturas.user_id',id).order('inicio_original'))
+  })
   const pending=useQuery({queryKey:[id,'agenda','pendentes'],enabled:!route,refetchInterval:15000,
     queryFn:()=>result<Pick<Booking,'id'|'cliente'|'inicio'>[]>(db.from('agendamentos').select('id,cliente,inicio')
       .eq('status','pendente').order('created_at',{ascending:false}).limit(20))})
@@ -271,6 +278,15 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
     </> : <>
       <section className="space-y-4">
         <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm"><strong>Confirmação automática: {confirmacaoAutomatica?'ativada':'desativada'}</strong><Link className="ml-2 underline" to="/configuracoes">Alterar em Configurações</Link></div>
+        {monthlyPending.isError ? <Retry reload={monthlyPending.refetch}/> :
+          !!monthlyPending.data?.length && <section className="rounded-xl border border-amber-400/60 bg-amber-400/10 p-4">
+            <h2>Planos mensais · Pendências ({monthlyPending.data.length})</h2>
+            <ul className="divide-y divide-border">{monthlyPending.data.map(item=>
+              <li key={item.id} className="py-2 text-sm">
+                <strong>{item.motivo}</strong> · {item.assinaturas.cliente} · {item.assinaturas.planos.nome}
+                <span className="block">Previsão original: {dateLabel(item.inicio_original)}</span>
+              </li>)}</ul>
+          </section>}
         <AgendaTable bookings={rows} loading={query.isPending} failed={query.isError} reload={()=>void query.refetch()}
           period={date+end} periodControl={period} busy={busy} confirm={row=>void update(row,'confirmado')} cancel={row=>setCancelPrompt(row)}
           suggest={row=>{if(businessSlug) setAlternative(row)}}
