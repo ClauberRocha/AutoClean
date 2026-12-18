@@ -1,4 +1,0 @@
--- Fixes the 16-argument public booking RPC.
--- The complete definition was applied to Supabase project jgyafhqfhzeahrbtpyjx
--- as migration fix_booking_receipt_uuid, using a uuid variable for the
--- solicitar_lavagem return value and rebuilding the receipt from agendamentos.
