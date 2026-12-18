@@ -14,19 +14,19 @@ export function Subscriptions({openPayment}:{openPayment:(bookingId:string)=>voi
   const [busy,setBusy]=useState(false)
   const query=useQuery({queryKey:[id,'assinaturas'],queryFn:async()=>{
     const subscriptions=await result<Subscription[]>(db.from('assinaturas').select('id,cliente,inicio_ciclo,lavagens,valor,status').order('inicio_ciclo',{ascending:false}))
-    const bookings=await result<{id:string;assinatura_id:string;ciclo_mensal:string|null;inicio:string;valor:number;status:string}[]>(db.from('agendamentos').select('id,assinatura_id,ciclo_mensal,inicio,valor,status').in('assinatura_id',subscriptions.map(item=>item.id)).neq('status','cancelado'))
+    const bookings=await result<{id:string;assinatura_id:string;ciclo_mensal:string|null;inicio_original:string|null;inicio:string;valor:number;status:string}[]>(db.from('agendamentos').select('id,assinatura_id,ciclo_mensal,inicio_original,inicio,valor,status').in('assinatura_id',subscriptions.map(item=>item.id)).neq('status','cancelado'))
     const charges=await Promise.all(bookings.filter(booking=>booking.valor>0).map(async booking=>({booking,charge:await loadCharge(booking.id)})))
     return subscriptions.map(item=>({
       ...item,
       bookingCount:bookings.filter(booking=>booking.assinatura_id===item.id).length,
-      paymentStatus:charges.find(({booking})=>booking.assinatura_id===item.id && Date.parse(booking.ciclo_mensal??booking.inicio)===Date.parse(item.inicio_ciclo))?.charge?.status
+      paymentStatus:charges.find(({booking})=>booking.assinatura_id===item.id && Date.parse(booking.ciclo_mensal??booking.inicio_original??booking.inicio)===Date.parse(item.inicio_ciclo))?.charge?.status
     }))
   }})
   async function openMonthlyPayment(item:Subscription) {
     setBusy(true)
     try {
       const booking=await result<{id:string}|null>(db.from('agendamentos').select('id').eq('assinatura_id',item.id)
-        .or(`ciclo_mensal.eq.${item.inicio_ciclo},and(ciclo_mensal.is.null,inicio.eq.${item.inicio_ciclo})`).gt('valor',0).maybeSingle())
+        .or(`ciclo_mensal.eq.${item.inicio_ciclo},and(ciclo_mensal.is.null,inicio_original.eq.${item.inicio_ciclo}),and(ciclo_mensal.is.null,inicio_original.is.null,inicio.eq.${item.inicio_ciclo})`).gt('valor',0).maybeSingle())
       if(booking) openPayment(booking.id)
       else toast.info('Ainda não há uma cobrança para este ciclo.')
     } catch { toast.error('Não foi possível abrir a mensalidade. Tente novamente.') }

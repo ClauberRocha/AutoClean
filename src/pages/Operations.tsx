@@ -19,7 +19,7 @@ import { ServiceCompletion } from './ServiceCompletion'
 import { BookingDetails } from './BookingDetails'
 import { AgendaTable } from './AgendaTable'
 import { PaymentDrawer } from './PaymentDrawer'
-import { ManualBooking } from './ManualBooking'
+import { ManualBooking, type MonthlyVisit } from './ManualBooking'
 import { chargeKey, loadCharge } from '../payments'
 
 const columns='id,inicio_original,cliente,cliente_documento,placa_veiculo,modelo_veiculo,telefone,endereco,inicio,fim,reserva_inicio,reserva_fim,retirada_devolucao,endereco_devolucao,status,valor,servico_id,bairro_id,plano_id,lavador_id,confirmacao_origem,confirmado_em,aceita_confirmacao_whatsapp,aceita_conclusao_whatsapp,conclusao_whatsapp_enviada_em,entrada_real,conclusao_real,servicos!inner(nome,minutos),bairros!inner(nome),cobrancas(status)'
@@ -138,11 +138,37 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
     try { await result(db.from('agendamentos').update({lavador_id:lavador_id||null}).eq('id',row.id).eq('user_id',id)); await cache.invalidateQueries({queryKey:[id,'agenda']}); toast.success('Lavador atualizado.') }
     catch (error) { toast.error((error as {code?:string}).code==='23P01'?'Este lavador já está escalado para outro atendimento neste horário.':'Não foi possível atribuir o lavador.') }
   }
+  const [visit,setVisit]=useState<MonthlyVisit>()
+  const [resolving,setResolving]=useState(false)
+  async function resolveMonthly(item:MonthlyPending, discard:boolean){
+    if(discard && !window.confirm('Descartar a lavagem de '+item.assinaturas.cliente+' prevista para '+dateLabel(item.inicio_original)+'? Nenhum atendimento será criado.')) return
+    setResolving(true)
+    try{
+      if(discard){
+        await result(db.rpc('resolver_pendencia_mensal',{p_id:item.id,p_acao:'descartar'}))
+        await monthlyPending.refetch()
+        toast.success('Pendência descartada.')
+      }else{
+        const model=await result<MonthlyVisit['model']|null>(db.from('agendamentos')
+          .select('placa_veiculo,modelo_veiculo,servico_id,bairro_id,retirada_devolucao,servicos(nome,minutos),bairros(nome)')
+          .eq('user_id',id).eq('assinatura_id',item.assinatura_id)
+          .order('inicio',{ascending:false}).order('id',{ascending:false}).limit(1).maybeSingle())
+        if(!model){toast.error('Esta assinatura não possui agendamento para usar como modelo.');return}
+        setVisit({id:item.id,cliente:item.assinaturas.cliente,telefone:item.assinaturas.telefone,model})
+        setManualBooking(true)
+      }
+    }catch{
+      toast.error('Não foi possível acessar a pendência. Atualize a Agenda.')
+      void monthlyPending.refetch()
+    }finally{setResolving(false)}
+  }
+  type MonthlyPending={id:string;assinatura_id:string;inicio_original:string;motivo:string;
+    assinaturas:{cliente:string;telefone:string;planos:{nome:string}}}
   const monthlyPending=useQuery({
     queryKey:[id,'agenda','mensais-pendentes'],enabled:!route,refetchInterval:15000,
-    queryFn:()=>result<{id:string;inicio_original:string;motivo:string;assinaturas:{cliente:string;planos:{nome:string}}}[]>(
+    queryFn:()=>result<MonthlyPending[]>(
       db.from('pendencias_assinatura')
-        .select('id,inicio_original,motivo,assinaturas!inner(cliente,planos(nome))')
+        .select('id,assinatura_id,inicio_original,motivo,assinaturas!inner(cliente,telefone,planos(nome))').is('encerrada_em',null)
         .eq('assinaturas.user_id',id).order('inicio_original'))
   })
   const pending=useQuery({queryKey:[id,'agenda','pendentes'],enabled:!route,refetchInterval:15000,
@@ -228,7 +254,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
   }}/>
   return <Page title={title}><h1 className="heading">{title}</h1>
     {!route && <button type="button" className="btn" onClick={()=>setManualBooking(true)}>Novo atendimento manual</button>}
-    {!route && <ManualBooking open={manualBooking} close={()=>setManualBooking(false)}/>} 
+    {!route && <ManualBooking key={visit?.id??"manual"} visit={visit} open={manualBooking} close={()=>{setManualBooking(false);setVisit(undefined)}}/>}
     {alternative && businessSlug && <BookingAlternatives booking={alternative} slug={businessSlug} close={()=>setAlternative(undefined)}/>}
     {completion && <ServiceCompletion booking={completion} busy={busy} close={()=>setCompletion(undefined)}
       confirm={entry=>void update(completion,'concluido',entry)}/>}
@@ -285,6 +311,10 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
               <li key={item.id} className="py-2 text-sm">
                 <strong>{item.motivo}</strong> · {item.assinaturas.cliente} · {item.assinaturas.planos.nome}
                 <span className="block">Previsão original: {dateLabel(item.inicio_original)}</span>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button type="button" className="btn" disabled={resolving} onClick={()=>void resolveMonthly(item,false)}>Agendar</button>
+                  <button type="button" className="btn secondary" disabled={resolving} onClick={()=>void resolveMonthly(item,true)}>Descartar</button>
+                </div>
               </li>)}</ul>
           </section>}
         <AgendaTable bookings={rows} loading={query.isPending} failed={query.isError} reload={()=>void query.refetch()}
