@@ -198,7 +198,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
       toast.success(status==='concluido'?'Lavagem concluída.':'Agendamento atualizado.')
     } catch (error) {
       if ((error as {code?:string}).code==='23P01') {
-        toast.error('As duas vagas de um dos horários desse pedido estão ocupadas.')
+        toast.error('Todas as vagas disponíveis estão ocupadas nesse horário.')
         if (status==='confirmado' && businessSlug) setAlternative(row)
       } else toast.error('Não foi possível atualizar. Confira o status e o horário do pedido.')
     } finally {setBusy(false)}
