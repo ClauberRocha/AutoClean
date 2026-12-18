@@ -16,6 +16,7 @@ const schema = z.object({
   telefone:z.string().transform(digits).pipe(z.string().regex(/^(55)?[1-9][0-9]{9,10}$/,'Informe o WhatsApp com DDD.')),
   slug:z.string().refine(v=>/^[a-z0-9][a-z0-9-]{2,59}$/.test(v) && !['app','login','signup','onboarding','configuracoes','termos','privacidade'].includes(v),'Use um endereço válido e disponível.'),
   cor:z.string().regex(/^#[a-fA-F0-9]{6}$/),
+  confirmacao_automatica:z.boolean().default(false),
 })
 type Values = z.infer<typeof schema>
 
@@ -63,7 +64,7 @@ function BusinessEditor({business}:{business?:Business}) {
   const query = useQueryClient()
   const navigate = useNavigate()
   const {register,setValue,trigger,handleSubmit,formState:{errors,isSubmitting}}=useForm<Values>({
-    resolver:zodResolver(schema),defaultValues:business ?? {nome:'',telefone:'',cor:'#0369a1',slug:''},
+    resolver:zodResolver(schema),defaultValues:business ?? {nome:'',telefone:'',cor:'#0369a1',slug:'',confirmacao_automatica:false},
   })
   const onboarding = !business
   function selectLogo(event:ChangeEvent<HTMLInputElement>) {
@@ -127,6 +128,7 @@ function BusinessEditor({business}:{business?:Business}) {
       <label className="label">Endereço do catálogo<input className="field" {...register('slug')}/><span className="text-destructive">{errors.slug?.message}</span></label>
       <label className="label">Cor da marca<input className="field max-w-24" type="color" {...register('cor')}/></label>
       <label className="label">Logotipo<input className="field" type="file" accept={logoFormats} onChange={selectLogo}/>{logo && <span>{logo.name}</span>}</label>
+      {!onboarding && <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1 accent-primary" {...register('confirmacao_automatica')}/><span><strong>Confirmar agendamentos automaticamente</strong><span className="block text-muted-foreground">Pedidos com horário disponível entram confirmados imediatamente.</span></span></label>}
     </>}
     {onboarding && step===2 && <p>Conclua o cadastro e abra o catálogo para adicionar seu primeiro serviço e bairro. Assim, os clientes já podem enviar pedidos pelo seu link.</p>}
     {step===2 && errors.slug && <p role="alert" className="text-destructive">{errors.slug.message}</p>}
