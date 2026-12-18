@@ -35,7 +35,8 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
   const [size,setSize]=useState(5)
   const [requestedPage,setPage]=useState(1)
   const [selected,setSelected]=useState<string>()
-  const [showAmounts,setShowAmounts]=useState(false)
+  const [showReceived,setShowReceived]=useState(false)
+  const [showDue,setShowDue]=useState(false)
   const clearFilters=()=>{setStart(format(startOfMonth(today),'yyyy-MM-dd'));setEnd(format(endOfMonth(today),'yyyy-MM-dd'));setStatus([]);setPage(1)}
   const query=useQuery({
     queryKey:[id,'financeiro','periodo',start,end],
@@ -91,8 +92,8 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
       <>
         <section aria-label="Resumo do período" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Card className="card"><h2 className="text-sm text-muted-foreground">Atendimentos realizados</h2><p className="text-2xl font-bold">{completedCount}</p></Card>
-          <Card className="card"><div className="flex items-center justify-between"><h2 className="text-sm text-muted-foreground">Recebido</h2><button type="button" className="rounded-md p-1 text-muted-foreground hover:bg-muted" aria-label={showAmounts?'Ocultar valores':'Mostrar valores'} title={showAmounts?'Ocultar valores':'Mostrar valores'} onClick={()=>setShowAmounts(value=>!value)}>{showAmounts?<EyeOff size={18}/>:<Eye size={18}/>}</button></div><p className="text-2xl font-bold">{showAmounts?money(amounts.received):'****'}</p></Card>
-          <Card className="card"><div className="flex items-center justify-between"><h2 className="text-sm text-muted-foreground">A receber</h2><button type="button" className="rounded-md p-1 text-muted-foreground hover:bg-muted" aria-label={showAmounts?'Ocultar valores':'Mostrar valores'} title={showAmounts?'Ocultar valores':'Mostrar valores'} onClick={()=>setShowAmounts(value=>!value)}>{showAmounts?<EyeOff size={18}/>:<Eye size={18}/>}</button></div><p className="text-2xl font-bold">{showAmounts?money(amounts.due):'****'}</p></Card>
+          <Card className="card"><div className="flex items-center justify-between"><h2 className="text-sm text-muted-foreground">Recebido</h2><button type="button" className="rounded-md p-1 text-muted-foreground hover:bg-muted" aria-label={showReceived?'Ocultar valor recebido':'Mostrar valor recebido'} title={showReceived?'Ocultar valor recebido':'Mostrar valor recebido'} onClick={()=>setShowReceived(value=>!value)}>{showReceived?<EyeOff size={18}/>:<Eye size={18}/>}</button></div><p className="text-2xl font-bold">{showReceived?money(amounts.received):'****'}</p></Card>
+          <Card className="card"><div className="flex items-center justify-between"><h2 className="text-sm text-muted-foreground">A receber</h2><button type="button" className="rounded-md p-1 text-muted-foreground hover:bg-muted" aria-label={showDue?'Ocultar valor a receber':'Mostrar valor a receber'} title={showDue?'Ocultar valor a receber':'Mostrar valor a receber'} onClick={()=>setShowDue(value=>!value)}>{showDue?<EyeOff size={18}/>:<Eye size={18}/>}</button></div><p className="text-2xl font-bold">{showDue?money(amounts.due):'****'}</p></Card>
         </section>
         {!visible.length?<Empty title="Nenhuma cobrança encontrada" text="Altere o período ou o status para consultar outros pedidos."><Link className="btn secondary" to="/app/agenda">Abrir agenda</Link></Empty>:
           <><div className="card overflow-hidden !p-0">
