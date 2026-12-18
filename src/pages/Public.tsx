@@ -1,3 +1,4 @@
+import { scheduleLabel, weekday, type Hours } from '../hours'
 import { useState } from 'react'
 import { useLocation, useParams, useSearchParams, Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
@@ -63,36 +64,33 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
   const selectedPlan=catalog.planos.find(plan=>plan.id===choice)
   const sameAddress=watch('mesmoEndereco')
   const selectedService=catalog.servicos.find(s=>s.id===(catalog.planos.find(p=>p.id===choice)?.servico_id ?? choice))
+  const schedule=useQuery({
+    queryKey:['public-hours',slug],
+    queryFn:()=>result<Hours[]>(db.functions.invoke('horarios-publicos',{body:{slug}})),
+    refetchInterval:30000,
+  })
+  const closedDays=schedule.data ? Array.from({length:7},(_,i)=>i)
+    .filter(i=>!schedule.data.some(r=>r.dia_semana===i && r.aberto)) : []
+  const closed=closedDays.includes(weekday(date))
   const availability=useQuery({
     queryKey:['availability',slug,selectedService?.id,date,transport],
-    enabled:!!selectedService && z.string().date().safeParse(date).success,
+    enabled:!closed && !!selectedService && z.string().date().safeParse(date).success,
     queryFn:()=>availableBookingTimes(slug,selectedService!.id,date,1,transport),
     staleTime:0,refetchInterval:15000,
   })
   const availableTimes=new Set(availability.data?.map(({inicio})=>bookingTime(inicio)))
   const selectedTime=watch('hora')
-  const duration=selectedService?.minutos ?? 0
-  const timeOptions=Array.from({length:40},(_,index)=>480+index*15)
-    .filter(start=>(!transport || start>=510) && (duration>600 || start+duration+(transport?30:0)<=1080))
-    .map(start=>`${String(Math.floor(start/60)).padStart(2,'0')}:${String(start%60).padStart(2,'0')}`)
   const [receipt,setReceipt]=useState<BookingReceipt>()
   const [delivery,setDelivery]=useState<'none'|'sending'|'submitted'|'unavailable'>('none')
   const [downloading,setDownloading]=useState(false)
   async function submit(value:Values) {
     const plan=catalog.planos.find(p=>p.id===value.escolha)
     const service=catalog.servicos.find(s=>s.id===(plan?.servico_id ?? value.escolha))
-    const [hour,minute]=value.hora.split(':').map(Number)
-    const startMinute=hour*60+minute
-    if(!service || startMinute<480 || startMinute>=1080) {
-      toast.error('Escolha um horário de início entre 08h e 18h.')
-      return
-    }
-    if(service.minutos<=600 && startMinute+service.minutos>1080) {
-      toast.error('Escolha um horário entre 08h e 18h com tempo para concluir o serviço.')
-      return
-    }
+    const slot=availability.data?.find(s=>bookingTime(s.inicio)===value.hora)
+    if(closed){toast.error('Estabelecimento fechado');return}
+    if(!service || !slot){toast.error('Escolha um horário disponível.');return}
     try {
-      const time=new Date(`${value.data}T${value.hora}:00-03:00`)
+      const time=new Date(slot.inicio)
       if(time<=new Date()) {toast.error('Escolha uma data e um horário futuros.');return}
       const pickup=value.modalidade==='retirada'
       const booked=await result<BookingReceipt>(db.rpc('solicitar_lavagem_com_comprovante',{p_slug:slug,p_servico:service.id,p_bairro:value.bairro,p_plano:plan?.id??null,p_cliente:value.cliente,p_telefone:digits(value.telefone),p_endereco:value.endereco,p_inicio:time.toISOString(),p_whatsapp:true,p_confirmacao_whatsapp:true,
@@ -108,7 +106,12 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
         .catch(()=>setDelivery('unavailable'))
     } catch (error) {
       const apiError=error as {code?:string;message?:string;hint?:string}
-      if (apiError.hint==='SEM_VAGA') {
+      if(apiError.hint==='FECHADO' || apiError.hint==='FORA_HORARIO'){
+        setValue('hora','')
+        void schedule.refetch()
+        void availability.refetch()
+        toast.error(apiError.hint==='FECHADO'?'Estabelecimento fechado. Escolha outro dia.':'O serviço e o transporte, se solicitado, precisam caber no mesmo período de atendimento. Escolha outro horário.')
+      } else if (apiError.hint==='SEM_VAGA') {
         setValue('hora','')
         void availability.refetch()
         toast.error('Esse horário acabou de ficar indisponível. Escolha outro horário.')
@@ -144,7 +147,7 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
   }
   return <Page title={`Agendar em ${catalog.nome}`}><main style={brandThemeStyle(catalog.cor)} className="shell max-w-3xl space-y-5 py-8"><Brand/><section className="card space-y-3 border-t-4" style={{borderTopColor:catalog.cor}}>
     {catalog.logo_url && <img src={catalog.logo_url} alt="" loading="lazy" className="size-16 rounded-xl object-cover"/>}
-    <h1 className="heading">{catalog.nome}</h1><p className="text-muted-foreground">São Luís, MA · 08h às 18h</p>
+    <h1 className="heading">{catalog.nome}</h1><p className="text-muted-foreground">São Luís, MA · {schedule.data?scheduleLabel(schedule.data):schedule.isError?'Horário de atendimento indisponível':'Consultando expediente…'}</p>
   </section>
   {receipt ? <Empty title={receipt.confirmado?'Agendamento confirmado':'Pedido recebido'} text={receipt.confirmado?'Seu agendamento foi confirmado pelo estabelecimento.':'Seu pedido está aguardando aprovação do estabelecimento.'}>
     <p role="status" className="text-sm text-muted-foreground">
@@ -213,15 +216,14 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
       <label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" className="mt-1 accent-primary" {...register('mesmoEndereco')}/>Devolver no mesmo endereço da retirada.</label>
       {!sameAddress && <label className="label sm:col-span-2">Endereço de devolução<input required className="field" {...register('enderecoDevolucao')}/><span className="text-destructive">{errors.enderecoDevolucao?.message}</span></label>}
     </>}
-    <PublicBookingDate slug={slug} serviceId={selectedService?.id} transport={transport} value={date} onChange={value=>{setValue('data',value);setValue('hora','')}}/>
+    <PublicBookingDate closedDays={closedDays} slug={slug} serviceId={selectedService?.id} transport={transport} value={date} onChange={value=>{setValue('data',value);setValue('hora','')}}/>
     <label className="label"><span id="public-horario">Horário em São Luís</span>
-      <select aria-labelledby="public-horario" className="field" required disabled={!availability.data?.length || availability.isError} {...register('hora')}>
-        <option value="">{!selectedService || !date?'Escolha o serviço e o dia':availability.isPending?'Consultando horários…':availability.isError?'Horários indisponíveis':availability.data.length?'Selecione':'Sem vagas nesse dia'}</option>
-        {availability.isSuccess && timeOptions.map(time=><option key={time} value={time} disabled={!availableTimes.has(time)}>
-          {time}{availableTimes.has(time)?'':' · Indisponível'}
-        </option>)}
+      <select aria-labelledby="public-horario" className="field" required disabled={closed || !availability.data?.length || availability.isError} {...register('hora')}>
+        <option value="">{closed?'Estabelecimento fechado':!selectedService || !date?'Escolha o serviço e o dia':availability.isPending?'Consultando horários…':availability.isError?'Horários indisponíveis':availability.data.length?'Selecione':'Sem vagas nesse dia'}</option>
+        {availability.isSuccess && Array.from(availableTimes).map(time=><option key={time} value={time}>{time}</option>)}
       </select>
     </label>
+    {closed && <p role="status" className="sm:col-span-2">Estabelecimento fechado</p>}
     {transport && <p className="text-sm text-muted-foreground sm:col-span-2">Escolha o horário de início do serviço. A agenda prevê 30 min antes para retirada e 30 min após o serviço para devolução.</p>}
     {availability.isError && <button type="button" className="btn secondary sm:col-span-2" onClick={()=>void availability.refetch()}>Recarregar horários</button>}
     {Object.keys(errors).length>0 && <p role="alert" className="text-destructive sm:col-span-2">Confira os campos. Informe um telefone com DDD e o endereço completo.</p>}
@@ -229,6 +231,6 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
     <label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" className="mt-1 accent-primary" checked disabled/>Receber a confirmação do horário no WhatsApp informado.</label>
     <label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" className="mt-1 accent-primary" checked disabled/>Receber um aviso quando o serviço for concluído no WhatsApp informado.</label>
     <p className="text-sm text-muted-foreground sm:col-span-2">O pedido aguarda confirmação. Ao escolher um plano mensal, o horário informa a primeira lavagem do ciclo. Consulte a <Link className="underline" to="/privacidade">política de privacidade</Link>.</p>
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 sm:col-span-2"><p className="text-sm">Não encontrou um agendamento satisfatório?</p><a className="btn bg-green-600 text-white" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`Olá, ${catalog.nome}! Preciso de ajuda com um agendamento.`)}`}>Fale conosco pelo WhatsApp</a></div><button className="btn sm:col-span-2" disabled={isSubmitting || !availableTimes.has(selectedTime) || availability.isError}>Solicitar agendamento</button>
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 sm:col-span-2"><p className="text-sm">Não encontrou um agendamento satisfatório?</p><a className="btn bg-green-600 text-white" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`Olá, ${catalog.nome}! Preciso de ajuda com um agendamento.`)}`}>Fale conosco pelo WhatsApp</a></div><button className="btn sm:col-span-2" disabled={closed || isSubmitting || !availableTimes.has(selectedTime) || availability.isError}>Solicitar agendamento</button>
   </form></>}</main></Page>
 }

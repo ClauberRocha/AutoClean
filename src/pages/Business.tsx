@@ -1,3 +1,4 @@
+import { HoursSettings } from '../components/HoursSettings'
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -36,6 +37,7 @@ export function SettingsPage({business}:{business:Business}) {
   }
   return <Page title="Configurações"><h1 className="heading">Configurações</h1>
     <BusinessEditor business={business}/>
+    <HoursSettings key={id} id={id}/>
     <section className="card space-y-4"><h2>Integrações</h2>
       <label className="label">Link público<input className="field" readOnly value={publicUrl}/></label>
       <div className="flex flex-wrap gap-2"><button className="btn" onClick={copy}>Copiar link</button>

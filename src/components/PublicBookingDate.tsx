@@ -7,8 +7,8 @@ import { db, day, result } from '../data'
 import { Calendar } from './ui/calendar'
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from './ui/dialog'
 
-export function PublicBookingDate({slug,serviceId,transport,value,onChange}:{
-  slug:string;serviceId?:string;transport:boolean;value:string;onChange:(date:string)=>void
+export function PublicBookingDate({slug,serviceId,transport,value,onChange,closedDays}:{
+  closedDays:number[];slug:string;serviceId?:string;transport:boolean;value:string;onChange:(date:string)=>void
 }) {
   const today=day()
   const first=parseISO(today)
@@ -38,13 +38,13 @@ export function PublicBookingDate({slug,serviceId,transport,value,onChange}:{
       </DialogTrigger>
       <DialogContent className="w-[calc(100%-2rem)] max-w-sm rounded-2xl">
         <DialogTitle>Escolha uma data</DialogTitle>
-        <DialogDescription>Os dias sem horários disponíveis ficam desativados.</DialogDescription>
+        <DialogDescription>Dias fechados ou sem vagas ficam desativados.</DialogDescription>
         {availability.isPending && <p role="status" className="text-sm text-muted-foreground">Consultando datas…</p>}
         {availability.isError && <button type="button" className="btn secondary" onClick={()=>void availability.refetch()}>Recarregar datas</button>}
         {availability.isSuccess && !availableDays.size && <p role="status" className="text-sm text-muted-foreground">Não há vagas neste mês.</p>}
         <Calendar mode="single" locale={ptBR} month={month} onMonthChange={setMonth} startMonth={first} endMonth={last}
           showOutsideDays={false} selected={selected}
-          disabled={date=>availability.isError || !availableDays.has(format(date,'yyyy-MM-dd'))}
+          disabled={date=>closedDays.includes(date.getDay()) || availability.isError || !availableDays.has(format(date,'yyyy-MM-dd'))}
           onSelect={date=>{if(date){onChange(format(date,'yyyy-MM-dd'));setOpen(false)}}}/>
       </DialogContent>
     </Dialog>
