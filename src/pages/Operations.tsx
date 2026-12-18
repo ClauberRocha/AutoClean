@@ -22,7 +22,7 @@ import { PaymentDrawer } from './PaymentDrawer'
 import { ManualBooking } from './ManualBooking'
 import { chargeKey, loadCharge } from '../payments'
 
-const columns='id,cliente,cliente_documento,placa_veiculo,modelo_veiculo,telefone,endereco,inicio,fim,reserva_inicio,reserva_fim,retirada_devolucao,endereco_devolucao,status,valor,servico_id,bairro_id,plano_id,lavador_id,aceita_confirmacao_whatsapp,aceita_conclusao_whatsapp,conclusao_whatsapp_enviada_em,entrada_real,conclusao_real,servicos!inner(nome,minutos),bairros!inner(nome),cobrancas(status)'
+const columns='id,cliente,cliente_documento,placa_veiculo,modelo_veiculo,telefone,endereco,inicio,fim,reserva_inicio,reserva_fim,retirada_devolucao,endereco_devolucao,status,valor,servico_id,bairro_id,plano_id,lavador_id,confirmacao_origem,confirmado_em,aceita_confirmacao_whatsapp,aceita_conclusao_whatsapp,conclusao_whatsapp_enviada_em,entrada_real,conclusao_real,servicos!inner(nome,minutos),bairros!inner(nome),cobrancas(status)'
 function useBookings(date:string,days=1) {
   const id=useSession()!.user.id
   const start=new Date(`${date}T00:00:00-03:00`)
@@ -288,3 +288,4 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
     </>}
   </Page>
 }
+
