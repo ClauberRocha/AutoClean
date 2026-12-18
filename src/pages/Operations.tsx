@@ -111,7 +111,7 @@ type RouteAdvice={data:string;orientacao:string}
 function validDay(value:string|null) {
   return value && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(parseISO(value).getTime()) ? value : undefined
 }
-export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:boolean;businessName?:string;businessSlug?:string;logoUrl?:string}) {
+export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmacaoAutomatica=false}:{route?:boolean;businessName?:string;businessSlug?:string;logoUrl?:string;confirmacaoAutomatica?:boolean}) {
   const id=useSession()!.user.id
   const cache=useQueryClient()
   const [params,setParams]=useSearchParams()
@@ -270,6 +270,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl}:{route?:b
         </section>)}
     </> : <>
       <section className="space-y-4">
+        <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm"><strong>Confirmação automática: {confirmacaoAutomatica?'ativada':'desativada'}</strong><Link className="ml-2 underline" to="/configuracoes">Alterar em Configurações</Link></div>
         <AgendaTable bookings={rows} loading={query.isPending} failed={query.isError} reload={()=>void query.refetch()}
           period={date+end} periodControl={period} busy={busy} confirm={row=>void update(row,'confirmado')} cancel={row=>setCancelPrompt(row)}
           suggest={row=>{if(businessSlug) setAlternative(row)}}
