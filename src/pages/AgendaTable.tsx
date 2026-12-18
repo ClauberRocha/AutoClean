@@ -83,6 +83,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
                 <TableCell><span className="whitespace-nowrap">{dateLabel(row.inicio)}</span><span className="block text-xs text-muted-foreground">{row.servicos.nome} · {row.bairros.nome}</span></TableCell>
                 <TableCell><div className="flex min-w-36 flex-wrap items-center gap-1.5">
                   <div><BookingStatus status={row.status}/>
+                    {['confirmado','concluido'].includes(row.status) && row.confirmacao_origem && <p className="mt-1 text-xs text-muted-foreground">{row.confirmacao_origem==='automatica'?'Automático':row.confirmacao_origem==='manual'?'Manual':'Atendimento manual'}</p>}
                     {row.status==='cancelado' ? <p className="mt-1 text-xs font-semibold text-muted-foreground">Cancelado · sem cobrança ativa</p> : payment && <p className={`mt-1 text-xs ${payment.status==='pendente'?'font-semibold text-destructive':'text-muted-foreground'}`}>{row.plano_id?'Mensalidade':'Pagamento'} · {paymentStatusLabels[payment.status]}</p>}
                     {row.plano_id && Number(row.valor)===0 && <p className="mt-1 text-xs text-muted-foreground">Incluída no plano</p>}
                   </div>
@@ -110,3 +111,4 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
       </>}
   </>
 }
+
