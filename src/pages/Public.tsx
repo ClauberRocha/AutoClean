@@ -138,7 +138,7 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
     {catalog.logo_url && <img src={catalog.logo_url} alt="" loading="lazy" className="size-16 rounded-xl object-cover"/>}
     <h1 className="heading">{catalog.nome}</h1><p className="text-muted-foreground">São Luís, MA · 08h às 18h</p>
   </section>
-  {receipt ? <Empty title="Pedido recebido" text="Seu pedido está aguardando aprovação do estabelecimento.">
+  {receipt ? <Empty title={receipt.confirmado?'Agendamento confirmado':'Pedido recebido'} text={receipt.confirmado?'Seu agendamento foi confirmado pelo estabelecimento.':'Seu pedido está aguardando aprovação do estabelecimento.'}>
     <p role="status" className="text-sm text-muted-foreground">
       {delivery==='sending'?'Enviando o comprovante pelo WhatsApp…':delivery==='submitted'?'Comprovante encaminhado ao WhatsApp.':''}
     </p>
