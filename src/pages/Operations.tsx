@@ -93,9 +93,9 @@ export function Dashboard({business}:{business:Business}) {
       <button className={`btn ${days===1?'':'secondary'}`} aria-pressed={days===1} onClick={()=>setDays(1)}>Hoje</button>
     </div>
     {query.isPending ? <Skeleton/> : query.isError ? <Retry reload={query.refetch}/> :
-      <section aria-label="Indicadores do período" className="grid gap-3 sm:grid-cols-3">
-        {counts.map(({label,value,Icon})=><Card className={`card space-y-2 transition-shadow hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-1 ${label==='Aguardando confirmação' && value>0?'border-red-300':''}`} key={label}>
-          <Icon className={label==='Aguardando confirmação' && value>0?'text-red-600':'text-primary'} aria-hidden/><h2 className={`text-sm ${label==='Aguardando confirmação' && value>0?'font-semibold text-red-600':'text-muted-foreground'}`}>{label}</h2><p className={`break-words text-2xl font-bold ${label==='Aguardando confirmação' && value>0?'text-red-600':''}`}>{value}</p>
+      <section aria-label="Indicadores do período" className="grid grid-cols-2 gap-2 xl:grid-cols-3 xl:gap-3">
+        {counts.map(({label,value,Icon})=><Card className={`card max-xl:!p-3 space-y-1 xl:space-y-2 transition-shadow hover:shadow-md motion-safe:transition motion-safe:hover:-translate-y-1 ${label==='Aguardando confirmação' && value>0?'border-red-300':''}`} key={label}>
+          <Icon size={20} className={label==='Aguardando confirmação' && value>0?'text-red-600':'text-primary'} aria-hidden/><h2 className={`text-xs xl:text-sm ${label==='Aguardando confirmação' && value>0?'font-semibold text-red-600':'text-muted-foreground'}`}>{label}</h2><p className={`break-words text-xl xl:text-2xl font-bold ${label==='Aguardando confirmação' && value>0?'text-red-600':''}`}>{value}</p>
         </Card>)}
       </section>}
     <nav className="flex flex-wrap gap-2" aria-label="Ações rápidas"><Link className="btn" to="/app/agenda">Abrir agenda</Link><Link className="btn secondary" to="/app/catalogo">Gerenciar catálogo</Link><Link className="btn secondary" to="/app/rota">Montar roteiro</Link></nav>
@@ -318,7 +318,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
               </li>)}</ul>
           </section>}
         <AgendaTable bookings={rows} loading={query.isPending} failed={query.isError} reload={()=>void query.refetch()}
-          period={date+end} periodControl={period} busy={busy} confirm={row=>void update(row,'confirmado')} cancel={row=>setCancelPrompt(row)}
+          period={date+end} periodControl={period} clearPeriod={()=>{setParams({},{replace:true});setAnalysisDay(undefined);setAdvice(undefined)}} busy={busy} confirm={row=>void update(row,'confirmado')} cancel={row=>setCancelPrompt(row)}
           suggest={row=>{if(businessSlug) setAlternative(row)}}
           washers={washers.data ?? []} assignWasher={(row,value)=>void assignWasher(row,value)}
           selectedBooking={selectedBooking} details={row=><BookingDetails booking={row} businessName={businessName}

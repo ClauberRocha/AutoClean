@@ -1,0 +1,10 @@
+/node_modules/
+/dist/
+/supabase/.temp/
+/.local-pg17/
+/revisao-pendencias/
+*.dump
+*.dump.partial
+*.dump.sha256
+.env
+.env.local

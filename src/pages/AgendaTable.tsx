@@ -1,5 +1,6 @@
+import { toast } from 'sonner'
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
-import { CalendarClock, Check, ChevronDown, ChevronRight, X } from 'lucide-react'
+import { FileSpreadsheet, FilterX, CalendarClock, Check, ChevronDown, ChevronRight, X } from 'lucide-react'
 import { BookingStatus } from '../components/BookingStatus'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table'
 import { dateLabel, bookingStatusLabels, type Booking } from '../data'
@@ -22,13 +23,14 @@ function Elapsed({start,end}:{start:string|null;end:string|null}) {
   return <span className={end?'':'font-mono font-semibold text-primary'}>{h?`${h}h ${String(m).padStart(2,'0')}min`:`${m}min ${String(s).padStart(2,'0')}s`}</span>
 }
 
-export function AgendaTable({bookings,loading,failed,reload,period,periodControl,busy,confirm,cancel,suggest,details,washers,assignWasher,selectedBooking}:{
+export function AgendaTable({bookings,loading,failed,reload,period,periodControl,clearPeriod,busy,confirm,cancel,suggest,details,washers,assignWasher,selectedBooking}:{
   bookings:Booking[];loading:boolean;failed:boolean;reload:()=>void;period:string;busy:boolean
-  periodControl:ReactNode
+  periodControl:ReactNode;clearPeriod:()=>void
   confirm:(row:Booking)=>void;cancel:(row:Booking)=>void;suggest:(row:Booking)=>void;details:(row:Booking)=>ReactNode
   washers:Array<{id:string;nome:string}>;assignWasher:(row:Booking,value:string)=>void
   selectedBooking?:string
 }) {
+  const [exporting,setExporting]=useState(false)
   const [plate,setPlate]=useState('')
   const [customer,setCustomer]=useState('')
   const [status,setStatus]=useState<string[]>([])
@@ -44,15 +46,31 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
     && (!queryPlate || row.placa_veiculo?.includes(queryPlate))
     && (!customerText || normalize(row.cliente).includes(customerText) || (!!document && row.cliente_documento?.includes(document)))
   )
+  async function exportAgenda(){
+    setExporting(true)
+    try{
+      const {downloadAgenda}=await import('../exportAgenda')
+      await downloadAgenda(filtered,washers,period)
+    }catch{toast.error('Não foi possível exportar a agenda. Tente novamente.')}
+    finally{setExporting(false)}
+  }
   const pages=Math.max(1,Math.ceil(filtered.length/size))
   const page=Math.min(pagination.period===period?pagination.page:1,pages)
   const visible=filtered.slice((page-1)*size,page*size)
   const goTo=(page:number)=>setPagination({period,page})
 
   return <>
-    <div className="flex flex-wrap items-end gap-4">
-    <h2 className="mr-auto text-xl">Agenda atual</h2>
-    {periodControl}
+    <div className="space-y-3">
+    <div className="flex flex-wrap items-end gap-2">
+      {periodControl}
+      <button type="button" className="btn secondary" onClick={()=>{
+        setPlate('');setCustomer('');setStatus([]);setExpanded(undefined);goTo(1);clearPeriod()
+      }}><FilterX size={18} aria-hidden/>Remover filtros</button>
+      <button type="button" className="btn !bg-emerald-700 !text-white" title="Exportar todos os resultados filtrados para Excel"
+        disabled={loading || failed || exporting || !filtered.length} onClick={exportAgenda}>
+        <FileSpreadsheet size={19} aria-hidden/>{exporting?'Exportando…':'Excel'}
+      </button>
+    </div>
     <div className="flex flex-wrap items-end gap-3" role="group" aria-label="Filtros da agenda">
       <label className="label">Placa<input className="field w-36" value={plate} placeholder="ABC1D23" onChange={event=>{setPlate(event.target.value.toUpperCase());goTo(1)}}/></label>
       <label className="label min-w-0">Cliente / CPF ou CNPJ<input className="field min-w-0" value={customer} placeholder="Nome ou documento" onChange={event=>{setCustomer(event.target.value);goTo(1)}}/></label>

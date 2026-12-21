@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
@@ -66,8 +67,12 @@ export function HoursSettings({id}:{id:string}){
     }catch{toast.error('Não foi possível salvar os horários. Tente novamente.')}
     finally{setBusy(false)}
   }
-  return <form className="card space-y-4" onSubmit={save}>
-    <h2>Horário de atendimento</h2>
+  return <details className="card group">
+    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold [&::-webkit-details-marker]:hidden">
+      Horário de atendimento
+      <ChevronDown aria-hidden className="transition-transform group-open:rotate-180"/>
+    </summary>
+    <form className="mt-4 space-y-4" onSubmit={save}>
     <fieldset disabled={busy} className="min-w-0 divide-y divide-border">
       {rows.map((r,i)=><div key={i} className="grid gap-3 py-4 md:grid-cols-[9rem_1fr]">
         <div><strong>{days[i]}</strong>
@@ -102,5 +107,6 @@ export function HoursSettings({id}:{id:string}){
     </fieldset>
     <button className="btn" disabled={busy}>{busy?'Salvando…':'Salvar horários'}</button>
     {notice && <p role="status" className="text-sm">{notice}</p>}
-  </form>
+    </form>
+  </details>
 }
