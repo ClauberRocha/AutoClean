@@ -1,5 +1,5 @@
 import { toast } from 'sonner'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { addDays, endOfMonth, format, parseISO, startOfMonth } from 'date-fns'
 import { Link } from 'react-router-dom'
@@ -39,20 +39,16 @@ export default function Finance({businessName,logoUrl,color}:{businessName:strin
   const [showReceived,setShowReceived]=useState(false)
   const [showDue,setShowDue]=useState(false)
   const [analyzing,setAnalyzing]=useState(false)
+  const reportDialog=useRef<HTMLDialogElement>(null)
+  const [report,setReport]=useState<string>()
   async function generate(){
-    const tab=window.open('about:blank','_blank')
-    if(!tab){toast.error('Permita abrir outra aba para gerar a análise.');return}
-    tab.document.title='Análise financeira'
-    tab.document.body.textContent='Consultando cobranças, serviços e recebimentos…'
     setAnalyzing(true)
     try{
       const {analysis}=await import('../analysis')
       const html=await analysis(id,businessName,logoUrl,color,end.slice(0,7))
-      const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
-      if(!tab.closed) tab.location.replace(url)
-      setTimeout(()=>URL.revokeObjectURL(url),60000)
+      setReport(html)
+      reportDialog.current?.showModal()
     }catch{
-      tab.close()
       toast.error('Não foi possível consultar o financeiro. Tente novamente.')
     }finally{setAnalyzing(false)}
   }
@@ -151,6 +147,14 @@ export default function Finance({businessName,logoUrl,color}:{businessName:strin
             </div>
           </nav></>}
       </>}
+    <dialog ref={reportDialog} aria-label="Análise financeira" onClose={()=>setReport(undefined)}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 p-0">
+      {report && <iframe title="Análise financeira" srcDoc={report} className="block size-full border-0"
+        onLoad={event=>{
+          const back=event.currentTarget.contentDocument?.getElementById('back')
+          if(back) back.onclick=()=>reportDialog.current?.close()
+        }}/>}
+    </dialog>
     <Commissions start={start} end={end}/>
     {selected && <PaymentDrawer bookingId={selected} businessName={businessName} logoUrl={logoUrl} close={()=>setSelected(undefined)}/>}
   </Page>
