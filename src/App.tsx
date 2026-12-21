@@ -1,4 +1,6 @@
-import { lazy, Suspense } from 'react'
+import { db } from './data'
+import { useSession } from './session'
+import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Boundary, Skeleton } from './ui'
 
@@ -11,6 +13,24 @@ const Info = lazy(() => import('./pages/Info'))
 
 export default function App() {
   const {pathname} = useLocation()
+  const id=useSession()?.user.id
+  const internal=pathname==='/app'||pathname.startsWith('/app/')||pathname==='/configuracoes'||pathname==='/onboarding'
+  useEffect(()=>{
+    if(!id||!internal) return
+    function signal(){
+      if(document.visibilityState!=='visible'||!navigator.onLine) return
+      void db.rpc('registrar_presenca').abortSignal(AbortSignal.timeout(10000)).then(()=>{},()=>{})
+    }
+    signal()
+    const interval=window.setInterval(signal,30000)
+    document.addEventListener('visibilitychange',signal)
+    window.addEventListener('online',signal)
+    return ()=>{
+      window.clearInterval(interval)
+      document.removeEventListener('visibilitychange',signal)
+      window.removeEventListener('online',signal)
+    }
+  },[id,internal])
   return <Boundary key={pathname}><Suspense fallback={<Skeleton/>}><Routes>
     <Route path="/" element={<Home/>}/>
     <Route path="/login" element={<Auth/>}/>

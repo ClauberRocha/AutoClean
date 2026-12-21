@@ -20,10 +20,19 @@ type Change={instante:string;acao:Action;motivo:string;operador:string;
 const date=(value:string|null)=>value?value.split('-').reverse().join('/'):'Sem data'
 const colors={ativa:'bg-emerald-100 text-emerald-900',teste:'bg-sky-100 text-sky-900',
   vencida:'bg-amber-100 text-amber-900',suspensa:'bg-red-100 text-red-900'}
-function Status({account}:{account:Account}){
-  return <span className={'inline-block rounded-full px-3 py-1 text-xs font-semibold '+colors[account.situacao]}>
-    {statuses[account.situacao]}
-  </span>
+type Presence='Online'|'Offline'|'Verificando…'|'Indisponível'
+function Status({account,connection}:{account:Account;connection:Presence}){
+  return <div className="flex flex-wrap items-center gap-1.5">
+    <span className={'inline-block rounded-full px-3 py-1 text-xs font-semibold '+colors[account.situacao]}>
+      {statuses[account.situacao]}
+    </span>
+    <span title="Online quando o AutoClean recebeu um sinal da conta nos últimos 75 segundos."
+      className={'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold '+
+        (connection==='Online'?'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200':'bg-muted text-muted-foreground')}>
+      <span aria-hidden className={'size-2 rounded-full '+(connection==='Online'?'bg-emerald-600':connection==='Offline'?'bg-slate-500':'bg-amber-500')}/>
+      {connection}
+    </span>
+  </div>
 }
 
 export default function Admin(){
@@ -52,6 +61,15 @@ function Panel({operator}:{operator:string}){
         if(page.length<250) return list
       }
     }})
+  const presence=useQuery({
+    queryKey:[operator,'presenca-clientes'],refetchInterval:15000,staleTime:0,retry:false,
+    queryFn:async()=>new Set(await result<string[]>(db.rpc('consulti_online').abortSignal(AbortSignal.timeout(10000))))
+  })
+  function connection(account:Account):Presence{
+    if(presence.isError||presence.isPaused) return 'Indisponível'
+    if(!presence.data) return 'Verificando…'
+    return presence.data.has(account.conta)?'Online':'Offline'
+  }
   const rows=accounts.data??[]
   const active=rows.filter(r=>r.situacao==='ativa')
   const term=search.trim().toLocaleLowerCase('pt-BR')
@@ -75,7 +93,7 @@ function Panel({operator}:{operator:string}){
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div><p className="text-sm font-semibold text-primary">AutoClean · Administração geral</p>
           <h1 className="heading">Estabelecimentos e assinaturas</h1></div>
-        <button className="btn secondary" disabled={accounts.isFetching} onClick={()=>void accounts.refetch()}>
+        <button className="btn secondary" disabled={accounts.isFetching} onClick={()=>{void accounts.refetch();void presence.refetch()}}>
           <RefreshCw size={16} aria-hidden/>Atualizar</button>
       </div>
       {accounts.isPending?<Skeleton/>:accounts.isError?<p role="alert">Não foi possível carregar as contas. Verifique seu acesso e atualize.</p>:<>
@@ -101,7 +119,7 @@ function Panel({operator}:{operator:string}){
             className="grid items-center gap-3 py-4 md:grid-cols-[minmax(0,2fr)_1fr_1fr_auto]">
             <div className="break-words"><h2>{r.nome||'Cadastro incompleto'}</h2><p className="text-sm">{r.email}</p>
               <span className="text-sm text-muted-foreground">{formatBrazilianPhone(r.telefone??'')}</span></div>
-            <div><Status account={r}/><p className="mt-1 text-sm">Até {date(r.validade)}</p></div>
+            <div><Status account={r} connection={connection(r)}/><p className="mt-1 text-sm">Até {date(r.validade)}</p></div>
             <span className="text-sm"><strong className="block">{r.plano_comercial??(r.plano==='trial'?'Premium':'Sem plano definido')}</strong>
               {(r.plano_comercial??'Premium')==='Premium' && ['ativa','teste'].includes(r.situacao) &&
                 <span className="block text-xs text-primary">Suporte prioritário</span>}
@@ -112,12 +130,12 @@ function Panel({operator}:{operator:string}){
           {!visible.length && <p>Nenhuma conta encontrada.</p>}
         </section>
       </>}
-      {selected && <Manage account={selected} operator={operator} close={()=>setSelected(undefined)}/>}
+      {selected && <Manage connection={connection(selected)} account={selected} operator={operator} close={()=>setSelected(undefined)}/>}
     </main>
   </Page>
 }
 
-function Manage({account:r,operator,close}:{account:Account;operator:string;close:()=>void}){
+function Manage({account:r,operator,close,connection}:{account:Account;connection:Presence;operator:string;close:()=>void}){
   const cache=useQueryClient()
   const [action,setAction]=useState<Action>()
   const [busy,setBusy]=useState(false)
@@ -161,7 +179,7 @@ function Manage({account:r,operator,close}:{account:Account;operator:string;clos
     <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-2xl">
       <DialogTitle className="break-words pr-6">{r.nome||'Cadastro incompleto'}</DialogTitle>
       <DialogDescription className="break-words">{r.email}<span className="block">Validade atual: {date(r.validade)}</span></DialogDescription>
-      <div><Status account={r}/></div>
+      <Status account={r} connection={connection}/>
       <div className="flex flex-wrap gap-2">{choices.map(k=><button key={k} type="button" disabled={busy}
         className={'btn '+(k===action?'':'secondary')} aria-pressed={k===action}
         onClick={()=>{setError('');setAction(k)}}>{actions[k]}</button>)}</div>
