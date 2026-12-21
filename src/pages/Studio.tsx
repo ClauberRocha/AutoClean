@@ -130,7 +130,7 @@ export default function Studio() {
         pathname === '/app/cadastro' ? <Registration/> :
         pathname === '/app/agenda' ? <Agenda key="agenda" businessName={business.data.nome} businessSlug={business.data.slug} logoUrl={business.data.logo_url} confirmacaoAutomatica={business.data.confirmacao_automatica}/> :
         pathname === '/app/rota' ? <Agenda key="rota" route/> :
-        pathname === '/app/financeiro' ? <Finance businessName={business.data.nome} logoUrl={business.data.logo_url}/> :
+        pathname === '/app/financeiro' ? <Finance color={business.data.cor} businessName={business.data.nome} logoUrl={business.data.logo_url}/> :
         pathname === '/app/assinaturas' ? <Subscriptions openPayment={()=>undefined}/> :
         pathname === '/configuracoes' ? <SettingsPage business={business.data}/> :
         <Empty title="Página indisponível" text="Volte à visão geral para continuar."><Link className="btn" to="/app">Visão geral</Link></Empty>}

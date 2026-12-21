@@ -1,3 +1,4 @@
+import { toast } from 'sonner'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { addDays, endOfMonth, format, parseISO, startOfMonth } from 'date-fns'
@@ -12,7 +13,7 @@ import { useSession } from '../session'
 import { Empty, Page, Skeleton } from '../ui'
 import { PaymentDrawer } from './PaymentDrawer'
 import { Commissions } from './Commissions'
-import { Eye, EyeOff } from 'lucide-react'
+import { ChartNoAxesCombined, Eye, EyeOff } from 'lucide-react'
 
 const colors:Record<PaymentStatus,string>={
   pendente:'bg-destructive text-destructive-foreground hover:bg-destructive',
@@ -26,7 +27,7 @@ function lastReceiptTime(charge:FinanceCharge) {
   return charge.recebimentos.reduce((latest,payment)=>Math.max(latest,Date.parse(payment.recebido_em)),Number.NEGATIVE_INFINITY)
 }
 
-export default function Finance({businessName,logoUrl}:{businessName:string;logoUrl?:string}) {
+export default function Finance({businessName,logoUrl,color}:{businessName:string;logoUrl?:string;color:string}) {
   const id=useSession()!.user.id
   const today=parseISO(day())
   const [start,setStart]=useState(()=>format(startOfMonth(today),'yyyy-MM-dd'))
@@ -37,6 +38,24 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
   const [selected,setSelected]=useState<string>()
   const [showReceived,setShowReceived]=useState(false)
   const [showDue,setShowDue]=useState(false)
+  const [analyzing,setAnalyzing]=useState(false)
+  async function generate(){
+    const tab=window.open('about:blank','_blank')
+    if(!tab){toast.error('Permita abrir outra aba para gerar a análise.');return}
+    tab.document.title='Análise financeira'
+    tab.document.body.textContent='Consultando cobranças, serviços e recebimentos…'
+    setAnalyzing(true)
+    try{
+      const {analysis}=await import('../analysis')
+      const html=await analysis(id,businessName,logoUrl,color,end.slice(0,7))
+      const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
+      if(!tab.closed) tab.location.replace(url)
+      setTimeout(()=>URL.revokeObjectURL(url),60000)
+    }catch{
+      tab.close()
+      toast.error('Não foi possível consultar o financeiro. Tente novamente.')
+    }finally{setAnalyzing(false)}
+  }
   const clearFilters=()=>{setStart(format(startOfMonth(today),'yyyy-MM-dd'));setEnd(format(endOfMonth(today),'yyyy-MM-dd'));setStatus([]);setPage(1)}
   const query=useQuery({
     queryKey:[id,'financeiro','periodo',start,end],
@@ -73,7 +92,10 @@ export default function Finance({businessName,logoUrl}:{businessName:string;logo
   const completedCount=completedQuery.data?.length ?? 0
 
   return <Page title="Financeiro">
-    <h1 className="heading">Financeiro</h1>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h1 className="heading">Financeiro</h1>
+      <button type="button" className="btn" onClick={generate} disabled={analyzing}><ChartNoAxesCombined size={18} aria-hidden/>{analyzing?'Gerando…':'Gerar Análise'}</button>
+    </div>
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div className="space-y-1">
         <p className="text-sm text-muted-foreground">Período pela data do atendimento ou início do ciclo</p>

@@ -8,3 +8,4 @@
 *.dump.sha256
 .env
 .env.local
+/relatorios-locais/

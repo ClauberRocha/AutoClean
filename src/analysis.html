@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Análise financeira · AutoClean</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f8;color:#142538;font:15px/1.45 "Segoe UI",Arial,sans-serif;--brand:#094a90;--alt:#147b80;--light:#e3edf9}
+canvas{max-width:100%}main{max-width:1190px;margin:auto;padding:22px}nav,header,.row,.actions,.logo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{margin-bottom:22px}button,select{font:inherit;font-weight:600;border:1px solid #ced8e2;border-radius:10px;background:white;color:var(--brand);padding:10px 14px;cursor:pointer}
+button:hover{filter:brightness(.94)}button:disabled{opacity:.6;cursor:wait}
+#pdf{background:var(--brand);color:white;border-color:var(--brand)}header{padding:25px 28px;color:white;background:var(--brand);border-radius:19px;border-bottom:5px solid var(--alt)}
+img{max-width:110px;max-height:75px;background:white;border-radius:12px;padding:5px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3vw,33px);letter-spacing:-.9px;line-height:1.2}h2{font-size:18px;line-height:1.3}h3{font-size:15px;color:var(--brand)}
+small,.muted,.note{color:#51657a;font-size:13px}.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:700;text-transform:uppercase}
+.grid,.kpis{display:grid;gap:14px;margin:14px 0}.grid{grid-template-columns:1.22fr 1fr}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel,.kpis article{min-width:0;background:white;border:1px solid #dce4eb;border-radius:16px;padding:19px}
+.kpis strong{display:block;font-size:clamp(19px,2vw,26px);letter-spacing:-.7px;color:var(--brand);margin:6px 0;overflow-wrap:anywhere}
+.kpis article:first-child{background:var(--light);border-color:transparent}
+.plot{height:236px;position:relative;margin:10px 0}.plot canvas{touch-action:pan-y}
+.compact{font-size:13px;padding:6px 10px}.note{margin-top:8px}.line{border-top:1px solid #e5ebf1;padding:10px 0;display:flex;gap:10px;justify-content:space-between;overflow-wrap:anywhere}.line b{flex-shrink:0;max-width:100%}
+#delta{margin-top:8px}.badge{background:var(--light);color:var(--brand);font-weight:600;border-radius:8px;padding:5px 10px;font-size:13px}
+#report{margin-top:18px}.verdict{padding:20px;border-radius:13px;background:var(--light);border-left:5px solid var(--brand);margin:14px 0}
+.verdict strong{display:block;color:var(--brand);font-size:22px;margin-bottom:4px}
+#insights article{padding:12px 0;border-bottom:1px solid #e4eaf0}#insights p{margin-top:4px}
+#report h2,#mix h2{margin-bottom:12px}footer{margin:22px 0}.sheet{padding:2px}
+@media(max-width:850px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}main{padding:12px}.panel,.kpis article,header{padding:14px}.actions{gap:6px}button,select{font-size:13px;padding:9px}.plot{height:225px}.logo img{max-width:76px}#compareTitle{font-size:16px}}
+@media print{nav,button,select{display:none}.panel,article{break-inside:avoid}body{print-color-adjust:exact}}
+.printing .grid{grid-template-columns:1.22fr 1fr}.printing .kpis{grid-template-columns:repeat(4,1fr)}.printing .panel{padding:18px}.printing .plot{height:276px}.printing .panel{font-size:16px}.printing .kpis strong{font-size:24px}.printing #overview{font-size:17px}.printing .logo img{max-width:100px}.printing #overview .panel{padding:22px}.printing .eyebrow{font-size:14px}.printing .kpis strong{font-size:24px}.printing .line{padding:7px 0}.printing .note{font-size:14px}.printing header{padding:20px}.printing #insights article{padding:8px 0}
+@media(max-width:500px){.line{flex-wrap:wrap;gap:3px}.kpis{gap:8px}.kpis strong{font-size:17px}.actions{width:auto}.logo img{max-height:50px}}
+</style></head><body><main>
+<nav><button id="back">← Voltar ao Sistema</button><div class="actions"><button id="pdf">↓ Exportar PDF</button></div></nav>
+<div id="overview" class="sheet">
+<header><div class="logo"><img hidden id="logo" alt=""><div><div class="eyebrow" id="company"></div><h1>Análise financeira</h1><div id="subtitle"></div></div></div>
+<select aria-label="Mês de referência" id="period"></select></header>
+<div id="kpis" class="kpis"></div>
+<div class="grid">
+<section class="panel"><div class="row"><h2>Receitas e despesas</h2><select class="compact" id="range" aria-label="Janela de evolução"><option value="3">3 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option></select></div>
+<div class="plot"><canvas id="evolution" aria-label="Evolução do faturamento, entradas e comissões"></canvas></div>
+<p class="note">Despesas totais indisponíveis. A comissão é um custo calculado, sem confirmação de pagamento.</p></section>
+<section class="panel"><h2 id="compareTitle"></h2><div class="plot"><canvas id="comparison" aria-label="Comparação com o mês anterior"></canvas></div><p class="note" id="compareNote"></p></section>
+</div>
+<section class="panel"><div class="row"><h2>Serviços realizados por dia</h2><span class="badge" id="count"></span>
+<div class="actions"><button class="compact" id="minus" aria-label="Reduzir zoom">−</button><button class="compact" id="plus" aria-label="Ampliar gráfico">+</button><button class="compact" id="all">Mês inteiro</button></div></div>
+<div class="plot"><canvas id="daily" aria-label="Lavagens concluídas por dia"></canvas></div>
+<div class="row"><small id="dailyNote"></small><input id="pan" hidden type="range" min="0" value="0" aria-label="Mover intervalo de dias"></div></section>
+<section class="panel" style="margin-top:14px"><h2>Leitura do mês</h2><div id="focus"></div></section>
+</div>
+<div id="report" class="sheet">
+<section class="panel"><div class="row"><h2>Relatório de vendas</h2><span class="badge" id="stamp"></span></div>
+<div class="verdict"><strong>Resultado líquido indeterminado</strong>Faltam as despesas totais e as saídas de caixa. Não é possível afirmar lucro, prejuízo ou empate.</div>
+<h2>Prioridades do período</h2><div id="insights"></div></section>
+<div class="grid"><section class="panel"><h2>Variação mensal</h2><p id="base" class="note"></p><div id="delta"></div></section>
+<section class="panel"><h2>Entradas por forma de pagamento</h2><div id="methods"></div></section></div>
+<section id="mix" class="panel"><h2>Serviços concluídos</h2><div id="services"></div></section>
+<footer class="note" id="foot"></footer></div></main>
+<!--LIBS-->
+<script>
+const data=/*PAYLOAD*/;
+const $=id=>document.getElementById(id)
+const currency=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'})
+const money=v=>v==null?'Indisponível':currency.format(v/100)
+const percent=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%'
+const shift=(m,n)=>new Date(Date.UTC(+m.slice(0,4),+m.slice(5)-1+n,1)).toISOString().slice(0,7)
+const label=(m,short=false)=>new Date(m+'-01T12:00Z').toLocaleString('pt-BR',{month:short?'short':'long',year:short?'2-digit':'numeric',timeZone:'UTC'})
+const current=data.today.slice(0,7)
+const months=data.months
+const charts={}
+const put=(el,tag,value)=>{const e=document.createElement(tag);e.textContent=value;el.append(e);return e}
+const line=(id,key,value)=>{const e=put($(id),'div','');e.className='line';put(e,'span',key);put(e,'b',value)}
+const brand=()=>getComputedStyle(document.body).getPropertyValue('--brand').trim()
+const alt=()=>getComputedStyle(document.body).getPropertyValue('--alt').trim()
+async function palette(){
+ let color=/^#[0-9a-f]{6}$/i.test(data.color)?data.color:'#094a90',accent
+ if(data.logo)try{
+   const img=$('logo');img.src=data.logo;await img.decode();img.hidden=false
+   const c=document.createElement('canvas');c.width=90;c.height=60
+   const ctx=c.getContext('2d');ctx.drawImage(img,0,0,90,60)
+   const pixels=ctx.getImageData(0,0,90,60).data, bins={}
+   for(let i=0;i<pixels.length;i+=4){
+     const rgb=Array.from(pixels.slice(i,i+3))
+     if(pixels[i+3]<180 || Math.min(...rgb)>224 || Math.max(...rgb)<28)continue
+     const k=rgb.map(v=>Math.floor(v/32)).join(',')
+     const b=bins[k]??={n:0,rgb:[0,0,0]}
+     b.n++;rgb.forEach((v,j)=>b.rgb[j]+=v)
+   }
+   const picks=Object.values(bins).sort((a,b)=>b.n-a.n).map(b=>b.rgb.map(v=>Math.round(v/b.n)))
+   const primary=picks.find(p=>Math.max(...p)-Math.min(...p)>40)||picks[0]
+   if(primary){
+     color=primary
+     accent=picks.find(p=>p.reduce((s,v,i)=>s+Math.abs(v-primary[i]),0)>160 && Math.max(...p)-Math.min(...p)>28)
+   }
+ }catch{$('logo').hidden=true}
+ if(typeof color==='string')color=color.slice(1).match(/../g).map(h=>parseInt(h,16))
+ const darken=(rgb,limit)=>{const l=rgb[0]*.299+rgb[1]*.587+rgb[2]*.114;return rgb.map(v=>Math.round(v*Math.min(1,limit/(l||1))))}
+ const rgb=darken(color,98)
+ const set=(key,v)=>document.body.style.setProperty(key,'rgb('+v.join(',')+')')
+ set('--brand',rgb);set('--alt',darken(accent||rgb.map(v=>v*.6+85),157));set('--light',rgb.map(v=>Math.round(233+v*.085)))
+}
+function chart(id,labels,series,unit=money){
+ charts[id]?.destroy()
+ const daily=id==='daily'
+ charts[id]=new Chart($(id),{type:'bar',data:{labels,datasets:series.map(([label,data,color])=>({label,data,backgroundColor:color,borderRadius:5,maxBarThickness:42,minBarLength:0}))},
+ options:{animation:false,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+ plugins:{legend:{display:!daily,position:'bottom',labels:{usePointStyle:true,boxWidth:8,font:{size:11}}},tooltip:{callbacks:{label:c=>c.dataset.label+' · '+unit(c.raw)}},
+ title:{display:!series.some(s=>s[1].some(v=>v!=null)),text:'Sem dados no período'}},
+ scales:{y:{beginAtZero:true,grid:{color:'#e9eff4'},ticks:{precision:0,maxTicksLimit:6,callback:v=>daily?v:money(v).replace(',00','')}},
+ x:{grid:{display:false},ticks:{maxRotation:0,maxTicksLimit:daily?16:6,font:{size:11}}}}}})
+}
+let zoom=31
+function drawDays(){
+ const key=$('period').value,m=months[key]
+ const length=new Date(Date.UTC(+key.slice(0,4),+key.slice(5),0)).getUTCDate()
+ const span=Math.min(zoom,length),pan=$('pan')
+ pan.max=length-span;pan.hidden=span===length
+ const days=Array.from({length:span},(_,i)=>String(i+1+Number(pan.value)).padStart(2,'0'))
+ const values=days.map(d=>!m||key+'-'+d>data.today?null:m.days[key+'-'+d]??0)
+ chart('daily',days,[['Concluídos',values,brand()]],String)
+ $('count').textContent=m?m.finished+' serviços':'Sem dados'
+ $('dailyNote').textContent='Dia da conclusão em Fortaleza.'+(m?.noTime?' Em '+m.noTime+' registro(s) sem conclusão datada, usamos a data do atendimento.':'')
+}
+function draw(){
+ const key=$('period').value,prev=shift(key,-1),m=months[key],p=months[prev]
+ const ticket=x=>x?.sales?Math.round(x.billed/x.sales):null
+ function diff(v,b,fmt=money){
+   if(v==null||b==null)return 'Sem base'
+   const d=v-b
+   return (d>0?'+':'')+fmt(d)+' · '+(b?(d>0?'+':'')+percent(100*d/b):'% sem base')
+ }
+ const note=key===current?'Mês em andamento · '+data.today.split('-').reverse().join('/') :key>current?'Agenda futura':'Período selecionado'
+ $('subtitle').textContent=label(key)+' · '+note
+ $('stamp').textContent=label(key)
+ $('compareTitle').textContent=label(key,true)+' × '+label(prev,true)
+ $('base').textContent='Referência: '+label(prev)+'. Diferenças em valor e percentual.'
+ $('compareNote').textContent=!p?'Sem registros no mês anterior. Variação indisponível.':!m?'Sem registros no mês selecionado.':'Clique na legenda para ocultar ou mostrar cada mês.'
+ for(const id of ['kpis','delta','insights','methods','services'])$(id).replaceChildren()
+ for(const [name,v,b,info] of [['Faturamento',m?.billed,p?.billed,'Cobranças ativas'],['Despesas',null,null,'Sem registro completo'],['Lucro líquido',null,null,'Faltam despesas'],['Ticket médio',ticket(m),ticket(p),'Por cobrança ativa']]){
+   const el=put($('kpis'),'article','');put(el,'span',name).className='muted';put(el,'strong',money(v));put(el,'small',info+(v==null?'':' · '+diff(v,b)))
+ }
+ const keys=Array.from({length:Number($('range').value)},(_,i)=>shift(key,1+i-Number($('range').value)))
+ const measures=[['Faturamento','billed',brand()],['Entradas','cash',alt()],['Comissões','commission','#73849a'],['Despesas totais','expenses','#c6ced7']]
+ chart('evolution',keys.map(k=>label(k,true)),measures.map(([name,field,col])=>[name,keys.map(k=>months[k]?.[field]??null),col]))
+ const fields=['billed','cash','due','commission']
+ chart('comparison',['Faturado','Entradas','A receber','Comissão'],[[label(prev,true),fields.map(f=>p?.[f]??null),'#a5b4c7'],[label(key,true),fields.map(f=>m?.[f]??null),brand()]])
+ drawDays()
+ const priority=(title,desc)=>{const el=put($('insights'),'article','');put(el,'h3',title);put(el,'p',desc)}
+ $('focus').replaceChildren()
+ if(m){
+   const peak=Object.entries(m.days).sort((a,b)=>b[1]-a[1])[0]
+   const best=Object.entries(m.services).sort((a,b)=>b[1]-a[1])[0]
+   if(best)line('focus','Serviço mais realizado · '+best[0],best[1]+' de '+m.finished+' ('+percent(100*best[1]/m.finished)+')')
+   if(peak)line('focus','Pico de atendimentos · '+peak[0].split('-').reverse().join('/'),peak[1]+' serviços')
+   line('focus','Saldo a receber · '+m.open+' cobrança(s)',money(m.due))
+   if(m.demoCount)line('focus','Conferir '+m.demoCount+' registro(s) de teste ou demonstração incluídos no caixa do atendimento',money(m.demo))
+   if(m.noTime)put($('focus'),'small','Confira as datas dos serviços sem horário de conclusão antes de planejar a escala da equipe.')
+ }else put($('focus'),'p','Nenhum registro para o mês selecionado.')
+ if(!m)priority('Sem registros','Não há lançamentos neste mês. Nenhum valor foi estimado.')
+ else{
+   if(m.due)priority('Revisar '+m.open+' cobrança(s) · '+money(m.due)+' em aberto','Saldo atual das cobranças do mês. Confira os atendimentos antes de cobrar. Variação: '+diff(m.due,p?.due)+'.')
+   priority('Separar serviços concluídos e confirmados',money(m.completedBills)+' em cobranças de serviços concluídos e '+money(m.confirmed)+' em confirmados. O faturamento inclui as duas situações.')
+   priority('Conferir o caixa',money(m.cash)+' recebidos por data de pagamento. As cobranças do período acumulam '+money(m.paid)+' recebidos, inclusive pagamentos em outras datas. Sem saídas registradas, o fluxo líquido é desconhecido.')
+   priority('Completar os custos',money(m.commission)+' em comissões calculadas pelas regras atuais dos lavadores ativos. '+m.noWasher+' conclusão(ões) sem lavador ativo. Faltam custos operacionais e pagamentos de despesas.')
+   if(m.demoCount)priority('Validar lançamentos de demonstração',money(m.demo)+' em recebimentos de serviços identificados como teste ou demonstração foram mantidos nos totais. Confira se houve entrada real de caixa.')
+   if(m.missing)priority('Conferir cobranças ausentes',m.missing+' serviço(s) com valor e sem cobrança ficaram fora do faturamento.')
+ }
+ if(!p)priority('Falta histórico de '+label(prev),'Sem base para calcular variações em reais ou em percentual. Ausência de dados não significa receita zero.')
+ for(const [name,k] of [['Faturamento','billed'],['Recebimentos','cash'],['A receber','due'],['Comissões','commission'],['Descontos','discounts'],['Taxas','fees'],['Vendas','sales'],['Concluídos','finished'],['Cancelados','canceled'],['Ticket médio','ticket']]){
+   const fmt=['sales','finished','canceled'].includes(k)?String:money
+   const v=k==='ticket'?ticket(m):m?.[k],b=k==='ticket'?ticket(p):p?.[k]
+   line('delta',name,(v==null?'—':fmt(v))+'  ·  '+diff(v,b,fmt))
+ }
+ const names={credito:'Crédito',debito:'Débito',cartao:'Cartão',pix:'Pix',dinheiro:'Dinheiro',outro:'Outro'}
+ for(const [id,field,fmt] of [['methods','methods',money],['services','services',String]]){
+   const rows=Object.entries(m?.[field]||{}).sort((a,b)=>b[1]-a[1])
+   for(const [key,v] of rows)line(id,id==='methods'?names[key]||key:key,fmt(v)+'  ·  '+diff(v,p?.[field]?.[key],fmt))
+   if(!rows.length)put($(id),'p','Sem registros.').className='note'
+ }
+ $('foot').textContent='AutoClean · '+data.name+' · Dados consultados em '+data.today.split('-').reverse().join('/')+'. Valores em reais. Faturamento por início do atendimento, líquido de descontos e com taxas, sem cancelamentos. Ticket por cobrança ativa. Mensalidades são contadas por cobrança. Entradas pela data do recebimento. Os saldos refletem a situação atual. Zero como base não permite variação percentual. '+($('logo').hidden?'Identidade visual baseada na cor do cadastro, pois a logo não estava disponível.':'')
+}
+async function exportPDF(){
+ const key=$('period').value,btn=$('pdf'),main=document.querySelector('main')
+ const saved=[zoom,$('pan').value]
+ btn.disabled=true;btn.textContent='Gerando PDF…'
+ try{
+   const doc=await PDFLib.PDFDocument.create()
+   main.style.cssText='width:1150px;max-width:none'
+   document.body.classList.add('printing')
+   zoom=31;draw()
+   await document.fonts.ready
+   await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
+   for(const chart of Object.values(charts)){chart.resize();chart.update('none')}
+   const images=Object.values(charts).map(chart=>chart.toBase64Image())
+   for(const pageId of ['overview','report']){
+     const el=$(pageId)
+     const canvas=await html2canvas(el,{scale:1.65,backgroundColor:'#eff3f8',logging:false,
+       onclone:doc=>{
+         doc.querySelectorAll('canvas').forEach((c,i)=>{
+           const img=doc.createElement('img');img.src=images[i]
+           img.style.cssText='width:100%;height:100%;max-width:none;max-height:none;padding:0'
+           c.replaceWith(img)
+         })
+         doc.querySelectorAll('select,button,input').forEach(e=>e.style.visibility='hidden')
+       }})
+     const scale=550/canvas.width
+     let start=0
+     while(start<canvas.height){
+       const height=Math.min(canvas.height-start,Math.floor(780/scale))
+       let end=start+height
+       if(end<canvas.height){
+         const ratio=canvas.height/el.offsetHeight
+         const bounds=Array.from(el.querySelectorAll('.line,article,section,h2,p')).map(e=>e.getBoundingClientRect())
+         const y=el.getBoundingClientRect().top
+         for(const rect of bounds){
+           const top=Math.floor((rect.top-y)*ratio)
+           if(top>start+height*.36 && top<end && (rect.bottom-y)*ratio>end)end=top
+         }
+       }
+       const part=document.createElement('canvas');part.width=canvas.width;part.height=end-start
+       part.getContext('2d').drawImage(canvas,0,-start)
+       const png=await doc.embedPng(part.toDataURL())
+       const page=doc.addPage([595,842])
+       page.drawImage(png,{x:22,y:820-part.height*scale,width:550,height:part.height*scale})
+       page.drawText('AutoClean   /   '+key+'   /   '+doc.getPageCount(),{x:22,y:16,size:9})
+       start=end
+     }
+   }
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}))
+   a.download='analise-financeira-autoclean-'+key.slice(5)+'-'+key.slice(0,4)+'.pdf'
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }catch(e){console.error(e);alert('Não foi possível gerar o PDF. Tente novamente.')}
+ finally{
+   document.body.classList.remove('printing');main.style.cssText='';Object.values(charts).forEach(c=>c.resize())
+   zoom=saved[0];drawDays();$('pan').value=saved[1];drawDays()
+   btn.disabled=false;btn.textContent='↓ Exportar PDF'
+ }
+}
+$('back').onclick=()=>{if(window.opener && !window.opener.closed){window.opener.focus();window.close()}else location.href=data.back}
+$('pdf').onclick=exportPDF
+$('period').onchange=()=>{zoom=31;$('pan').value=0;draw()}
+$('range').onchange=draw
+$('plus').onclick=()=>{zoom=Math.max(5,Math.floor(zoom/2));drawDays()}
+$('minus').onclick=()=>{zoom=Math.min(31,zoom*2);drawDays()}
+$('all').onclick=()=>{zoom=31;drawDays()}
+$('pan').oninput=drawDays
+$('company').textContent=data.name
+const keys=Object.keys(months).concat(current,data.initial,shift(current,-1)).sort()
+for(let k=keys.at(-1);k>=keys[0];k=shift(k,-1))$('period').add(new Option(label(k),k))
+$('period').value=data.initial
+palette().then(draw)
+</script></body></html>
