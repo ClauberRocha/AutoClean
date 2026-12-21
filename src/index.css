@@ -39,3 +39,14 @@
   .label { @apply block text-sm font-semibold; }
   .heading { @apply text-3xl sm:text-4xl; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes settings-slide-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  @keyframes settings-slide-out { to { transform: translateX(-100%); } }
+  @keyframes settings-fade-in { from { opacity: 0; } }
+  @keyframes settings-fade-out { to { opacity: 0; } }
+  .settings-menu { animation: settings-slide-in 250ms ease-out both; }
+  .settings-menu[data-state=closed] { animation: settings-slide-out 250ms ease-in both; }
+  .settings-shade { animation: settings-fade-in 250ms ease-out both; }
+  .settings-shade[data-state=closed] { animation: settings-fade-out 250ms ease-in both; }
+}
