@@ -8,7 +8,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { CalendarDays, CircleCheck, Clock } from 'lucide-react'
-import { addDays, differenceInCalendarDays, format, parseISO } from 'date-fns'
+import { differenceInCalendarDays, format, parseISO } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
 import { toast } from 'sonner'
 import { confirmationLink, db, day, dateLabel, result, type Booking, type Business } from '../data'
@@ -47,10 +47,10 @@ function RecentActivities({date,days}:{date:string;days:number}) {
   const start=new Date(`${date}T00:00:00-03:00`)
   const end=new Date(start.getTime()+days*86400000)
   const activity=useQuery({
-    queryKey:[id,'agenda','atividade','confirmado'],
+    queryKey:[id,'agenda','atividade','confirmado',date,days],
     refetchInterval:15000,
     queryFn:()=>result<Activity[]>(db.from('agendamentos').select('id,cliente,inicio,status,bairros!inner(nome)')
-      .eq('status','confirmado').gte('inicio',start.toISOString()).lt('inicio',end.toISOString()).order('inicio',{ascending:false}).order('id').limit(8)),
+      .eq('status','confirmado').gte('inicio',start.toISOString()).lt('inicio',end.toISOString()).order('inicio').order('id').limit(8)),
   })
   const rows=activity.data ?? []
   return <section className="space-y-3">
@@ -60,7 +60,7 @@ function RecentActivities({date,days}:{date:string;days:number}) {
         <Table>
           <TableHeader><TableRow>
             <TableHead scope="col">Cliente</TableHead>
-            <TableHead scope="col" aria-sort="descending">Atendimento</TableHead>
+            <TableHead scope="col" aria-sort="ascending">Atendimento</TableHead>
             <TableHead scope="col">Status</TableHead>
           </TableRow></TableHeader>
           <TableBody>{rows.map(row=><TableRow key={row.id}>
@@ -99,7 +99,7 @@ export function Dashboard({business}:{business:Business}) {
         </Card>)}
       </section>}
     <nav className="flex flex-wrap gap-2" aria-label="Ações rápidas"><Link className="btn" to="/app/agenda">Abrir agenda</Link><Link className="btn secondary" to="/app/catalogo">Gerenciar catálogo</Link><Link className="btn secondary" to="/app/rota">Montar roteiro</Link></nav>
-    <RecentActivities date={format(addDays(parseISO(today),-1),'yyyy-MM-dd')} days={2}/>
+    <RecentActivities date={today} days={days}/>
   </Page>
 }
 
