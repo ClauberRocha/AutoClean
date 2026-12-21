@@ -8,7 +8,7 @@ import { z } from 'zod'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
 import { db } from '../data'
-import { useSession } from '../session'
+import { useRecovery, useSession } from '../session'
 import { Brand, Page } from '../ui'
 
 const schema = z.object({email:z.string().email('Informe um e-mail válido.'),password:z.string().optional()})
@@ -18,7 +18,9 @@ export default function Auth() {
   const session = useSession()
   const [showPassword,setShowPassword] = useState(false)
   const [forgot,setForgot] = useState(false)
+  const {recovery} = useRecovery()
   const {register,handleSubmit,reset,formState:{errors,isSubmitting}} = useForm<Values>({resolver:zodResolver(schema)})
+  if (session && recovery) return <NewPassword/>
   if (session) return <Navigate to="/app" replace/>
   const title = forgot ? 'Recupere sua senha' : signup ? 'Comece seu teste grátis' : 'Entre na sua conta'
   async function submit(values:Values) {
@@ -56,5 +58,33 @@ export default function Auth() {
       {forgot ? <button type="button" className="font-semibold text-primary underline" onClick={()=>setForgot(false)}>Voltar para o login</button> : <Link className="font-semibold text-primary underline" to={signup?'/login':'/signup'}>{signup?'Já tenho conta':'Criar uma conta'}</Link>}
       <a className="underline" href="https://consultisoftware.vercel.app/">Voltar para o site</a>
     </div>
+  </section></main></Page>
+}
+
+const passwordSchema = z.object({
+  password:z.string().min(8,'A senha precisa ter pelo menos 8 caracteres.').max(72,'Use no máximo 72 caracteres.'),
+  confirm:z.string(),
+}).refine(values=>values.password===values.confirm,{path:['confirm'],message:'As senhas não conferem.'})
+type PasswordValues = z.infer<typeof passwordSchema>
+
+function NewPassword() {
+  const {finish} = useRecovery()
+  const [done,setDone] = useState(false)
+  const {register,handleSubmit,formState:{errors,isSubmitting}} = useForm<PasswordValues>({resolver:zodResolver(passwordSchema)})
+  if (done) return <Navigate to="/app" replace/>
+  async function submit(values:PasswordValues) {
+    const {error} = await db.auth.updateUser({password:values.password})
+    if (error) { toast.error('Não foi possível salvar a nova senha. Solicite um novo link de recuperação.'); return }
+    toast.success('Senha alterada com sucesso.')
+    finish()
+    setDone(true)
+  }
+  return <Page title="Defina sua nova senha"><main className="shell grid min-h-dvh place-items-center py-10"><section className="card w-full max-w-md space-y-5">
+    <Brand/><h1 className="heading">Defina sua nova senha</h1>
+    <form className="grid gap-3" onSubmit={handleSubmit(submit)} noValidate>
+      <label className="label">Nova senha<Input className="field" type="password" autoComplete="new-password" {...register('password')}/><span className="text-destructive">{errors.password?.message}</span></label>
+      <label className="label">Confirme a nova senha<Input className="field" type="password" autoComplete="new-password" {...register('confirm')}/><span className="text-destructive">{errors.confirm?.message}</span></label>
+      <Button className="btn" disabled={isSubmitting}>Salvar nova senha</Button>
+    </form>
   </section></main></Page>
 }
