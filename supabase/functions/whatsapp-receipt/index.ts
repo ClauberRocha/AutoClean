@@ -32,6 +32,12 @@ async function loadLogo(baseUrl:string,logoUrl?:string) {
   }
 }
 
+// A API do WhatsApp exige o código do país; números nacionais (DDD + número) recebem 55.
+const internationalPhone=(phone:string)=>{
+  const digits=phone.replace(/\D/g,'')
+  return digits.length<=11?`55${digits}`:digits
+}
+
 Deno.serve(async request=>{
   if(request.method==='OPTIONS') return new Response(null,{headers:cors})
   if(request.method!=='POST') return new Response(null,{status:405,headers:cors})
@@ -69,7 +75,7 @@ Deno.serve(async request=>{
     const sent=await fetch(`${url}/messages`,{
       method:'POST',headers:{...headers,'Content-Type':'application/json'},signal:AbortSignal.timeout(7000),
       body:JSON.stringify({
-        messaging_product:'whatsapp',to:receipt.telefone,type:'template',
+        messaging_product:'whatsapp',to:internationalPhone(receipt.telefone),type:'template',
         template:{name:template,language:{code:'pt_BR'},components:[
           {type:'header',parameters:[{type:'document',document:{id:mediaId,filename}}]},
         ]},

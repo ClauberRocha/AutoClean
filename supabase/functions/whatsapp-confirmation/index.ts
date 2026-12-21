@@ -8,6 +8,12 @@ const cors={
 const reply=(status:string,code=200)=>Response.json({status},{status:code,headers:cors})
 const timeZone='America/Sao_Paulo'
 
+// A API do WhatsApp exige o código do país; números nacionais (DDD + número) recebem 55.
+const internationalPhone=(phone:string)=>{
+  const digits=phone.replace(/\D/g,'')
+  return digits.length<=11?`55${digits}`:digits
+}
+
 Deno.serve(async request=>{
   if(request.method==='OPTIONS') return new Response(null,{headers:cors})
   if(request.method!=='POST') return reply('unavailable',405)
@@ -46,7 +52,7 @@ Deno.serve(async request=>{
       headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},
       signal:AbortSignal.timeout(7000),
       body:JSON.stringify({
-        messaging_product:'whatsapp',to:booking.telefone,type:'template',
+        messaging_product:'whatsapp',to:internationalPhone(booking.telefone),type:'template',
         template:{name:template,language:{code:'pt_BR'},components:[
           {type:'body',parameters:values.map(text=>({type:'text',text}))},
         ]},

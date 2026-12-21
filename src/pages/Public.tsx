@@ -6,7 +6,7 @@ import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { brandThemeStyle, db, result, money, hours, digits, day, bookingTime, availableBookingTimes, formatBrazilianPhone, type Catalog } from '../data'
+import { brandThemeStyle, db, result, money, hours, digits, day, bookingTime, availableBookingTimes, formatBrazilianPhone, whatsapp, type Catalog } from '../data'
 import { Brand, Empty, Page, Skeleton } from '../ui'
 import { documentCharacters, documentPattern, formatCustomerDocument } from '../customerDocument'
 import { PublicBookingDate } from '../components/PublicBookingDate'
@@ -231,6 +231,6 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
     <label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" className="mt-1 accent-primary" checked disabled/>Receber a confirmação do horário no WhatsApp informado.</label>
     <label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" className="mt-1 accent-primary" checked disabled/>Receber um aviso quando o serviço for concluído no WhatsApp informado.</label>
     <p className="text-sm text-muted-foreground sm:col-span-2">O pedido aguarda confirmação. Ao escolher um plano mensal, o horário informa a primeira lavagem do ciclo. Consulte a <Link className="underline" to="/privacidade">política de privacidade</Link>.</p>
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 sm:col-span-2"><p className="text-sm">Não encontrou um agendamento satisfatório?</p><a className="btn bg-green-600 text-white" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`Olá, ${catalog.nome}! Preciso de ajuda com um agendamento.`)}`}>Fale conosco pelo WhatsApp</a></div><button className="btn sm:col-span-2" disabled={closed || isSubmitting || !availableTimes.has(selectedTime) || availability.isError}>Solicitar agendamento</button>
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 sm:col-span-2"><p className="text-sm">Não encontrou um agendamento satisfatório?</p><a className="btn bg-green-600 text-white" target="_blank" rel="noopener noreferrer" href={catalog.telefone ? whatsapp(catalog.telefone,`Olá, ${catalog.nome}! Preciso de ajuda com um agendamento.`) : `https://wa.me/?text=${encodeURIComponent(`Olá, ${catalog.nome}! Preciso de ajuda com um agendamento.`)}`}>Fale conosco pelo WhatsApp</a></div><button className="btn sm:col-span-2" disabled={closed || isSubmitting || !availableTimes.has(selectedTime) || availability.isError}>Solicitar agendamento</button>
   </form></>}</main></Page>
 }

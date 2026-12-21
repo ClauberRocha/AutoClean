@@ -8,6 +8,19 @@ import App from './App'
 import SessionProvider from './SessionProvider'
 import './index.css'
 
+// Após um novo deploy, abas abertas podem pedir arquivos que não existem mais.
+// Recarrega uma vez para buscar a versão atual em vez de exibir erro.
+window.addEventListener('vite:preloadError', event => {
+  const key = 'autoclean-reload-at'
+  try {
+    const last = Number(sessionStorage.getItem(key) ?? 0)
+    if (Date.now() - last < 30000) return
+    sessionStorage.setItem(key, String(Date.now()))
+  } catch { /* armazenamento indisponível: recarrega mesmo assim */ }
+  event.preventDefault()
+  location.reload()
+})
+
 const client = new QueryClient({defaultOptions:{queries:{staleTime:20000,retry:1}}})
 
 createRoot(document.getElementById('root')!).render(

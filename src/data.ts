@@ -1,6 +1,8 @@
 import { createClient } from '@supabase/supabase-js'
 import type { CSSProperties } from 'react'
 
+// Captura o link de recuperação antes que o Supabase limpe o endereço.
+export const recoveryLink = typeof location!=='undefined' && /(^#|&)type=recovery(&|$)/.test(location.hash)
 export const db = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY)
 export const digits = (value: string) => value.replace(/\D/g, '')
 export function formatBrazilianPhone(value:string) {
@@ -62,7 +64,7 @@ export type Plan = { id: string; nome: string; preco: number; lavagens: number; 
 export type Business = { nome: string; telefone: string; slug: string; cor: string; logo_url?: string; confirmacao_automatica?: boolean }
 type BookingPayment = {status:'pendente'|'parcial'|'pago'}
 export type Booking = { inicio_original?: string|null; id: string; cliente: string; cliente_documento:string|null; placa_veiculo: string|null; modelo_veiculo: string|null; telefone: string; endereco: string; inicio: string; fim: string; reserva_inicio: string; reserva_fim: string; retirada_devolucao: boolean; endereco_devolucao: string|null; status: string; valor: number; servico_id: string; bairro_id: string; plano_id?: string; lavador_id?: string|null; confirmacao_origem:'automatica'|'manual'|'atendimento_manual'|null; confirmado_em:string|null; aceita_confirmacao_whatsapp: boolean; aceita_conclusao_whatsapp:boolean; conclusao_whatsapp_enviada_em:string|null; entrada_real:string|null; conclusao_real:string|null; bairros: { nome: string }; servicos: { nome: string; minutos: number }; cobrancas?:BookingPayment|BookingPayment[]|null }
-export type Catalog = Pick<Business, 'nome'|'cor'|'logo_url'> & { servicos: Service[]; bairros: Area[]; planos: Plan[] }
+export type Catalog = Pick<Business, 'nome'|'cor'|'logo_url'> & { telefone?: string } & { servicos: Service[]; bairros: Area[]; planos: Plan[] }
 
 export function availableBookingTimes(slug:string,serviceId:string,date:string,days=1,transport=false) {
   return result<{inicio:string}[]>(db.rpc('horarios_disponiveis',{p_slug:slug,p_servico:serviceId,p_data:date,p_dias:days,p_transporte:transport}))
