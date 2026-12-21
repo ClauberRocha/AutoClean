@@ -8,9 +8,9 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
 import { Ban, Eye, EyeOff, Pencil, Trash2 } from 'lucide-react'
-import { db, digits, formatBrazilianPhone, result, slugify, whatsapp, dateLabel, type Business } from '../data'
+import { db, digits, money, formatBrazilianPhone, result, slugify, whatsapp, dateLabel, type Business } from '../data'
 import { isLogoFile, logoFileError, logoFormats, uploadBusinessLogo } from '../businessLogo'
-import { useSession } from '../session'
+import { useCommercialProfile, useSession } from '../session'
 import { Brand, Page, Skeleton } from '../ui'
 
 const schema = z.object({
@@ -27,10 +27,7 @@ export function Onboarding() { return <BusinessEditor/> }
 export function SettingsPage({business}:{business:Business}) {
   const session = useSession()
   const id = session!.user.id
-  const profile = useQuery({
-    queryKey:[id,'perfil'],
-    queryFn:()=>result<{plano:string;trial_ends_at:string}>(db.from('profiles').select('plano,trial_ends_at').eq('id',id).single()),
-  })
+  const profile=useCommercialProfile()
   const publicUrl = `${location.origin}/${business.slug}/agendar`
   async function copy() {
     try { await navigator.clipboard.writeText(publicUrl); toast.success('Link copiado.') }
@@ -46,7 +43,7 @@ export function SettingsPage({business}:{business:Business}) {
         <a className="btn secondary" target="_blank" rel="noopener noreferrer" href={whatsapp(business.telefone,`Agende sua lavagem em ${publicUrl}`)}>Abrir WhatsApp</a></div>
     </section>
     <section className="card space-y-3"><h2>Conta e plano</h2><p className="break-all">{session!.user.email}</p>
-      {profile.isPending ? <Skeleton/> : profile.isError ? <button className="btn secondary" onClick={()=>void profile.refetch()}>Recarregar plano</button> : <p>{profile.data.plano==='trial' ? `Teste grátis até ${dateLabel(profile.data.trial_ends_at)}` : `Plano ${profile.data.plano}`} · R$ 99 a R$ 179/mês</p>}
+      {profile.isPending ? <Skeleton/> : profile.isError ? <button className="btn secondary" onClick={()=>void profile.refetch()}>Recarregar plano</button> : <p>{profile.data.plano==='trial' ? `Teste grátis até ${dateLabel(profile.data.trial_ends_at)}` : `Plano ${profile.data.plano} · até ${profile.data.assinatura_ate?.split('-').reverse().join('/')??'prazo indeterminado'}`}{profile.data.mensalidade!=null && ' · '+money(profile.data.mensalidade)+'/mês'}</p>}
     </section></Page>
 }
 

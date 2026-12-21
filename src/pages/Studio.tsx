@@ -1,12 +1,13 @@
+import { BusinessBackup } from '../components/BusinessBackup'
 import { useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { Link, Navigate, NavLink, useLocation } from 'react-router-dom'
 import { CalendarDays, Gauge, LogOut, Map, Moon, QrCode, Settings, Store, Sun, Wallet, ClipboardList, Menu, X } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
-import { brandThemeStyle, db, result } from '../data'
-import { useBusiness, useSession } from '../session'
+import { day, brandThemeStyle, db, result } from '../data'
+import { useAdmin, useCommercialProfile, useBusiness, useSession } from '../session'
 import { Brand, Empty, Skeleton } from '../ui'
 import { Onboarding, SettingsPage } from './Business'
 import { CatalogPage } from './Catalog'
@@ -56,11 +57,8 @@ export default function Studio() {
   const session = useSession()
   const business = useBusiness()
   const cache = useQueryClient()
-  const profile = useQuery({
-    queryKey:[session?.user.id,'perfil-trial'],
-    enabled:!!session?.user.id,
-    queryFn:()=>result<{plano:string;trial_ends_at:string}>(db.from('profiles').select('plano,trial_ends_at').eq('id',session!.user.id).single()),
-  })
+  const profile=useCommercialProfile()
+  const admin=useAdmin()
   const { pathname } = useLocation()
   const [leaving,setLeaving] = useState(false)
   const {resolvedTheme,setTheme} = useTheme()
@@ -85,12 +83,28 @@ export default function Studio() {
   if (!session) return <Navigate to="/login" replace/>
   if (business.isPending) return <Skeleton/>
   if (business.isError) return <main className="shell py-8"><Empty title="Falha ao abrir seu estabelecimento" text="Tente carregar os dados novamente."><button className="btn" onClick={() => void business.refetch()}>Tentar novamente</button></Empty></main>
+  if (!business.data && admin.isPending) return <Skeleton/>
+  if (!business.data && admin.data && pathname!=='/onboarding') return <Navigate to="/app/admin" replace/>
   if (!business.data) return pathname === '/onboarding' ? <Onboarding/> : <Navigate to="/onboarding" replace/>
   if (pathname === '/onboarding') return <Navigate to="/app" replace/>
   const trialEnds=profile.data?.plano==='trial' ? new Date(profile.data.trial_ends_at) : undefined
   const trialDays=trialEnds ? Math.max(0,Math.ceil((trialEnds.getTime()-Date.now())/86400000)) : undefined
   if (profile.isError) return <main className="shell py-8"><Empty title="Não foi possível verificar seu plano" text="Recarregue a página para consultar o período de teste."><button className="btn" onClick={()=>void profile.refetch()}>Tentar novamente</button></Empty></main>
-  if (trialEnds && trialEnds.getTime()<=Date.now()) return <main className="shell grid min-h-screen place-items-center py-8"><section className="card max-w-lg space-y-4 text-center"><h1 className="heading">Seu período de teste expirou</h1><p className="text-muted-foreground">Os 15 dias gratuitos foram encerrados. Para continuar usando agenda, catálogo, financeiro e planos mensais, escolha um plano para sua conta.</p><div className="flex justify-center gap-2"><a className="btn" href="mailto:suporte@consulti.slz.br?subject=Ativar%20plano%20AutoClean">Solicitar ativação</a><button className="btn secondary" onClick={logout}>Sair</button></div></section></main>
+  if (profile.isPending) return <Skeleton/>
+  const adminLink=admin.data && <Link className="btn secondary" to="/app/admin">Administração Consulti</Link>
+  const expired=trialEnds?trialEnds.getTime()<=Date.now():
+    !!profile.data.assinatura_ate && profile.data.assinatura_ate<day()
+  if (profile.data.suspensa || expired) return <main className="shell grid min-h-screen place-items-center py-8">
+    <div className="max-w-xl space-y-4">
+      <section className="card space-y-4">
+        <h1 className="heading">{profile.data.suspensa?'Acesso suspenso':trialEnds?'Seu período de teste expirou':'Sua assinatura venceu'}</h1>
+        <p>Entre em contato com a Consulti para regularizar o acesso. Seus dados continuam disponíveis para backup.</p>
+        <div className="flex flex-wrap gap-2">{adminLink}<a className="btn" href="mailto:suporte@consulti.slz.br?subject=Ativar%20plano%20AutoClean">Falar com o suporte</a>
+          <button className="btn secondary" onClick={logout}>Sair</button></div>
+      </section>
+      <BusinessBackup owner={session.user.id} slug={business.data.slug}/>
+    </div>
+  </main>
   const settings=pathname==='/configuracoes'
   const publicUrl=`${location.origin}/${business.data.slug}/agendar`
   const qrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=420x420&format=png&data=${encodeURIComponent(publicUrl)}`
@@ -102,6 +116,7 @@ export default function Studio() {
           <Brand onLogout={logout} disabled={leaving}/>
         </div>
         <div className="flex flex-wrap gap-2">
+          {adminLink}
           <button type="button" className="btn secondary" onClick={()=>setTheme(dark?'light':'dark')}>
             {dark?<Sun size={16} aria-hidden/>:<Moon size={16} aria-hidden/>}{dark?'Modo claro':'Modo escuro'}
           </button>

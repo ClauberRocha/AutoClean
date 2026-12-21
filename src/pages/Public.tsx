@@ -106,7 +106,9 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
         .catch(()=>setDelivery('unavailable'))
     } catch (error) {
       const apiError=error as {code?:string;message?:string;hint?:string}
-      if(apiError.hint==='FECHADO' || apiError.hint==='FORA_HORARIO'){
+      if(apiError.hint==='ACESSO_INATIVO'){
+        toast.error('Este estabelecimento não está recebendo pedidos no momento.')
+      } else if(apiError.hint==='FECHADO' || apiError.hint==='FORA_HORARIO'){
         setValue('hora','')
         void schedule.refetch()
         void availability.refetch()

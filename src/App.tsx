@@ -4,6 +4,7 @@ import { Boundary, Skeleton } from './ui'
 
 const Home = lazy(() => import('./pages/Home'))
 const Auth = lazy(() => import('./pages/Auth'))
+const Admin = lazy(() => import('./pages/Admin'))
 const Studio = lazy(() => import('./pages/Studio'))
 const Public = lazy(() => import('./pages/Public'))
 const Info = lazy(() => import('./pages/Info'))
@@ -15,6 +16,7 @@ export default function App() {
     <Route path="/login" element={<Auth/>}/>
     <Route path="/signup" element={<Auth/>}/>
     <Route path="/onboarding" element={<Studio/>}/>
+    <Route path="/app/admin" element={<Admin/>}/>
     <Route path="/app/*" element={<Studio/>}/>
     <Route path="/configuracoes" element={<Studio/>}/>
     <Route path="/privacidade" element={<Info/>}/>
