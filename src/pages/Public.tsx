@@ -93,13 +93,14 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
       const time=new Date(slot.inicio)
       if(time<=new Date()) {toast.error('Escolha uma data e um horário futuros.');return}
       const pickup=value.modalidade==='retirada'
-      const booked=await result<BookingReceipt>(db.rpc('solicitar_lavagem_com_comprovante',{p_slug:slug,p_servico:service.id,p_bairro:value.bairro,p_plano:plan?.id??null,p_cliente:value.cliente,p_telefone:digits(value.telefone),p_endereco:value.endereco,p_inicio:time.toISOString(),p_whatsapp:true,p_confirmacao_whatsapp:true,
-        p_transporte:pickup,p_endereco_devolucao:pickup && !value.mesmoEndereco?value.enderecoDevolucao:null,p_placa:value.placa,p_modelo_veiculo:value.modeloVeiculo,p_conclusao_whatsapp:true,p_documento:documentCharacters(value.documento)}))
+      const booked=await result<BookingReceipt>(db.rpc('solicitar_lavagem_com_comprovante',{p_slug:slug,p_servico:service.id,p_bairro:value.bairro,p_plano:plan?.id??null,p_cliente:value.cliente,p_telefone:digits(value.telefone),p_endereco:value.endereco,p_inicio:time.toISOString(),p_whatsapp:!!catalog.whatsapp,p_confirmacao_whatsapp:!!catalog.whatsapp,
+        p_transporte:pickup,p_endereco_devolucao:pickup && !value.mesmoEndereco?value.enderecoDevolucao:null,p_placa:value.placa,p_modelo_veiculo:value.modeloVeiculo,p_conclusao_whatsapp:!!catalog.whatsapp,p_documento:documentCharacters(value.documento)}))
       const fim=new Date(time.getTime()+service.minutos*60000)
       const receipt={...booked,documento:value.documento,telefone:formatBrazilianPhone(value.telefone),bairro:catalog.bairros.find(item=>item.id===value.bairro)?.nome,endereco:value.endereco,retirada_endereco:pickup?value.endereco:null,devolucao_endereco:pickup?(value.mesmoEndereco?value.endereco:value.enderecoDevolucao):null,retirada_horario:pickup?new Date(time.getTime()-30*60000).toISOString():null,execucao_fim:fim.toISOString(),devolucao_horario:pickup?new Date(fim.getTime()+30*60000).toISOString():null}
       reset()
       setReceipt(receipt)
       toast.success('Pedido enviado ao lava-jato.')
+      if(!catalog.whatsapp) return
       setDelivery('sending')
       void db.functions.invoke<{status:string}>('whatsapp-receipt',{body:{id:booked.id}})
         .then(({data,error})=>setDelivery(!error && data?.status==='submitted'?'submitted':'unavailable'))
@@ -164,7 +165,7 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
    <><form className="card grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit(submit)}>
     {prefill && <p className="text-sm text-muted-foreground sm:col-span-2">Preenchemos os dados do pedido anterior. Revise-os e escolha um novo horário.</p>}
     {prefillUnavailable && <p role="status" className="text-sm text-muted-foreground sm:col-span-2">O link de reagendamento está indisponível ou expirou. Você pode preencher os dados para solicitar outro horário.</p>}
-    <label className="label sm:col-span-2"><span id="public-escolha">Lavagem ou plano</span><select aria-labelledby="public-escolha" className="field" required {...register('escolha',{onChange:()=>setValue('hora','')})}><option value="">Selecione</option><optgroup label="Lavagens avulsas">{catalog.servicos.map(s=><option key={s.id} value={s.id}>{s.nome} · {money(s.preco)} · {hours(s.minutos)} h</option>)}</optgroup><optgroup label="Planos mensais">{catalog.planos.map(p=><option key={p.id} value={p.id}>{p.nome} · {money(p.preco)}/mês · {p.lavagens} lavagens</option>)}</optgroup></select></label>
+    <label className="label sm:col-span-2"><span id="public-escolha">{catalog.planos.length?'Lavagem ou plano':'Lavagem'}</span><select aria-labelledby="public-escolha" className="field" required {...register('escolha',{onChange:()=>setValue('hora','')})}><option value="">Selecione</option><optgroup label="Lavagens avulsas">{catalog.servicos.map(s=><option key={s.id} value={s.id}>{s.nome} · {money(s.preco)} · {hours(s.minutos)} h</option>)}</optgroup>{!!catalog.planos.length && <optgroup label="Planos mensais">{catalog.planos.map(p=><option key={p.id} value={p.id}>{p.nome} · {money(p.preco)}/mês · {p.lavagens} lavagens</option>)}</optgroup>}</select></label>
     {selectedPlan && <aside className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm sm:col-span-2">
       <strong className="block text-base">{selectedPlan.nome} · {money(selectedPlan.preco)}/mês</strong>
       <p className="mt-1 text-muted-foreground">{selectedPlan.lavagens} lavagens de {catalog.servicos.find(service=>service.id===selectedPlan.servico_id)?.nome ?? 'serviço selecionado'} por ciclo.</p>
@@ -229,10 +230,12 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
     {transport && <p className="text-sm text-muted-foreground sm:col-span-2">Escolha o horário de início do serviço. A agenda prevê 30 min antes para retirada e 30 min após o serviço para devolução.</p>}
     {availability.isError && <button type="button" className="btn secondary sm:col-span-2" onClick={()=>void availability.refetch()}>Recarregar horários</button>}
     {Object.keys(errors).length>0 && <p role="alert" className="text-destructive sm:col-span-2">Confira os campos. Informe um telefone com DDD e o endereço completo.</p>}
+    {catalog.whatsapp && <>
     <label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" className="mt-1 accent-primary" checked disabled/>Receber o comprovante em PDF no WhatsApp informado.</label>
     <label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" className="mt-1 accent-primary" checked disabled/>Receber a confirmação do horário no WhatsApp informado.</label>
     <label className="flex items-start gap-2 text-sm sm:col-span-2"><input type="checkbox" className="mt-1 accent-primary" checked disabled/>Receber um aviso quando o serviço for concluído no WhatsApp informado.</label>
-    <p className="text-sm text-muted-foreground sm:col-span-2">O pedido aguarda confirmação. Ao escolher um plano mensal, o horário informa a primeira lavagem do ciclo. Consulte a <Link className="underline" to="/privacidade">política de privacidade</Link>.</p>
+    </>}
+    <p className="text-sm text-muted-foreground sm:col-span-2">O pedido aguarda confirmação.{!!catalog.planos.length && ' Ao escolher um plano mensal, o horário informa a primeira lavagem do ciclo.'} Consulte a <Link className="underline" to="/privacidade">política de privacidade</Link>.</p>
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 sm:col-span-2"><p className="text-sm">Não encontrou um agendamento satisfatório?</p><a className="btn bg-green-600 text-white" target="_blank" rel="noopener noreferrer" href={catalog.telefone ? whatsapp(catalog.telefone,`Olá, ${catalog.nome}! Preciso de ajuda com um agendamento.`) : `https://wa.me/?text=${encodeURIComponent(`Olá, ${catalog.nome}! Preciso de ajuda com um agendamento.`)}`}>Fale conosco pelo WhatsApp</a></div><button className="btn sm:col-span-2" disabled={closed || isSubmitting || !availableTimes.has(selectedTime) || availability.isError}>Solicitar agendamento</button>
   </form></>}</main></Page>
 }

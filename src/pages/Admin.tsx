@@ -1,3 +1,4 @@
+import { Offers, useOffers } from './Offers'
 import { useState, type FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, Navigate } from 'react-router-dom'
@@ -9,10 +10,10 @@ import { Page, Skeleton } from '../ui'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
 
 const statuses={teste:'Em teste',ativa:'Ativa',vencida:'Vencida',suspensa:'Suspensa'}
-const actions={cadastro:'Editar cadastro',prorrogar:'Prorrogar teste',ativar:'Ativar assinatura',
+const actions={trocar:'Trocar plano',oferta:'Editar oferta',cadastro:'Editar cadastro',prorrogar:'Prorrogar teste',ativar:'Ativar assinatura',
   renovar:'Renovar assinatura',suspender:'Suspender acesso',reativar:'Reativar acesso'}
 type Action=keyof typeof actions
-type Account={conta:string;nome:string|null;email:string|null;telefone:string|null;slug:string|null;
+type Account={plano_comercial:string|null;conta:string;nome:string|null;email:string|null;telefone:string|null;slug:string|null;
   plano:string;situacao:keyof typeof statuses;validade:string|null;mensalidade:number|null;revisao:number;atualizado:string|null}
 type Change={instante:string;acao:Action;motivo:string;operador:string;
   antes:Record<string,unknown>;depois:Record<string,unknown>}
@@ -46,7 +47,7 @@ function Panel({operator}:{operator:string}){
     queryFn:async()=>{
       const list:Account[]=[]
       for(let offset=0;;offset+=250){
-        const page=await result<Account[]>(db.rpc('consulti_contas').order('nome').order('conta').range(offset,offset+249))
+        const page=await result<Account[]>(db.rpc('consulti_clientes').order('nome').order('conta').range(offset,offset+249))
         list.push(...page)
         if(page.length<250) return list
       }
@@ -86,6 +87,7 @@ function Panel({operator}:{operator:string}){
           </div>)}
         </section>
         <p className="text-sm text-muted-foreground">Mensalidades contratadas, sem confirmação de recebimento. As datas seguem o horário de Fortaleza.</p>
+        <Offers/>
         <section className="card space-y-4">
           <div className="flex flex-wrap items-end gap-3">
             <label className="label min-w-0 grow"><span className="flex items-center gap-2"><Search size={15}/>Buscar conta</span>
@@ -100,7 +102,10 @@ function Panel({operator}:{operator:string}){
             <div className="break-words"><h2>{r.nome||'Cadastro incompleto'}</h2><p className="text-sm">{r.email}</p>
               <span className="text-sm text-muted-foreground">{formatBrazilianPhone(r.telefone??'')}</span></div>
             <div><Status account={r}/><p className="mt-1 text-sm">Até {date(r.validade)}</p></div>
-            <span className="text-sm">{r.plano==='trial'?'Teste gratuito':r.mensalidade==null?'Valor não definido':money(r.mensalidade)+'/mês'}</span>
+            <span className="text-sm"><strong className="block">{r.plano_comercial??(r.plano==='trial'?'Premium':'Sem plano definido')}</strong>
+              {(r.plano_comercial??'Premium')==='Premium' && ['ativa','teste'].includes(r.situacao) &&
+                <span className="block text-xs text-primary">Suporte prioritário</span>}
+              {r.plano==='trial'?'Teste gratuito':r.mensalidade==null?'Valor não definido':money(r.mensalidade)+'/mês'}</span>
             <button className="btn" onClick={()=>setSelected(r)}>Gerenciar</button>
           </li>)}</ul>
           {visible.length>limit && <button type="button" className="btn secondary" onClick={()=>setLimit(n=>n+25)}>Mostrar mais</button>}
@@ -120,9 +125,13 @@ function Manage({account:r,operator,close}:{account:Account;operator:string;clos
   const history=useQuery({queryKey:[operator,'consulti',r.conta],queryFn:()=>result<Change[]>(
     db.rpc('consulti_historico',{p_conta:r.conta})),staleTime:0})
   const choices:Action[]=r.situacao==='suspensa'?['reativar']:
-    r.plano==='trial'?['ativar','prorrogar','suspender']:['renovar','suspender']
+    r.plano==='trial'?['ativar','prorrogar','suspender']:['renovar','trocar','suspender']
   if(r.nome) choices.unshift('cadastro')
+  const offers=useOffers()
+  const [tier,setTier]=useState(r.plano_comercial??'')
+  const offer=offers.data?.find(o=>o.codigo===tier)
   const paid=action==='ativar'||action==='renovar'
+  const contract=paid||action==='trocar'
   async function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault()
     if(!action||busy) return
@@ -130,9 +139,12 @@ function Manage({account:r,operator,close}:{account:Account;operator:string;clos
     setBusy(true)
     setError('')
     try{
-      await result(db.rpc('consulti_alterar',{
+      await result(contract?db.rpc('consulti_contratar',{
         p_conta:r.conta,p_revisao:r.revisao,p_acao:action,p_motivo:fields.get('motivo'),
-        p_validade:fields.get('validade'),p_valor:paid?Number(fields.get('valor')):null,
+        p_validade:fields.get('validade'),p_valor:Number(fields.get('valor')),p_codigo:tier
+      }):db.rpc('consulti_alterar',{
+        p_conta:r.conta,p_revisao:r.revisao,p_acao:action,p_motivo:fields.get('motivo'),
+        p_validade:fields.get('validade'),p_valor:null,
         p_nome:fields.get('nome'),p_telefone:action==='cadastro'?digits(String(fields.get('telefone'))):null,
         p_atualizado:r.atualizado
       }))
@@ -160,8 +172,15 @@ function Manage({account:r,operator,close}:{account:Account;operator:string;clos
         </>}
         {(paid||action==='prorrogar') && <label className="label">Novo último dia de acesso
           <input type="date" name="validade" className="field" required min={day()}/></label>}
-        {paid && <label className="label">Mensalidade acordada (R$)
-          <input className="field" name="valor" type="number" min="0" step="0.01" required defaultValue={r.mensalidade??''}/></label>}
+        {contract && <label className="label">Plano comercial
+          <select className="field" required value={tier} onChange={e=>setTier(e.target.value)}>
+            <option value="">Selecione o plano</option>
+            {offers.data?.map(o=><option key={o.codigo} value={o.codigo}>{o.codigo} · {money(o.preco)}</option>)}
+          </select>
+        </label>}
+        {action==='trocar' && <p>A troca é imediata e preserva o vencimento. Recursos fora do plano ficam indisponíveis.</p>}
+        {contract && <label className="label">Mensalidade acordada (R$)
+          <input className="field" name="valor" type="number" min="0" step="0.01" required key={tier} defaultValue={tier===r.plano_comercial?r.mensalidade??offer?.preco:offer?.preco}/></label>}
         {action==='suspender' && <p role="alert">A suspensão interrompe as operações e novos pedidos. Os registros e o backup serão preservados.</p>}
         {action==='reativar' && <p>A validade anterior será mantida. Se já venceu, prorrogue o teste ou renove após reativar.</p>}
         <label className="label">Motivo da alteração<textarea className="field" name="motivo" required minLength={3} maxLength={300}/></label>
@@ -172,7 +191,7 @@ function Manage({account:r,operator,close}:{account:Account;operator:string;clos
       <details><summary className="cursor-pointer font-semibold">Histórico das últimas 20 alterações</summary>
         {history.isError?'Histórico indisponível.':history.isPending?'Carregando…':!history.data.length?'Nenhuma alteração registrada.':
           history.data.map((h,i)=><div key={i} className="border-b border-border py-3 text-sm">
-            <strong>{actions[h.acao]}</strong> · {dateLabel(h.instante)}
+            <strong>{actions[h.acao]} {String(h.depois.codigo??'')}</strong> · {dateLabel(h.instante)}
             <p className="break-words">{h.motivo}</p>
             <p className="break-all text-xs text-muted-foreground">Responsável: {h.operador===operator?'Você':h.operador}</p>
           </div>)}

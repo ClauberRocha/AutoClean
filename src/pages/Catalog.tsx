@@ -1,3 +1,4 @@
+import { useFeatures } from '../session'
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from '../components/ui/sheet'
 import { Tabs, TabsList, TabsTrigger } from '../components/ui/tabs'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select'
@@ -32,11 +33,13 @@ const schemas = {
 type Values = {nome:string;descricao?:string;preco?:number;horas?:string;lavagens?:number;servico_id?:string}
 
 export function CatalogPage() {
+  const features=useFeatures()
   const id=useSession()!.user.id
   const cache=useQueryClient()
   const [params]=useSearchParams()
-  const [kind,setKind]=useState<Kind>(()=>params.get('secao')==='planos'?'planos':'servicos')
+  const [tab,setKind]=useState<Kind>(()=>params.get('secao')==='planos'?'planos':'servicos')
   const [editing,setEditing]=useState<Item|null>()
+  const kind=tab==='planos'&&!features.pro?'servicos':tab
   const items=useQuery({queryKey:[id,kind],queryFn:()=>result<Item[]>(db.from(kind).select('*').order('nome'))})
   const services=useQuery({queryKey:[id,'servicos'],queryFn:()=>result<Service[]>(db.from('servicos').select('*').order('nome')),enabled:kind==='planos'})
   async function refresh() {
@@ -53,7 +56,7 @@ export function CatalogPage() {
   return <Page title="Catálogo"><div className="space-y-2"><h1 className="heading">Catálogo</h1><p className="text-muted-foreground">Defina o que você atende, em quais bairros e por quanto.</p></div>
     <Tabs value={kind} onValueChange={value=>{setKind(value as Kind);setEditing(undefined)}}>
       <TabsList aria-label="Seções do catálogo" className="h-auto max-w-full flex-wrap justify-start">
-        {(Object.keys(labels) as Kind[]).map(k=><TabsTrigger key={k} value={k}>{labels[k]}</TabsTrigger>)}
+        {(Object.keys(labels) as Kind[]).filter(k=>features.pro||k!=='planos').map(k=><TabsTrigger key={k} value={k}>{labels[k]}</TabsTrigger>)}
       </TabsList>
     </Tabs>
     {items.isPending || (kind==='planos' && services.isPending) ? <Skeleton/> : items.isError || (kind==='planos' && services.isError) ?
@@ -73,6 +76,7 @@ export function CatalogPage() {
 }
 
 function Editor({kind,item,services,close,refresh}:{kind:Kind;item:Item|null;services:Service[];close:()=>void;refresh:()=>Promise<void>}) {
+  const features=useFeatures()
   const defaultValues=item && 'minutos' in item ? {...item,horas:hours(item.minutos)} : item ?? {nome:''}
   const {register,control,handleSubmit,getValues,setValue,formState:{errors,isSubmitting}}=useForm<Values>({resolver:zodResolver(schemas[kind]),defaultValues})
   const [generating,setGenerating]=useState(false)
@@ -129,7 +133,7 @@ function Editor({kind,item,services,close,refresh}:{kind:Kind;item:Item|null;ser
           <SelectContent>{services.map(s=><SelectItem key={s.id} value={s.id}>{s.nome}{!s.ativo?' (oculto)':''}</SelectItem>)}</SelectContent>
         </Select>}/>
       </div>
-      <button type="button" className="btn secondary justify-self-start" onClick={propose} disabled={generating || isSubmitting}>Sugerir plano com IA</button><label className="label">Lavagens fixas por mês<input required className="field" type="number" min="1" max="12" {...register('lavagens')}/></label>
+      {features.premium && <button type="button" className="btn secondary justify-self-start" onClick={propose} disabled={generating || isSubmitting}>Sugerir plano com IA</button>}<label className="label">Lavagens fixas por mês<input required className="field" type="number" min="1" max="12" {...register('lavagens')}/></label>
     </>}
     {Object.keys(errors).length>0 && <p role="alert" className="text-destructive">Confira o nome, a faixa de valores e os campos obrigatórios.</p>}
     <div className="flex flex-wrap gap-2"><button className="btn" disabled={isSubmitting || generating}>Salvar</button><button type="button" className="btn secondary" onClick={close}>Cancelar</button></div>

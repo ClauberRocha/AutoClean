@@ -1,3 +1,4 @@
+import { useFeatures } from '../session'
 import { BookingStatus } from '../components/BookingStatus'
 import { BusinessLogo } from '../components/BusinessLogo'
 import { Card } from '../components/ui/card'
@@ -112,6 +113,7 @@ function validDay(value:string|null) {
   return value && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(parseISO(value).getTime()) ? value : undefined
 }
 export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmacaoAutomatica=false}:{route?:boolean;businessName?:string;businessSlug?:string;logoUrl?:string;confirmacaoAutomatica?:boolean}) {
+  const features=useFeatures()
   const id=useSession()!.user.id
   const cache=useQueryClient()
   const [params,setParams]=useSearchParams()
@@ -133,7 +135,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
   const [advice,setAdvice]=useState<RouteAdvice>()
   const [analysisDay,setAnalysisDay]=useState<string>()
   const query=useBookings(date,days)
-  const washers=useQuery({queryKey:[id,'lavadores'],queryFn:()=>result<{id:string;nome:string}[]>(db.from('lavadores').select('id,nome').eq('user_id',id).eq('ativo',true).order('nome'))})
+  const washers=useQuery({enabled:features.pro,queryKey:[id,'lavadores'],queryFn:()=>result<{id:string;nome:string}[]>(db.from('lavadores').select('id,nome').eq('user_id',id).eq('ativo',true).order('nome'))})
   async function assignWasher(row:Booking, lavador_id:string) {
     try { await result(db.from('agendamentos').update({lavador_id:lavador_id||null}).eq('id',row.id).eq('user_id',id)); await cache.invalidateQueries({queryKey:[id,'agenda']}); toast.success('Lavador atualizado.') }
     catch (error) { toast.error((error as {code?:string}).code==='23P01'?'Este lavador já está escalado para outro atendimento neste horário.':'Não foi possível atribuir o lavador.') }
@@ -165,7 +167,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
   type MonthlyPending={id:string;assinatura_id:string;inicio_original:string;motivo:string;
     assinaturas:{cliente:string;telefone:string;planos:{nome:string}}}
   const monthlyPending=useQuery({
-    queryKey:[id,'agenda','mensais-pendentes'],enabled:!route,refetchInterval:15000,
+    queryKey:[id,'agenda','mensais-pendentes'],enabled:features.pro&&!route,refetchInterval:15000,
     queryFn:()=>result<MonthlyPending[]>(
       db.from('pendencias_assinatura')
         .select('id,assinatura_id,inicio_original,motivo,assinaturas!inner(cliente,telefone,planos(nome))').is('encerrada_em',null)
@@ -200,7 +202,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
     try {
       if(status==='confirmado') {
         await result(db.rpc('confirmar_agendamento',{p_id:row.id}))
-        if(row.aceita_confirmacao_whatsapp) {
+        if(features.pro && row.aceita_confirmacao_whatsapp) {
           void db.functions.invoke<{status:string}>('whatsapp-confirmation',{body:{id:row.id}})
             .then(({data,error})=>{if(!error && data?.status==='submitted') toast.success('Confirmação encaminhada ao WhatsApp.'); else setConfirmationPrompt(row)})
             .catch(()=>setConfirmationPrompt(row))
@@ -213,7 +215,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
             .then(charge=>{if(charge && Number(charge.saldo)>0) setSettlement(row)})
             .catch(()=>toast.info('Você pode consultar o pagamento nos detalhes do pedido.'))
         }
-        if(row.aceita_conclusao_whatsapp) {
+        if(features.pro && row.aceita_conclusao_whatsapp) {
           const fallback='Lavagem concluída. Use “Avisar cliente no WhatsApp” para enviar o aviso manualmente.'
           void db.functions.invoke<{status:string}>('whatsapp-completion',{body:{id:row.id}})
             .then(({data,error})=>{
@@ -289,9 +291,9 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
             {routeDays.map(value=><option key={value} value={value}>{format(parseISO(value),'dd/MM/yyyy')}</option>)}
           </select>
         </label>}
-        <button className="btn" disabled={busy || !routeDay} onClick={generate}>Analisar roteiro com IA</button>
+        {features.premium && <button className="btn" disabled={busy || !routeDay} onClick={generate}>Analisar roteiro com IA</button>}
       </div>
-      {advice && advice.data===routeDay && <section className="card space-y-2"><h2>Orientação para a equipe · {format(parseISO(advice.data),'dd/MM/yyyy')}</h2><p className="whitespace-pre-wrap break-words">{advice.orientacao}</p></section>}
+      {features.premium && advice && advice.data===routeDay && <section className="card space-y-2"><h2>Orientação para a equipe · {format(parseISO(advice.data),'dd/MM/yyyy')}</h2><p className="whitespace-pre-wrap break-words">{advice.orientacao}</p></section>}
       {query.isPending ? <Skeleton/> : query.isError ? <Retry reload={query.refetch}/> : !rows.length ?
         <Empty title="Nenhum atendimento confirmado" text="Confirme os pedidos ou selecione outro período."><Link className="btn" to="/app/agenda">Abrir agenda</Link></Empty> :
         Array.from(groups,([visitDate,bookings])=><section key={visitDate} className="space-y-2">
@@ -304,7 +306,7 @@ export function Agenda({route=false,businessName,businessSlug,logoUrl,confirmaca
     </> : <>
       <section className="space-y-4">
         <div className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm"><strong>Confirmação automática: {confirmacaoAutomatica?'ativada':'desativada'}</strong><Link className="ml-2 underline" to="/configuracoes">Alterar em Configurações</Link></div>
-        {monthlyPending.isError ? <Retry reload={monthlyPending.refetch}/> :
+        {!features.pro?null:monthlyPending.isError ? <Retry reload={monthlyPending.refetch}/> :
           !!monthlyPending.data?.length && <section className="rounded-xl border border-amber-400/60 bg-amber-400/10 p-4">
             <h2>Planos mensais · Pendências ({monthlyPending.data.length})</h2>
             <ul className="divide-y divide-border">{monthlyPending.data.map(item=>

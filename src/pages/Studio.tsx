@@ -1,3 +1,4 @@
+import { useFeatures } from '../session'
 import { BusinessBackup } from '../components/BusinessBackup'
 import { useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
@@ -23,8 +24,9 @@ const nav = [
 ] as const
 
 function WorkspaceNav({vertical=false,close}:{vertical?:boolean;close?:()=>void}) {
+  const features=useFeatures()
   return <nav aria-label="Área de trabalho" className={vertical?'flex flex-col gap-2':'shell flex flex-wrap gap-1 pb-3'}>
-    {nav.map(([to,label,Icon])=><NavLink key={to} to={to} end onClick={close}
+    {nav.filter(([to])=>features.pro||!['/app/assinaturas','/app/cadastro'].includes(to)).map(([to,label,Icon])=><NavLink key={to} to={to} end onClick={close}
       className={({isActive})=>`btn ${vertical?'justify-start':''} ${isActive?'':'secondary'}`}>
       <Icon size={16} aria-hidden/>{label}
     </NavLink>)}
@@ -58,6 +60,7 @@ export default function Studio() {
   const business = useBusiness()
   const cache = useQueryClient()
   const profile=useCommercialProfile()
+  const features=useFeatures()
   const admin=useAdmin()
   const { pathname } = useLocation()
   const [leaving,setLeaving] = useState(false)
@@ -142,11 +145,11 @@ export default function Studio() {
       </section>}
       {pathname === '/app' ? <Dashboard business={business.data}/> :
         pathname === '/app/catalogo' ? <CatalogPage/> :
-        pathname === '/app/cadastro' ? <Registration/> :
+        features.pro && pathname === '/app/cadastro' ? <Registration/> :
         pathname === '/app/agenda' ? <Agenda key="agenda" businessName={business.data.nome} businessSlug={business.data.slug} logoUrl={business.data.logo_url} confirmacaoAutomatica={business.data.confirmacao_automatica}/> :
         pathname === '/app/rota' ? <Agenda key="rota" route/> :
         pathname === '/app/financeiro' ? <Finance color={business.data.cor} businessName={business.data.nome} logoUrl={business.data.logo_url}/> :
-        pathname === '/app/assinaturas' ? <Subscriptions openPayment={()=>undefined}/> :
+        features.pro && pathname === '/app/assinaturas' ? <Subscriptions openPayment={()=>undefined}/> :
         pathname === '/configuracoes' ? <SettingsPage business={business.data}/> :
         <Empty title="Página indisponível" text="Volte à visão geral para continuar."><Link className="btn" to="/app">Visão geral</Link></Empty>}
     </main>

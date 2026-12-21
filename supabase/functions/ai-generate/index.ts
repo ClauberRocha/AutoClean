@@ -57,6 +57,9 @@ Deno.serve(async request => {
     instructions = 'Sugira um plano mensal de lavagens fixas em PT-BR com base no serviço. Responda em JSON com nome, preco em reais com até duas casas decimais e lavagens (inteiro de 1 a 12). Considere o valor avulso e a duração. A proposta será revisada pelo estabelecimento.'
   }
   try {
+    const service = createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+    const quota = await service.rpc('reservar_franquia',{p_conta:user.id,p_recurso:'ia'})
+    if(quota.error || !quota.data) return error('IA indisponível no plano ou franquia esgotada.',403)
     const gateway = await fetch(endpoint, {
       method:'POST',
       headers:{ 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },

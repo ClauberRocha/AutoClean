@@ -1,3 +1,4 @@
+import { useFeatures } from '../session'
 import { toast } from 'sonner'
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { FileSpreadsheet, FilterX, CalendarClock, Check, ChevronDown, ChevronRight, X } from 'lucide-react'
@@ -30,6 +31,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
   washers:Array<{id:string;nome:string}>;assignWasher:(row:Booking,value:string)=>void
   selectedBooking?:string
 }) {
+  const features=useFeatures()
   const [exporting,setExporting]=useState(false)
   const [plate,setPlate]=useState('')
   const [customer,setCustomer]=useState('')
@@ -66,10 +68,10 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
       <button type="button" className="btn secondary" onClick={()=>{
         setPlate('');setCustomer('');setStatus([]);setExpanded(undefined);goTo(1);clearPeriod()
       }}><FilterX size={18} aria-hidden/>Remover filtros</button>
-      <button type="button" className="btn !bg-emerald-700 !text-white" title="Exportar todos os resultados filtrados para Excel"
+      {features.pro && <button type="button" className="btn !bg-emerald-700 !text-white" title="Exportar todos os resultados filtrados para Excel"
         disabled={loading || failed || exporting || !filtered.length} onClick={exportAgenda}>
         <FileSpreadsheet size={19} aria-hidden/>{exporting?'Exportando…':'Excel'}
-      </button>
+      </button>}
     </div>
     <div className="flex flex-wrap items-end gap-3" role="group" aria-label="Filtros da agenda">
       <label className="label">Placa<input className="field w-36" value={plate} placeholder="ABC1D23" onChange={event=>{setPlate(event.target.value.toUpperCase());goTo(1)}}/></label>
@@ -89,7 +91,7 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
         <Table aria-label="Agendamentos do período">
           <TableHeader><TableRow>
             <TableHead scope="col">Detalhes</TableHead><TableHead scope="col">Cliente</TableHead>
-            <TableHead scope="col">Atendimento</TableHead><TableHead scope="col">Status e ações</TableHead><TableHead scope="col">Lavador</TableHead><TableHead scope="col">Tempo</TableHead>
+            <TableHead scope="col">Atendimento</TableHead><TableHead scope="col">Status e ações</TableHead>{features.pro && <TableHead scope="col">Lavador</TableHead>}<TableHead scope="col">Tempo</TableHead>
           </TableRow></TableHeader>
           <TableBody>{visible.map(row=>{
             const open=expanded===row.id
@@ -117,10 +119,10 @@ export function AgendaTable({bookings,loading,failed,reload,period,periodControl
                     <button type="button" className="btn secondary size-11 p-0" disabled={busy || !['pendente','cancelado'].includes(row.status)} title="Sugerir horário" aria-label="Sugerir horário" onClick={()=>suggest(row)}><CalendarClock size={17} aria-hidden/></button>
                   </div>
                 </div></TableCell>
-                <TableCell>{row.status!=='cancelado' ? <select className="field h-8 min-w-32 py-1 text-xs" aria-label={`Lavador de ${row.cliente}`} value={row.lavador_id ?? ''} onChange={event=>assignWasher(row,event.target.value)}><option value="">Selecionar lavador</option>{washers.map(washer=><option key={washer.id} value={washer.id}>{washer.nome}</option>)}</select> : <span className="text-muted-foreground">—</span>}</TableCell>
+                {features.pro && <TableCell>{row.status!=='cancelado' ? <select className="field h-8 min-w-32 py-1 text-xs" aria-label={`Lavador de ${row.cliente}`} value={row.lavador_id ?? ''} onChange={event=>assignWasher(row,event.target.value)}><option value="">Selecionar lavador</option>{washers.map(washer=><option key={washer.id} value={washer.id}>{washer.nome}</option>)}</select> : <span className="text-muted-foreground">—</span>}</TableCell>}
                 <TableCell><Elapsed start={row.entrada_real} end={row.conclusao_real}/></TableCell>
               </TableRow>
-              {open && <TableRow><TableCell colSpan={6} className="whitespace-normal bg-muted/30 p-4">{details(row)}</TableCell></TableRow>}
+              {open && <TableRow><TableCell colSpan={features.pro?6:5} className="whitespace-normal bg-muted/30 p-4">{details(row)}</TableCell></TableRow>}
             </Fragment>
           })}</TableBody>
         </Table>

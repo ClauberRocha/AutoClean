@@ -19,8 +19,8 @@ async function loadLogo(baseUrl:string,logoUrl?:string) {
     if(bytes.length>2097152) return
     if(!pathname.endsWith('.webp')) return bytes
 
-    const {decode,getWebpInfo}=await import('npm:@stacksjs/ts-webp@0.1.7')
-    const info=getWebpInfo(bytes)
+    const {decode,getWebpInfo,parseRiff}=await import('npm:@stacksjs/ts-webp@0.1.7')
+    const info=getWebpInfo(parseRiff(bytes))
     if(!info || info.hasAnimation || info.width*info.height>1048576) return
     const {width,height,data}=decode(bytes)
     const {default:{PNG}}=await import('npm:pngjs@7.0.0')
@@ -58,7 +58,7 @@ Deno.serve(async request=>{
     const {data,error}=await db.rpc('reservar_envio_comprovante',{p_id:body.id,p_slug:slug})
     if(error || !data) return reply('unavailable')
     const receipt=data as BookingReceipt & {telefone:string}
-    const {data:business}=await db.from('negocios').select('logo_url').eq('slug',slug).maybeSingle()
+    const {data:business}=await db.from('negocios').select('logo_url,user_id').eq('slug',slug).maybeSingle()
     const bytes=await createBookingReceipt(receipt,await loadLogo(baseUrl,business?.logo_url))
     const filename=`comprovante-${receipt.id.slice(0,8)}.pdf`
     const file=new Blob([new Uint8Array(bytes)],{type:'application/pdf'})
@@ -68,6 +68,8 @@ Deno.serve(async request=>{
     media.set('file',file,filename)
     const url=`https://graph.facebook.com/${version}/${phoneId}`
     const headers={Authorization:`Bearer ${token}`}
+    const quota=await db.rpc('reservar_franquia',{p_conta:business?.user_id,p_recurso:'whatsapp'})
+    if(quota.error || !quota.data) return reply('unavailable')
     const uploaded=await fetch(`${url}/media`,{method:'POST',headers,body:media,signal:AbortSignal.timeout(7000)})
     if(!uploaded.ok) return reply('unavailable')
     const {id:mediaId}=await uploaded.json()

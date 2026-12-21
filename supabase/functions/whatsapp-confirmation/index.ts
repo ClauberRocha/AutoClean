@@ -47,6 +47,8 @@ Deno.serve(async request=>{
       new Intl.DateTimeFormat('pt-BR',{timeZone,dateStyle:'short'}).format(start),
       new Intl.DateTimeFormat('pt-BR',{timeZone,timeStyle:'short'}).format(start),
     ]
+    const quota=await db.rpc('reservar_franquia',{p_conta:user.id,p_recurso:'whatsapp'})
+    if(quota.error || !quota.data) return reply('unavailable')
     const response=await fetch(`https://graph.facebook.com/${version}/${phoneId}/messages`,{
       method:'POST',
       headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},

@@ -1,3 +1,4 @@
+import { Usage } from './Offers'
 import { BusinessBackup } from '../components/BusinessBackup'
 import { HoursSettings } from '../components/HoursSettings'
 import { useState, type ChangeEvent, type FormEvent } from 'react'
@@ -42,7 +43,7 @@ export function SettingsPage({business}:{business:Business}) {
       <div className="flex flex-wrap gap-2"><button className="btn" onClick={copy}>Copiar link</button>
         <a className="btn secondary" target="_blank" rel="noopener noreferrer" href={whatsapp(business.telefone,`Agende sua lavagem em ${publicUrl}`)}>Abrir WhatsApp</a></div>
     </section>
-    <section className="card space-y-3"><h2>Conta e plano</h2><p className="break-all">{session!.user.email}</p>
+    <section className="card space-y-3"><h2>Conta e plano</h2><Usage/><p className="break-all">{session!.user.email}</p>
       {profile.isPending ? <Skeleton/> : profile.isError ? <button className="btn secondary" onClick={()=>void profile.refetch()}>Recarregar plano</button> : <p>{profile.data.plano==='trial' ? `Teste grátis até ${dateLabel(profile.data.trial_ends_at)}` : `Plano ${profile.data.plano} · até ${profile.data.assinatura_ate?.split('-').reverse().join('/')??'prazo indeterminado'}`}{profile.data.mensalidade!=null && ' · '+money(profile.data.mensalidade)+'/mês'}</p>}
     </section></Page>
 }

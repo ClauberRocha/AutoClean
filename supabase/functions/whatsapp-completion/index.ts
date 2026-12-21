@@ -36,6 +36,8 @@ Deno.serve(async request=>{
     if(error || !data) return reply('unavailable')
     const booking=data as {telefone:string;retirada_devolucao:boolean}
     const phone=booking.telefone.length<=11?`55${booking.telefone}`:booking.telefone
+    const quota=await db.rpc('reservar_franquia',{p_conta:user.id,p_recurso:'whatsapp'})
+    if(quota.error || !quota.data) return reply('unavailable')
     const sent=await fetch(`https://graph.facebook.com/${version}/${phoneId}/messages`,{
       method:'POST',
       headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},

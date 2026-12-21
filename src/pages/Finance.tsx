@@ -1,3 +1,4 @@
+import { useFeatures } from '../session'
 import { toast } from 'sonner'
 import { useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -28,6 +29,7 @@ function lastReceiptTime(charge:FinanceCharge) {
 }
 
 export default function Finance({businessName,logoUrl,color}:{businessName:string;logoUrl?:string;color:string}) {
+  const features=useFeatures()
   const id=useSession()!.user.id
   const today=parseISO(day())
   const [start,setStart]=useState(()=>format(startOfMonth(today),'yyyy-MM-dd'))
@@ -90,7 +92,7 @@ export default function Finance({businessName,logoUrl,color}:{businessName:strin
   return <Page title="Financeiro">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h1 className="heading">Financeiro</h1>
-      <button type="button" className="btn" onClick={generate} disabled={analyzing}><ChartNoAxesCombined size={18} aria-hidden/>{analyzing?'Gerando…':'Gerar Análise'}</button>
+      {features.premium && <button type="button" className="btn" onClick={generate} disabled={analyzing}><ChartNoAxesCombined size={18} aria-hidden/>{analyzing?'Gerando…':'Gerar Análise'}</button>}
     </div>
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div className="space-y-1">
@@ -118,14 +120,14 @@ export default function Finance({businessName,logoUrl,color}:{businessName:strin
             <Table aria-label="Cobranças e recebimentos">
               <TableHeader><TableRow>
                 <TableHead scope="col">Cliente</TableHead><TableHead scope="col">Atendimento</TableHead><TableHead scope="col">Total</TableHead>
-                <TableHead scope="col">Recebido</TableHead><TableHead scope="col">Lavador / comissão</TableHead><TableHead scope="col">Saldo</TableHead><TableHead scope="col">Status</TableHead><TableHead scope="col">Ação</TableHead>
+                <TableHead scope="col">Recebido</TableHead>{features.pro && <TableHead scope="col">Lavador / comissão</TableHead>}<TableHead scope="col">Saldo</TableHead><TableHead scope="col">Status</TableHead><TableHead scope="col">Ação</TableHead>
               </TableRow></TableHeader>
               <TableBody>{visible.map(row=><TableRow key={row.id}>
                 <TableCell><strong>{row.agendamentos.cliente}</strong>{row.agendamentos.placa_veiculo && <p className="text-xs text-muted-foreground">{row.agendamentos.placa_veiculo}</p>}</TableCell>
                 <TableCell><span className="whitespace-nowrap">{dateLabel(row.agendamentos.inicio)}</span><p className="text-xs text-muted-foreground">{row.agendamentos.plano_id?'Mensalidade':row.agendamentos.servicos.nome}</p></TableCell>
                 <TableCell className="whitespace-nowrap">{money(Number(row.total))}</TableCell>
                 <TableCell className="whitespace-nowrap">{money(Number(row.valor_pago))}</TableCell>
-                <TableCell>{row.agendamentos.lavadores ? <><strong>{row.agendamentos.lavadores.nome}</strong><p className="text-xs text-muted-foreground">{money(row.agendamentos.lavadores.comissao_tipo==='fixa'?Number(row.agendamentos.lavadores.comissao):Number(row.valor_servico)*Number(row.agendamentos.lavadores.comissao)/100)}</p></> : <span className="text-muted-foreground">—</span>}</TableCell>
+                {features.pro && <TableCell>{row.agendamentos.lavadores ? <><strong>{row.agendamentos.lavadores.nome}</strong><p className="text-xs text-muted-foreground">{money(row.agendamentos.lavadores.comissao_tipo==='fixa'?Number(row.agendamentos.lavadores.comissao):Number(row.valor_servico)*Number(row.agendamentos.lavadores.comissao)/100)}</p></> : <span className="text-muted-foreground">—</span>}</TableCell>}
                 <TableCell className="whitespace-nowrap">{row.agendamentos.status==='cancelado'?'—':money(Number(row.saldo))}</TableCell>
                 <TableCell>
                   <div className="flex items-center gap-2">
@@ -155,7 +157,7 @@ export default function Finance({businessName,logoUrl,color}:{businessName:strin
           if(back) back.onclick=()=>reportDialog.current?.close()
         }}/>}
     </dialog>
-    <Commissions start={start} end={end}/>
+    {features.pro && <Commissions start={start} end={end}/>}
     {selected && <PaymentDrawer bookingId={selected} businessName={businessName} logoUrl={logoUrl} close={()=>setSelected(undefined)}/>}
   </Page>
 }

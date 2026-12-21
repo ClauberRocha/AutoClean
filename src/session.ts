@@ -26,7 +26,12 @@ export function useCommercialProfile(){
   const id=useSession()?.user.id
   return useQuery({
     queryKey:[id,'perfil-comercial'],enabled:!!id,refetchInterval:60000,
-    queryFn:()=>result<{plano:string;trial_ends_at:string;assinatura_ate:string|null;mensalidade:number|null;suspensa:boolean}>(
-      db.from('profiles').select('plano,trial_ends_at,assinatura_ate,mensalidade,suspensa').eq('id',id!).single())
+    queryFn:()=>result<{plano_comercial:string|null;plano:string;trial_ends_at:string;assinatura_ate:string|null;mensalidade:number|null;suspensa:boolean}>(
+      db.from('profiles').select('plano_comercial,plano,trial_ends_at,assinatura_ate,mensalidade,suspensa').eq('id',id!).single())
   })
+}
+export function useFeatures(){
+  const {data}=useCommercialProfile()
+  const tier=data ? data.plano_comercial??'Premium' : null
+  return {pro:tier==='Profissional'||tier==='Premium',premium:tier==='Premium'}
 }
