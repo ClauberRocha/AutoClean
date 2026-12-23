@@ -118,7 +118,7 @@ function BookingForm({slug,params,catalog,refresh,prefill,prefillUnavailable}:{
         setValue('hora','')
         void availability.refetch()
         toast.error('Esse horário acabou de ficar indisponível. Escolha outro horário.')
-      } else if (apiError.hint==='PEDIDO_PENDENTE') {
+      } else if (apiError.hint==='PEDIDO_PENDENTE' || (apiError.code==='23505' && /agenda_pendente_(telefone|documento)_unique/.test(apiError.message??''))) {
         toast.error('Você já possui um pedido aguardando confirmação neste estabelecimento.')
       } else if (apiError.hint==='CLIENTE_JA_AGENDADO') {
         toast.error('Você já possui um agendamento para este período neste estabelecimento.')
