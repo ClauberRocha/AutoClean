@@ -45,6 +45,9 @@ jobs:
         run: |
           psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 -f supabase/tests/auditoria_seguranca_rollback.sql
           python3 supabase/tests/auditoria_concorrencia.py
+      - name: Homologação automatizada dos fluxos operacionais
+        run: |
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 -f supabase/tests/auditoria_homologacao_rollback.sql
       - name: Parar ambiente de teste
         if: always()
         run: supabase stop --no-backup
