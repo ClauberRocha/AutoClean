@@ -10,7 +10,10 @@ PSQL = ["psql", DB, "-X", "-qAt", "-v", "ON_ERROR_STOP=1", "-v", "VERBOSITY=verb
 
 
 def run(sql):
-    return subprocess.run(PSQL, input=sql, text=True, capture_output=True, check=True, timeout=30).stdout.strip()
+    result = subprocess.run(PSQL, input=sql, text=True, capture_output=True, timeout=30)
+    if result.returncode:
+        raise RuntimeError("psql falhou: " + result.stderr)
+    return result.stdout.strip()
 
 
 def race(first, second, expected_codes):
@@ -94,9 +97,30 @@ def main():
              ["23505", "23P01"])
         assert run(f"select count(*) from public.agendamentos where user_id='{loja}' and status='pendente' and cliente_documento='52998224725';") == "1"
         print("OK: duas sessões solicitando para o mesmo documento")
+
+        # A pending booking already occupies 10:00 on day +3. Only one of
+        # the two other clients may obtain the last available slot.
+        race("set local role anon; " + pedido("10:00", "85999123457", "11122233344"),
+             "begin; set local role anon; " + pedido("10:00", "85999123458", "22233344455") + " commit;",
+             ["23P01"])
+        assert run(f"""select count(*) from public.agendamentos where user_id='{loja}'
+          and status<>'cancelado'
+          and inicio=((current_date+3)+time '10:00') at time zone 'America/Fortaleza';""") == "2"
+        print("OK: duas sessões disputando a última vaga")
+
+        race("set local role anon; " + pedido("14:00", "85999123459", "33344455566"),
+             "begin; set local role anon; " + pedido("16:00", "85999123459", "44455566677") + " commit;",
+             ["23505", "23P01"])
+        assert run(f"select count(*) from public.agendamentos where user_id='{loja}' and status='pendente' and telefone='85999123459';") == "1"
+        print("OK: duas sessões solicitando para o mesmo telefone")
     finally:
         # Isolated generated account; also clean up on assertions.
-        run(f"begin; delete from public.agendamentos where user_id='{loja}'; delete from auth.users where id='{loja}'; commit;")
+        run(f"""begin;
+          delete from public.recebimentos where user_id='{loja}';
+          delete from public.cobrancas where user_id='{loja}';
+          delete from public.agendamentos where user_id='{loja}';
+          delete from auth.users where id='{loja}';
+          commit;""")
 
 
 if __name__ == "__main__":
